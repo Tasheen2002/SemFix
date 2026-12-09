@@ -1,0 +1,32 @@
+{
+ "_about": "Judgement of the 'candidate' lines from coverage/second_search.json (library used, but no step-1 site nearby) for the cases whose fix is LOCAL, MODULE or TEST_ONLY. GLOBAL cases (41) are not judged line by line: the fix changes the library version/provider for the whole program, so every line that uses it is covered by the mechanism check. Reviewer: Claude (AI), 2026-12-09; needs a human check.",
+ "summary": {
+  "step1_sites_missed_by_second_search": 0,
+  "new_affected_sites_found": 1,
+  "new_untested_functions_found": 1,
+  "step1_pattern_changed": "apache/logging-chainsaw (Case 20): added createObjectInputStream\\("
+ },
+ "20": {
+  "LogPanel.java:1961/1966": ["affected_unfixed", "Reads the saved panel settings through XStream.createObjectInputStream + readObject; no allowTypes. Missed by step 1; added to step 1 and site_review.json."],
+  "LogPanel.java:2100": ["not_affected", "Writes the settings (createObjectOutputStream); XStream's type security applies only to reading."],
+  "TableColumnConverter.java:35-50": ["not_affected", "A custom Converter registered on the XStream; it runs only inside the readers already listed, and has no type checks of its own."]
+ },
+ "28, 35, 39, 162, 166": {
+  "config.yaml:26 (type: sentry)": ["not_affected", "The appender type name; unchanged in the new dropwizard-sentry. The removed property is on line 30 (step 1, fixed)."],
+  "manifest.yml:34, env-map.yml:7 (SENTRY_DSN)": ["not_affected", "Deployment environment variables, not dropwizard-sentry configuration properties."]
+ },
+ "70": {
+  "DataStoreCommands, SecurityCommands: new JSONObject() / new JSONArray()": ["not_affected", "Builds JSON to send (put); the change is in getString when reading."],
+  "new JSONObject(result), getJSONObject, getJSONArray": ["not_affected", "Parsing and typed getters for objects/arrays already threw on a wrong type before the update; only getString changed."]
+ },
+ "158": {
+  "159 lines in 25 files (handlers, streams, HttpClient calls)": ["not_affected", "The change is the exception MESSAGE text. Every handler builds SardineException, whose message is formed at SardineException.java:57 (step 1, accepted new behaviour). No other line reads or compares the message text (checked: getMessage/ReasonPhrase/StatusLine lines)."]
+ },
+ "181": {
+  "RemoveTags.java:28 (Jsoup.clean, prettyPrint false)": ["not_affected", "fx:String.removeTags. Not an html()/outerHtml() call, so step 1 did not list it, and NO test in the project calls it. Differential hidden test HiddenRemoveTagsTest (2026-12-09): 10 typical inputs give identical output on PRE (jsoup 1.14.2), BREAKING and FIXED (1.15.3, set in the root dependencyManagement, which also governs the engine module's transitive jsoup). Not affected for these inputs."],
+  "HTMLTriplifier.java: Jsoup.parse, select, element/attribute access": ["not_affected", "Parsing and tree access; the jsoup change studied is the whitespace of serialised output (html/outerHtml), covered by step 1."]
+ },
+ "9, 52, 89, 98, 113 (Mockito)": {
+  "no main-code lines": ["not_affected", "Mockito is used only in test code; production behaviour cannot change. The module scope (other modules' mocks) is a test-code question, handled in step 1 (sites_outside_fixed_module)."]
+ }
+}

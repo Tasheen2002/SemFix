@@ -1,0 +1,167 @@
+{
+ "_about": "Per-site judgement for main-code sites in cases whose fix is LOCAL or TEST_ONLY (global fixes are judged by the mechanism check instead). status: fixed | not_affected | accepted_new_behaviour | affected_unfixed | unclear. Reviewer: Claude (AI), 2026-12-07, from the source at the BREAKING commit; needs a human check. Hidden-test evidence added 2026-12-08 (coverage/hidden_tests/results.json).",
+ "13": {
+  "src/main/java/net/masterthought/cucumber/ReportBuilder.java:174": [
+   "fixed",
+   "copyFile is inside the try whose catch the fix widens to IOException | IllegalArgumentException (line 178)."
+  ],
+  "src/main/java/net/masterthought/cucumber/ReportBuilder.java:161": [
+   "not_affected",
+   "Hidden test HiddenStaticResourceBlockedTest (2026-12-08): with a directory blocking a static resource, PRE throws IOException (wrapped in ValidationException) and BREAKING/FIXED throw IllegalArgumentException, but generateReports() catches every Exception, so all three return null and write the error page. Observable result unchanged; only the exception text on the error page differs."
+  ]
+ },
+ "20": {
+  "src/main/java/org/apache/log4j/chainsaw/ApplicationPreferenceModelSaver.java:59": [
+   "affected_unfixed",
+   "fromXML of the saved ApplicationPreferenceModel without allowTypes: XStream >= 1.4.18 rejects the type (ForbiddenClassException)."
+  ],
+  "src/main/java/org/apache/log4j/chainsaw/ChainsawTabbedPane.java:173": [
+   "affected_unfixed",
+   "fromXML of SavableTabSetting without allowTypes."
+  ],
+  "src/main/java/org/apache/log4j/chainsaw/prefs/MRUFileList.java:101": [
+   "affected_unfixed",
+   "fromXML of MRUFileList without allowTypes. CONFIRMED by hidden test HiddenMRUFileListLoadTest (2026-12-08): PRE pass; BREAKING and FIXED fail with ForbiddenClassException: MRUFileList."
+  ],
+  "src/main/java/org/apache/log4j/chainsaw/prefs/MRUFileList.java:107": [
+   "affected_unfixed",
+   "fromXML of MRUFileList without allowTypes."
+  ],
+  "src/main/java/org/apache/log4j/chainsaw/LogPanel.java:1966": [
+   "affected_unfixed",
+   "Found by the second search (2026-12-09): stream.createObjectInputStream(r) then readObject() loads the saved LogPanelPreferenceModel with the XStream built at line 2140 (no allowTypes). The step-1 pattern (fromXML) missed this reader; pattern extended. The write path (line 2100, createObjectOutputStream) is not affected."
+  ],
+  "src/main/java/org/apache/log4j/chainsaw/LogPanel.java:2140": [
+   "affected_unfixed",
+   "buildXStreamForLogPanelPreference(): the XStream the app uses to load LogPanelPreferenceModel, the very type the failing test deserializes; no allowTypes."
+  ],
+  "src/main/java/org/apache/log4j/chainsaw/ApplicationPreferenceModelSaver.java:53": [
+   "unclear",
+   "constructor; affected only where this instance reads XML (line 59)."
+  ],
+  "src/main/java/org/apache/log4j/chainsaw/ApplicationPreferenceModelSaver.java:72": [
+   "not_affected",
+   "constructor used for writing (toXML is not restricted by the security framework)."
+  ],
+  "src/main/java/org/apache/log4j/chainsaw/ChainsawTabbedPane.java:131": [
+   "not_affected",
+   "constructor used for writing."
+  ],
+  "src/main/java/org/apache/log4j/chainsaw/ChainsawTabbedPane.java:169": [
+   "unclear",
+   "constructor; affected through the read at line 173."
+  ],
+  "src/main/java/org/apache/log4j/chainsaw/prefs/MRUFileList.java:100": [
+   "unclear",
+   "constructor; affected through the read at line 101."
+  ],
+  "src/main/java/org/apache/log4j/chainsaw/prefs/MRUFileList.java:106": [
+   "unclear",
+   "constructor; affected through the read at line 107."
+  ],
+  "src/main/java/org/apache/log4j/chainsaw/prefs/MRUFileListPreferenceSaver.java:56": [
+   "unclear",
+   "constructor; read/write use not determined."
+  ]
+ },
+ "70": {
+  "src/main/java/org/geoserver/shell/ScriptCommands.java:298": [
+   "fixed",
+   "getString(\"id\") -> get(\"id\"): the numeric id the failing test returns."
+  ],
+  "src/main/java/org/geoserver/shell/ScriptCommands.java:314": [
+   "fixed",
+   "same change."
+  ],
+  "src/main/java/org/geoserver/shell/ScriptCommands.java:48": [
+   "not_affected",
+   "script \"name\" is a string in the GeoServer REST response."
+  ],
+  "src/main/java/org/geoserver/shell/ScriptCommands.java:108": [
+   "not_affected",
+   "same."
+  ],
+  "src/main/java/org/geoserver/shell/ScriptCommands.java:168": [
+   "not_affected",
+   "same."
+  ],
+  "src/main/java/org/geoserver/shell/ScriptCommands.java:228": [
+   "not_affected",
+   "same."
+  ],
+  "src/main/java/org/geoserver/shell/SecurityCommands.java:41": [
+   "not_affected",
+   "catalog \"mode\" is a string (HIDE|MIXED|CHALLENGE)."
+  ],
+  "src/main/java/org/geoserver/shell/SecurityCommands.java:73": [
+   "unclear",
+   "getString(key) over every key of the ACL rules object; values are role lists, normally strings. Breaks if the server ever returns a non-string value. No test checks it. Hidden test HiddenSecurityRulesValueTypeTest (layers rule, 2026-12-08): with a non-string value PRE passes, BREAKING and FIXED fail (JSONException 'is not a string'). Still unfixed for such input; whether GeoServer ever sends it is not documented, so the site stays unclear."
+  ],
+  "src/main/java/org/geoserver/shell/SecurityCommands.java:122": [
+   "unclear",
+   "same pattern (service rules). Same code pattern as line 73, where the hidden test shows the failure for non-string values."
+  ],
+  "src/main/java/org/geoserver/shell/SecurityCommands.java:171": [
+   "unclear",
+   "same pattern (REST rules). Same code pattern as line 73, where the hidden test shows the failure for non-string values."
+  ]
+ },
+ "158": {
+  "src/main/java/com/github/sardine/impl/SardineException.java:57": [
+   "accepted_new_behaviour",
+   "The message now carries httpclient's new 'status code: N, reason phrase: ...' prefix; the developers accepted it by updating the expected message."
+  ],
+  "src/main/java/com/github/sardine/impl/SardineImpl.java:942": [
+   "not_affected",
+   "catches the exception; does not depend on the message text."
+  ],
+  "src/main/java/com/github/sardine/impl/SardineImpl.java:1067": [
+   "not_affected",
+   "same."
+  ]
+ },
+ "181": {
+  "sparql-anything-html/src/main/java/com/github/sparqlanything/html/HTMLTriplifier.java:173": [
+   "accepted_new_behaviour",
+   "html() output now follows jsoup's new whitespace rules; the developers accepted it by regenerating the expected output."
+  ],
+  "sparql-anything-html/src/main/java/com/github/sparqlanything/html/HTMLTriplifier.java:196": [
+   "not_affected",
+   "trim().equals(\"\") is insensitive to the whitespace change."
+  ],
+  "sparql-anything-html/src/main/java/com/github/sparqlanything/html/HTMLTriplifier.java:205": [
+   "accepted_new_behaviour",
+   "outerHtml() value stored as triples; new format accepted (same reason)."
+  ]
+ },
+ "28": {
+  "src/main/resources/config/config.yaml:30": [
+   "fixed",
+   "the only config file that sets stacktraceAppPackages; renamed to inAppIncludes."
+  ]
+ },
+ "35": {
+  "src/main/resources/config/config.yaml:30": [
+   "fixed",
+   "as Case 28."
+  ]
+ },
+ "39": {
+  "src/main/resources/config/config.yaml:30": [
+   "fixed",
+   "as Case 28."
+  ]
+ },
+ "162": {
+  "src/main/resources/config/config.yaml:30": [
+   "fixed",
+   "as Case 28."
+  ]
+ },
+ "166": {
+  "src/main/resources/config/config.yaml:30": [
+   "fixed",
+   "as Case 28."
+  ]
+ }
+}

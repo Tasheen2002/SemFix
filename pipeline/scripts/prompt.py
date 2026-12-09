@@ -42,6 +42,17 @@ Output format:
 - Context lines must match the given files exactly. Do not output anything after the diff block."""
 
 
+# Added to the (still fixed) system prompt ONLY in the agentic conditions C and D. Single-shot conditions A and B never
+# see it, so a model cannot ask for files there. The number of attempts left goes in the user prompt, not here.
+AGENTIC_SUFFIX = """
+
+Optional tool (this task only): if you need to see another project file before patching, answer with ONLY lines of
+the form
+READ_FILE: <path relative to the repository root>
+(at most 3 files, one per line, no other text). You will receive the files and then write the patch. A file request
+uses up one of your attempts, so request files only when you really need them."""
+
+
 def _fmt_example(i, e, max_patch=6000):
     b, beh, fx = e["breakage"], e["behavior"], e["fix"]
     patch = fx["patch"] if len(fx["patch"]) <= max_patch else fx["patch"][:max_patch] + "\n... (patch truncated)"
@@ -56,7 +67,9 @@ def _fmt_example(i, e, max_patch=6000):
         "```diff", patch.rstrip(), "```"])
 
 
-def build_prompt(breakage, context_items, examples, feedback=None):
+def build_prompt(breakage, context_items, examples, feedback=None, agentic=False, extra_files=None, attempts_left=None, tool_note=None):
+    """agentic: add the READ_FILE tool text (conditions C, D). extra_files: [(path, text)] the model asked for earlier.
+    attempts_left: shown in agentic mode only. tool_note: what the last READ_FILE request returned."""
     b = breakage
     parts = [
         "## Dependency update",
@@ -77,6 +90,12 @@ def build_prompt(breakage, context_items, examples, feedback=None):
     parts += ["", "## Project files (at the breaking commit)"]
     for path, kind, text in context_items:
         parts += [f"### {path}  ({kind})", "```", text.rstrip(), "```", ""]
+    if extra_files:
+        parts += ["", "## Additional files you requested"]
+        for path, text in extra_files:
+            parts += [f"### {path}  (requested with READ_FILE)", "```", text.rstrip(), "```", ""]
+    if tool_note:
+        parts += ["", f"Note on your last file request: {tool_note}"]
     if feedback:
         parts += ["## Your previous patch did not repair the case",
                   f"Checks failed: {', '.join(feedback['failed_checks']) or 'see below'}",
@@ -95,5 +114,7 @@ def build_prompt(breakage, context_items, examples, feedback=None):
             if feedback.get("error_excerpt"):
                 parts += ["Error excerpt from the new run:", "```", feedback["error_excerpt"][:4000], "```"]
         parts.append("Produce a corrected patch against the ORIGINAL files shown above (not on top of your previous patch).")
+    if agentic and attempts_left is not None:
+        parts += ["", f"Attempts left, including this one: {attempts_left}. A file request uses one attempt."]
     parts += ["", "Now write the explanation and the single ```diff block."]
-    return SYSTEM, "\n".join(parts)
+    return (SYSTEM + AGENTIC_SUFFIX if agentic else SYSTEM), "\n".join(parts)
