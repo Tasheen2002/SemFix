@@ -1,0 +1,123 @@
+{
+ "case": 13,
+ "label": "pipeline_test_read_file",
+ "condition": "no_rag",
+ "level": "L2",
+ "k": 3,
+ "include_researcher_written": true,
+ "scorer": "rrf",
+ "gate": {
+  "min_cosine": 0.5,
+  "min_bm25": 50.0
+ },
+ "kb_sha256": "1324fe90a511ed2e5f1e2fa66945f2f15b78095a69f5ee5e1ab2bbcbed518c00",
+ "preset": "C",
+ "agentic": true,
+ "max_attempts": 5,
+ "strict_guards": false,
+ "provider": "oracle_read",
+ "model": null,
+ "effort": "high",
+ "date": "2026-11-26",
+ "retrieved": [],
+ "context_files": [
+  {
+   "path": "pom.xml",
+   "kind": "build file (declares the updated dependency)",
+   "chars": 11300
+  },
+  {
+   "path": "src/test/java/net/masterthought/cucumber/ReportBuilderTest.java",
+   "kind": "failing test",
+   "chars": 4536
+  },
+  {
+   "path": "src/test/resources/json/empty.json",
+   "kind": "resource file named in the failing test",
+   "chars": 3
+  },
+  {
+   "path": "src/main/java/net/masterthought/cucumber/ReportBuilder.java",
+   "kind": "class in the failing stack trace",
+   "chars": 10712
+  }
+ ],
+ "breakage": {
+  "dependency": "commons-io:commons-io",
+  "group_id": "commons-io",
+  "artifact_id": "commons-io",
+  "old_version": "2.7",
+  "new_version": "2.11.0",
+  "failing_test_classes": [
+   "net.masterthought.cucumber.ReportBuilderTest"
+  ],
+  "exception_types": [
+   "java.lang.IllegalArgumentException"
+  ],
+  "error_lines": [
+   "java.lang.IllegalArgumentException: Parameter 'srcFile' is not a file: src/test/resources/js"
+  ],
+  "project_frames": [
+   {
+    "cls": "net.masterthought.cucumber.ReportBuilder",
+    "file": "ReportBuilder.java",
+    "line": 174
+   },
+   {
+    "cls": "net.masterthought.cucumber.ReportBuilderTest",
+    "file": "ReportBuilderTest.java",
+    "line": 228
+   }
+  ],
+  "slf4j_console": [
+   "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".",
+   "SLF4J: Defaulting to no-operation (NOP) logger implementation",
+   "SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details."
+  ]
+ },
+ "attempts": [
+  {
+   "attempt": 1,
+   "prompt_chars": 29898,
+   "llm": {
+    "stop_reason": "end_turn",
+    "model_served": "oracle_read"
+   },
+   "verdict": "FILE_REQUEST",
+   "requested": [
+    "pom.xml",
+    "does/not/exist.txt"
+   ],
+   "served": [
+    "pom.xml"
+   ],
+   "refused": [
+    {
+     "path": "does/not/exist.txt",
+     "why": "no such file at the breaking commit"
+    }
+   ]
+  },
+  {
+   "attempt": 2,
+   "prompt_chars": 41406,
+   "llm": {
+    "stop_reason": "end_turn",
+    "model_served": "oracle_read"
+   },
+   "edits_tests": false,
+   "edits_build": false,
+   "files": [
+    "src/main/java/net/masterthought/cucumber/ReportBuilder.java"
+   ],
+   "verdict": "REPAIRED",
+   "failed_checks": [],
+   "patch": "pipeline\\runs\\pipeline_test_read_file\\patches\\case13_attempt2.patch",
+   "harness_result": "harness/runs/pipeline_test_read_file__attempt2/case13.json",
+   "flaky": false
+  }
+ ],
+ "final_verdict": "REPAIRED",
+ "attempts_used": 2,
+ "file_requests_used": 1
+}

@@ -59,3 +59,24 @@ class OracleRetryProvider:
             bad = bad.replace("\n ", "\n THIS-LINE-DOES-NOT-EXIST ", 1)
             return dict(text="Pipeline test: deliberately broken patch.\n\n```diff\n" + bad + "\n```\n", stop_reason="end_turn", model_served="oracle_retry")
         return dict(text="Pipeline test: correct patch.\n\n```diff\n" + self.patch_text.rstrip() + "\n```\n", stop_reason="end_turn", model_served="oracle_retry")
+
+
+class OracleReadProvider:
+    """PIPELINE TEST ONLY (agentic conditions). Attempt 1 asks for two files (one real, one that does not exist) with
+    READ_FILE lines; attempt 2 answers with the frozen fix. Tests: file request -> files served in the next prompt ->
+    the request uses one attempt -> the checker runs only for the patch."""
+    name = "oracle_read"
+
+    def __init__(self, patch_text):
+        self.patch_text = patch_text
+        self.tag = None
+        self.calls = 0
+        self.prompts = []
+
+    def complete(self, system, user):
+        self.calls += 1
+        self.prompts.append(user)
+        if self.calls == 1:
+            return dict(text="Pipeline test: I want to see the build file first.\nREAD_FILE: pom.xml\nREAD_FILE: does/not/exist.txt\n",
+                        stop_reason="end_turn", model_served="oracle_read")
+        return dict(text="Pipeline test: correct patch.\n\n```diff\n" + self.patch_text.rstrip() + "\n```\n", stop_reason="end_turn", model_served="oracle_read")

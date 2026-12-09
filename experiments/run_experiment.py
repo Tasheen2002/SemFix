@@ -1,0 +1,164 @@
+"""Experiment runner for the 2x2 design (A, B, C, D) x n trials over the 56 BEHAVIORAL cases.
+
+Each (case, condition, trial) is one call of pipeline/scripts/repair.py with --preset <condition> and its own label
+`<label>__<condition>__t<trial>`, so the pipeline's own records stay the single source of detail. This script adds:
+  * CASE-MAJOR order: for each case, every trial of every condition is finished before the next case starts. If the
+    run stops (budget, quota, crash), every finished case has all its conditions, so the paired tests stay valid.
+  * one TRIAL ROW per (case, condition, trial) in experiments/runs/<label>/trials.jsonl, with: model requested and
+    served, KB fingerprint, scorer and gate, retrieved cases, attempts, file requests, every attempt's verdict,
+    REF per attempt, tokens (input, output, thinking, cached) and cost, flaky, test/build edits, time.
+  * RESUME: a finished trial row is never repeated (no paid call is ever made twice). LLM_ERROR stops the run; the
+    trial is redone on resume. INCONCLUSIVE (infrastructure) is redone ONCE on resume; the first record is kept as
+    case<N>.inconclusive1.json.
+  * BUDGET: --max-cost (USD) stops the run after the current case; prices come only from --price-in/--price-out
+    (USD per 1M tokens; thinking tokens are billed as output). No prices are built in.
+
+REF (handbook part 5): best fraction of the originally failing test classes fixed by an attempt with no regression;
+1.0 if REPAIRED; 0 for attempts without a harness result. Cases without recorded failing-class names: 1.0 if REPAIRED
+else 0. Class level: it differs from Byam's metric of the same name.
+
+Usage:
+  python -I experiments/run_experiment.py <root> --label pilot --conditions A,D --cases 13,1,70,20,163 --trials 1 \
+      --provider gemini --model <id> [--thinking low] [--price-in X --price-out Y --max-cost 5]
+  python -I experiments/run_experiment.py <root> --label dry --conditions A,B,C,D --cases 13 --provider manual --dry-run
+"""
+import argparse, datetime, json, os, shutil, subprocess, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+CONDITIONS = ("A", "B", "C", "D")
+NOT_DONE = (None, "LLM_ERROR", "AWAITING_MANUAL_RESPONSE", "DRY_RUN")   # redone on resume; never counted in results
+
+
+def trial_label(label, cond, trial):
+    return f"{label}__{cond}__t{trial}"
+
+
+def ref_of_attempt(h):
+    """REF of one attempt from its harness result (None if the attempt was not judged)."""
+    if h is None:
+        return None
+    if h.get("verdict") == "REPAIRED":
+        return 1.0
+    targets = h.get("target_classes") or {}
+    if not targets or h.get("regression_count", 0) or h.get("regressions"):
+        return 0.0
+    return sum(1 for v in targets.values() if v == "passed") / len(targets)
+
+
+def trial_row(root, label, cond, trial, case, price_in=None, price_out=None, seconds=None):
+    """Build the trial row from the pipeline record and the harness results it points to."""
+    P = lambda *x: os.path.join(root, *x)
+    rec = json.load(open(P("pipeline", "runs", trial_label(label, cond, trial), f"case{case}.json"), encoding="utf-8"))
+    attempts, tok = [], dict(input=0, output=0, thinking=0, cached=0)
+    served = set()
+    for at in rec["attempts"]:
+        h = None
+        if at.get("harness_result") and os.path.exists(P(at["harness_result"])):
+            h = json.load(open(P(at["harness_result"]), encoding="utf-8"))
+        u = (at.get("llm") or {}).get("usage") or {}
+        tok["input"] += u.get("input_tokens", 0) or 0
+        tok["output"] += u.get("output_tokens", 0) or 0
+        tok["thinking"] += u.get("thinking_tokens", 0) or 0
+        tok["cached"] += (u.get("cached_input_tokens") or u.get("cache_read_input_tokens") or 0)
+        if (at.get("llm") or {}).get("model_served"):
+            served.add(at["llm"]["model_served"])
+        attempts.append(dict(attempt=at["attempt"], verdict=at.get("verdict") or at.get("status"),
+                             failed_checks=at.get("failed_checks"), ref=ref_of_attempt(h), flaky=at.get("flaky", False),
+                             edits_tests=at.get("edits_tests"), edits_build=at.get("edits_build"),
+                             requested=at.get("requested"), tokens=dict(input=u.get("input_tokens", 0), output=u.get("output_tokens", 0),
+                                                                        thinking=u.get("thinking_tokens", 0))))
+    refs = [x["ref"] for x in attempts if x["ref"] is not None]
+    final = rec.get("final_verdict")
+    cost = None
+    if price_in is not None and price_out is not None:
+        cost = round(((tok["input"]) * price_in + (tok["output"] + tok["thinking"]) * price_out) / 1e6, 6)
+    return dict(label=label, case=case, condition=cond, trial=trial, preset=rec.get("preset"), final_verdict=final,
+                repaired=final == "REPAIRED", ref=1.0 if final == "REPAIRED" else (max(refs) if refs else 0.0),
+                attempts_used=rec.get("attempts_used"), max_attempts=rec.get("max_attempts"),
+                file_requests=rec.get("file_requests_used", 0), attempts=attempts,
+                model_requested=rec.get("model"), model_served=sorted(served), provider=rec.get("provider"),
+                thinking=rec.get("thinking"), kb_sha256=rec.get("kb_sha256"), scorer=rec.get("scorer"), gate=rec.get("gate"),
+                level=rec.get("level"), retrieved=[r["case"] for r in rec.get("retrieved", [])], tokens=tok, cost_usd=cost,
+                any_test_edit=any(x.get("edits_tests") for x in attempts), any_build_edit=any(x.get("edits_build") for x in attempts),
+                seconds=seconds, date=rec.get("date"), record=f"pipeline/runs/{trial_label(label, cond, trial)}/case{case}.json")
+
+
+def load_rows(path):
+    rows = {}
+    if os.path.exists(path):
+        for l in open(path, encoding="utf-8"):
+            if l.strip():
+                r = json.loads(l)
+                rows[(r["case"], r["condition"], r["trial"])] = r      # later rows replace earlier ones (re-runs)
+    return rows
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("root"); ap.add_argument("--label", required=True); ap.add_argument("--cases", required=True)
+    ap.add_argument("--conditions", default="A,B,C,D"); ap.add_argument("--trials", type=int, default=1)
+    ap.add_argument("--provider", required=True); ap.add_argument("--model"); ap.add_argument("--thinking")
+    ap.add_argument("--price-in", type=float); ap.add_argument("--price-out", type=float); ap.add_argument("--max-cost", type=float)
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args(argv)
+    root = a.root
+    P = lambda *x: os.path.join(root, *x)
+    conds = [c.strip() for c in a.conditions.split(",")]
+    assert all(c in CONDITIONS for c in conds), conds
+    if a.max_cost is not None and (a.price_in is None or a.price_out is None):
+        sys.exit("--max-cost needs --price-in and --price-out")
+    if a.cases == "all":
+        cases = sorted(c["case"] for c in json.load(open(P("fix_mining", "cases.json"), encoding="utf-8")))
+    else:
+        cases = [int(x) for x in a.cases.split(",")]
+    out_dir = P("experiments", "runs", a.label); os.makedirs(out_dir, exist_ok=True)
+    trials_path = os.path.join(out_dir, "trials.jsonl")
+    json.dump(dict(label=a.label, started=datetime.datetime.now().isoformat(timespec="seconds"), cases=cases, conditions=conds,
+                   trials=a.trials, provider=a.provider, model=a.model, thinking=a.thinking, price_in=a.price_in,
+                   price_out=a.price_out, max_cost=a.max_cost, dry_run=a.dry_run),
+              open(os.path.join(out_dir, "run_config.json"), "w", encoding="utf-8"), indent=1)
+    rows = load_rows(trials_path)
+    spent = sum(r.get("cost_usd") or 0 for r in rows.values() if r["label"] == a.label)
+    for case in cases:                                   # case-major
+        for trial in range(1, a.trials + 1):
+            for cond in conds:
+                key = (case, cond, trial)
+                prev = rows.get(key)
+                if prev and prev["final_verdict"] not in NOT_DONE and not a.dry_run:
+                    if prev["final_verdict"] != "INCONCLUSIVE" or prev.get("inconclusive_retried"):
+                        continue
+                tl = trial_label(a.label, cond, trial)
+                rec_path = P("pipeline", "runs", tl, f"case{case}.json")
+                retried = False
+                if prev and prev["final_verdict"] == "INCONCLUSIVE" and os.path.exists(rec_path):
+                    shutil.move(rec_path, rec_path.replace(".json", ".inconclusive1.json")); retried = True
+                cmd = [sys.executable, "-I", P("pipeline", "scripts", "repair.py"), root, "--cases", str(case), "--preset", cond,
+                       "--label", tl, "--provider", a.provider]
+                if a.model: cmd += ["--model", a.model]
+                if a.thinking: cmd += ["--thinking", a.thinking]
+                if a.dry_run: cmd += ["--dry-run"]
+                t0 = datetime.datetime.now()
+                subprocess.run(cmd)
+                secs = round((datetime.datetime.now() - t0).total_seconds())
+                if not os.path.exists(rec_path):
+                    sys.exit(f"case {case} {cond} t{trial}: no pipeline record was written; stopping")
+                row = trial_row(root, a.label, cond, trial, case, a.price_in, a.price_out, secs)
+                row["inconclusive_retried"] = retried
+                with open(trials_path, "a", encoding="utf-8") as f:
+                    f.write(json.dumps(row) + "\n")
+                rows[key] = row
+                spent += row.get("cost_usd") or 0
+                print(f"[{cond}] case {case} trial {trial} -> {row['final_verdict']} attempts={row['attempts_used']} "
+                      f"REF={row['ref']:.2f} tokens={sum(row['tokens'].values())}" + (f" cost=${row['cost_usd']:.4f}" if row['cost_usd'] is not None else ""), flush=True)
+                if row["final_verdict"] == "LLM_ERROR":
+                    sys.exit("LLM error: run stopped. Re-run the same command later; finished trials are kept.")
+                if row["final_verdict"] == "AWAITING_MANUAL_RESPONSE":
+                    sys.exit("waiting for a manual response (see the pipeline record); paste it, then re-run the same command.")
+        if a.max_cost is not None and spent >= a.max_cost:
+            print(f"budget reached (${spent:.2f} >= ${a.max_cost:.2f}) after case {case}; stopping with every finished case complete")
+            break
+    print(f"done. trials: {trials_path}  spent: ${spent:.4f}")
+
+
+if __name__ == "__main__":
+    main()

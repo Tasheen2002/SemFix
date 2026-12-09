@@ -38,6 +38,34 @@ BREAKING build log ─► breakage reader ─► retrieval (kb/, leakage-safe) �
 - 18 cases were missing the file their fix edits (config YAML, expected-output resources, test-logger POM lines);
 - a stray control character from an edit script broke the package-name rule.
 
+## Gemini provider (added 2026-12-01; model not chosen yet)
+
+`scripts/llm_gemini.py`, official `google-genai` SDK. **There is no default model:** every run must pass `--model <exact id>`, because the experiment model has not been chosen.
+- **Key:** `GOOGLE_API_KEY=...` in the git-ignored `.env` at the repository root. It is read at run time, never printed and never recorded.
+- **Settings:** temperature 0. Optional `--thinking minimal|low|medium|high|xhigh` or a token budget; keep one value for a whole study.
+- **Recorded per call:** model requested and served, thinking setting, input/output/thinking/cached tokens.
+- **Rate limits:** HTTP 429/5xx are retried with backoff (5 tries).
+- **Errors:** if a call still fails (for example the daily quota is used up), the case is saved as `LLM_ERROR`, the run stops cleanly, and the same command resumes later (LLM_ERROR cases are retried).
+- **Tests:** `tests/test_llm_gemini.py` (12 tests, fake client, no key).
+
+```
+python -I pipeline/scripts/llm_gemini.py <root> --list                       # models your key can use (free)
+python -I pipeline/scripts/llm_gemini.py <root> --ping --model <id>          # one tiny request
+python -I pipeline/scripts/repair.py <root> --cases 13 --preset D --provider gemini --model <id> --label golden1
+```
+
+## Agentic tool, presets and strict guards (added 2026-11-26, no LLM needed to test)
+
+| Option | What it does |
+|---|---|
+| `--preset A|B|C|D` | Handbook 2x2 design: **A** single, no RAG · **B** single + RAG · **C** up to 5 attempts with READ_FILE, no RAG · **D** the same with RAG. Sets `--condition`, `--attempts`, `--agentic` |
+| `--agentic` | Enables the **READ_FILE** tool. The model answers `READ_FILE: <path>` lines instead of a patch. **A request uses one attempt** and the checker is not run for it. At most 3 files per request, 20,000 characters per file, 40,000 per case; read-only, only files that exist at the breaking commit; `..`, absolute paths, backslashes and drive letters are refused; binary files are refused. The tool text is added to the system prompt only in agentic mode (still fixed, so it stays cacheable); the attempts left are shown in the user prompt |
+| `--strict-guards` | **Variant, off by default.** Blocks patches that edit `pom.xml`/build files or `src/test/` (the handbook's guards) before the checker runs; a blocked patch costs the attempt. The default allows those edits and judges the result with the five harness checks, because many real fixes need them |
+
+Every attempt now records `edits_tests` and `edits_build` (so the blind audit can look at each of them), and every case record stores the preset, `agentic`, `max_attempts`, `strict_guards` and `file_requests_used`.
+
+Code: `scripts/tools.py`. Tests: `tests/test_pipeline_tools.py` (22 tests, no Docker or LLM). Pipeline tests with Docker: `--provider oracle_read` (asks for a file, then returns the frozen fix) and `--strict-guards` with `--provider oracle`; see `runs/pipeline_test_read_file` (Case 13: FILE_REQUEST then REPAIRED, 2 attempts) and `runs/pipeline_test_strict_guards` (Case 2: GUARD_BLOCKED, the fix edits a POM).
+
 ## Usage
 
 ```
