@@ -1,0 +1,53 @@
+diff --git a/src/main/java/org/geoserver/shell/ScriptCommands.java b/src/main/java/org/geoserver/shell/ScriptCommands.java
+index 657dfa6..52cb941 100644
+--- a/src/main/java/org/geoserver/shell/ScriptCommands.java
++++ b/src/main/java/org/geoserver/shell/ScriptCommands.java
+@@ -295,7 +295,7 @@ public class ScriptCommands implements CommandMarker {
+         StringBuilder builder = new StringBuilder();
+         for (int i = 0; i < jsonArray.length(); i++) {
+             JSONObject jsonObject = jsonArray.getJSONObject(i);
+-            builder.append(jsonObject.getString("id")).append(" ")
++            builder.append(jsonObject.get("id")).append(" ")
+                     .append(jsonObject.get("engine"))
+                     .append(OsUtils.LINE_SEPARATOR);
+         }
+@@ -311,7 +311,7 @@ public class ScriptCommands implements CommandMarker {
+         String result = HTTPUtils.get(url, geoserver.getUser(), geoserver.getPassword());
+         JSONObject jsonObject = new JSONObject(result);
+         StringBuilder builder = new StringBuilder();
+-        builder.append(jsonObject.getString("id")).append(" ")
++        builder.append(jsonObject.get("id")).append(" ")
+                 .append(jsonObject.get("engine"))
+                 .append(OsUtils.LINE_SEPARATOR);
+         return builder.toString();
+diff --git a/src/main/java/org/geoserver/shell/SecurityCommands.java b/src/main/java/org/geoserver/shell/SecurityCommands.java
+index 26f805f..ad76541 100644
+--- a/src/main/java/org/geoserver/shell/SecurityCommands.java
++++ b/src/main/java/org/geoserver/shell/SecurityCommands.java
+@@ -70,7 +70,7 @@ public class SecurityCommands implements CommandMarker {
+         StringBuilder builder = new StringBuilder();
+         while(it.hasNext()) {
+             String key = it.next();
+-            builder.append(key).append(" = ").append(jsonObject.getString(key)).append(OsUtils.LINE_SEPARATOR);
++            builder.append(key).append(" = ").append(jsonObject.get(key)).append(OsUtils.LINE_SEPARATOR);
+         }
+         return builder.toString();
+     }
+@@ -119,7 +119,7 @@ public class SecurityCommands implements CommandMarker {
+         StringBuilder builder = new StringBuilder();
+         while(it.hasNext()) {
+             String key = it.next();
+-            builder.append(key).append(" = ").append(jsonObject.getString(key)).append(OsUtils.LINE_SEPARATOR);
++            builder.append(key).append(" = ").append(jsonObject.get(key)).append(OsUtils.LINE_SEPARATOR);
+         }
+         return builder.toString();
+     }
+@@ -168,7 +168,7 @@ public class SecurityCommands implements CommandMarker {
+         StringBuilder builder = new StringBuilder();
+         while(it.hasNext()) {
+             String key = it.next();
+-            builder.append(key).append(" = ").append(jsonObject.getString(key)).append(OsUtils.LINE_SEPARATOR);
++            builder.append(key).append(" = ").append(jsonObject.get(key)).append(OsUtils.LINE_SEPARATOR);
+         }
+         return builder.toString();
+     }

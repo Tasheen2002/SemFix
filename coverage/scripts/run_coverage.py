@@ -28,6 +28,12 @@ P = lambda *x: os.path.join(ROOT, *x)
 JACOCO = "0.8.12"
 AGENT, CLI = P("coverage", "tools", f"org.jacoco.agent-{JACOCO}-runtime.jar"), P("coverage", "tools", f"org.jacoco.cli-{JACOCO}-nodeps.jar")
 COMMAND = {163: "mvn clean test -B -pl json -am", 168: "mvn clean test -B -pl json -am"}   # as in the harness
+# pdb (Cases 2, 18, 132): JMockit's bytecode reader cannot parse the dynamic constant that JaCoCo >= 0.8.3 adds to Java
+# 11+ classes (28 test errors in v1). Excluding the test classes alone did not help (the mocked main classes are read
+# too), so these cases use the JaCoCo 0.8.2 agent, which predates that constant. The report tool stays 0.8.12.
+OLD_AGENT = {2: "0.8.2", 18: "0.8.2", 132: "0.8.2"}
+TEST_CLASSES = "*Test*"      # no "$" here: the value passes through a shell, which would expand it
+EXCLUDES = {2: TEST_CLASSES, 18: TEST_CLASSES, 132: TEST_CLASSES}
 
 cases = {c["case"]: c for c in json.load(open(P("fix_mining", "cases.json"), encoding="utf-8"))}
 index = {int(r["case_number"]): r for r in csv.DictReader(open(P("fix_mining", "fixes_v1.0", "fix_index.csv"), encoding="utf-8"))}
@@ -53,20 +59,20 @@ def project_packages(c):
     return sorted(p for p in pk if not any(q != p and p.startswith(q + ".") for q in pk))
 
 
-def bundle(patch_path):
+def bundle(patch_path, agent=AGENT):
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode="w") as t:
-        t.add(patch_path, "fix.patch"); t.add(AGENT, "agent.jar"); t.add(CLI, "cli.jar")
+        t.add(patch_path, "fix.patch"); t.add(agent, "agent.jar"); t.add(CLI, "cli.jar")
     return buf.getvalue()
 
 
-def script(cmd, includes):
+def script(cmd, includes, excludes=""):
     return f"""exec 2>&1
 mkdir -p /tmp/cov && tar -xf - -C /tmp/cov
 echo '=== GIT APPLY ==='
 if git apply -v /tmp/cov/fix.patch; then echo APPLY_OK; else echo APPLY_FAILED; exit 3; fi
 echo '=== BUILD WITH COVERAGE ==='
-export JAVA_TOOL_OPTIONS="-javaagent:/tmp/cov/agent.jar=destfile=/tmp/cov/jacoco.exec,append=true,includes={includes}"
+export JAVA_TOOL_OPTIONS="-javaagent:/tmp/cov/agent.jar=destfile=/tmp/cov/jacoco.exec,append=true,includes={includes}{",excludes=" + excludes if excludes else ""}"
 {cmd}; echo MAVEN_EXIT=$?
 unset JAVA_TOOL_OPTIONS
 echo '=== REPORT ==='
@@ -114,8 +120,8 @@ for n in todo:
     log_path = os.path.join(out_dir, f"case{n}.log")
     start = datetime.datetime.now()
     with open(log_path, "wb") as lout:
-        subprocess.run(["docker", "run", "--rm", "-i", "--name", f"coverage-case{n}", "--entrypoint", "sh", img, "-c", script(cmd, includes)],
-                       input=bundle(patch), stdout=lout, stderr=subprocess.STDOUT)
+        subprocess.run(["docker", "run", "--rm", "-i", "--name", f"coverage-case{n}", "--entrypoint", "sh", img, "-c", script(cmd, includes, EXCLUDES.get(n, ""))],
+                       input=bundle(patch, P("coverage", "tools", f"org.jacoco.agent-{OLD_AGENT[n]}-runtime.jar") if n in OLD_AGENT else AGENT), stdout=lout, stderr=subprocess.STDOUT)
     secs = round((datetime.datetime.now() - start).total_seconds())
     if not had and not a.keep_image:
         docker("rmi", img)
@@ -132,7 +138,7 @@ for n in todo:
     # keep the log readable: drop the base64 block once decoded
     if xml_path:
         open(log_path, "w", encoding="utf-8").write(text[:m.start(1)] + "(decoded to " + os.path.basename(xml_path) + ")\n" + text[m.end(1):])
-    rec = dict(case=n, date=datetime.date.today().isoformat(), jacoco=JACOCO, image=img, command=cmd, includes=includes,
+    rec = dict(case=n, date=datetime.date.today().isoformat(), jacoco=JACOCO, agent=OLD_AGENT.get(n, JACOCO), image=img, command=cmd, includes=includes, excludes=EXCLUDES.get(n, ""),
                patch=index[n]["patch"], seconds=secs, applied="APPLY_OK" in text, build=summary_from_log(text),
                xml=os.path.relpath(xml_path, ROOT) if xml_path else None)
     json.dump(rec, open(res_path, "w", encoding="utf-8"), indent=1)

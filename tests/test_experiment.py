@@ -144,3 +144,33 @@ def test_summarize_drops_incomplete_cases_from_paired_tests():
     s = ag.summarize(rows, {})
     assert s["paired"]["pairs"][0]["cases"] == 1
     assert any("lack some condition" in n for n in s["notes"])
+
+
+# ---------- hidden tests (level 2) ----------
+def test_hidden_verdict_assertion_tests():
+    assert rx.hidden_verdict(dict(LLM=dict(result="PASS"))) == "PASS"
+    assert rx.hidden_verdict(dict(LLM=dict(result="FAIL"))) == "FAIL"
+    assert rx.hidden_verdict(dict(LLM=dict(result="FIX_APPLY_FAILED"))) == "FAIL"
+    assert rx.hidden_verdict(dict(LLM=dict(result="DID_NOT_RUN"))) == "NOT_RUN"
+
+
+def test_hidden_verdict_differential_must_match_pre():
+    pre = {"0": "a", "1": "b"}
+    assert rx.hidden_verdict(dict(LLM=dict(result="PASS", observations={"0": "a", "1": "b"})), pre) == "PASS"
+    assert rx.hidden_verdict(dict(LLM=dict(result="PASS", observations={"0": "a", "1": "B"})), pre) == "FAIL"
+
+
+def test_run_hidden_skips_cases_without_hidden_tests_or_not_repaired(tmp_path):
+    rec = dict(final_verdict="REPAIRED", attempts=[dict(verdict="REPAIRED", patch="x.patch")])
+    assert rx.run_hidden(str(tmp_path), "l", "A", 1, 7, rec) is None          # no coverage/hidden_tests/case7
+    (tmp_path / "coverage" / "hidden_tests" / "case7").mkdir(parents=True)
+    assert rx.run_hidden(str(tmp_path), "l", "A", 1, 7, dict(rec, final_verdict="NOT_REPAIRED")) is None
+
+
+def test_verified_bsr_counts_hidden_failures():
+    rows = [dict(_row(1, "A", 1, True), verified=False, hidden=dict(verdict="FAIL")),
+            dict(_row(2, "A", 1, True), verified=True, hidden=dict(verdict="PASS")),
+            _row(3, "A", 1, True)]
+    a = ag.summarize(rows, {})["conditions"]["A"]
+    assert a["bsr_majority"] == 1.0 and a["verified_bsr_majority"] == pytest.approx(2 / 3)
+    assert a["hidden_checked"] == 2 and a["hidden_failed"] == 1

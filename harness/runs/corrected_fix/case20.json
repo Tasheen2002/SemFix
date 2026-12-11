@@ -1,0 +1,80 @@
+{
+ "case": 20,
+ "case_id": "19e20b0d69cb6dadbc54313cb6c6e5f70670ac93",
+ "label": "corrected_fix",
+ "harness_version": "v2.2",
+ "patch": "coverage\\corrected_fixes\\case20.patch",
+ "date": "2026-12-10",
+ "verdict": "REPAIRED",
+ "inconclusive_reason": "",
+ "flaky": false,
+ "attempts": [
+  {
+   "attempt": 1,
+   "log": "harness\\runs\\corrected_fix\\case20.log",
+   "seconds": 68,
+   "verdict": "REPAIRED",
+   "failed": [],
+   "regressions": []
+  }
+ ],
+ "checks": {
+  "APPLIES": true,
+  "BUILD": true,
+  "TARGET_FIXED": true,
+  "NO_REGRESSION": true,
+  "UPDATE_KEPT": true
+ },
+ "failed_checks": [],
+ "evaluation_mode": "compare to reference fix + tests",
+ "reference_group": "DEVELOPER_FIX",
+ "command": "mvn clean test -B",
+ "tree_command": "mvn -B -DskipTests test-compile dependency:tree -Dincludes=com.thoughtworks.xstream:xstream",
+ "seconds": 68,
+ "build": {
+  "status": "SUCCESS",
+  "maven_exit": "0",
+  "tests": 5,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+ },
+ "pre_baseline": {
+  "tests": 5,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+ },
+ "target_classes": {
+  "org.apache.log4j.chainsaw.LogPanelPreferenceModelTest": "passed"
+ },
+ "regressions": [],
+ "regression_count": 0,
+ "dependency": "com.thoughtworks.xstream:xstream",
+ "new_version": "1.4.19",
+ "resolved_versions": [
+  "1.4.19"
+ ],
+ "info": {
+  "files_changed": [
+   "src/test/java/org/apache/log4j/chainsaw/LogPanelPreferenceModelTest.java",
+   "src/main/java/org/apache/log4j/chainsaw/ApplicationPreferenceModelSaver.java",
+   "src/main/java/org/apache/log4j/chainsaw/ChainsawTabbedPane.java",
+   "src/main/java/org/apache/log4j/chainsaw/LogPanel.java",
+   "src/main/java/org/apache/log4j/chainsaw/prefs/MRUFileList.java",
+   "src/main/java/org/apache/log4j/chainsaw/prefs/XStreamTypes.java"
+  ],
+  "test_files_changed": [
+   "src/test/java/org/apache/log4j/chainsaw/LogPanelPreferenceModelTest.java"
+  ],
+  "test_files_deleted": [],
+  "net_test_annotations_removed": 0,
+  "classes_with_fewer_tests_than_pre": [],
+  "reference_fix_file_overlap": 0.167,
+  "identical_to_reference_fix": false
+ },
+ "notes": [],
+ "log": "harness\\runs\\corrected_fix\\case20.log",
+ "image": "ghcr.io/chains-project/breaking-updates:19e20b0d69cb6dadbc54313cb6c6e5f70670ac93-breaking",
+ "source": "repair harness v2.2 (Claude); AI evaluation"
+}

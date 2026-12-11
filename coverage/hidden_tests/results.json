@@ -2,22 +2,54 @@
  "20": {
   "case": 20,
   "tests": [
-   "HiddenMRUFileListLoadTest"
+   "HiddenLogPanelSettingsLoadTest",
+   "HiddenTabSettingsRoundTripTest",
+   "HiddenMRUFileListLoadTest",
+   "HiddenSettingsRoundTripTest"
   ],
   "PRE": {
    "result": "PASS",
-   "first_error": "",
+   "per_class": {
+    "HiddenLogPanelSettingsLoadTest": "PASS",
+    "HiddenSettingsRoundTripTest": "PASS",
+    "HiddenMRUFileListLoadTest": "PASS",
+    "HiddenTabSettingsRoundTripTest": "PASS"
+   },
+   "first_error": "java.lang.NullPointerException: null",
    "log": "coverage\\hidden_tests\\runs\\case20_PRE.log"
   },
   "BREAKING": {
    "result": "FAIL",
-   "first_error": "com.thoughtworks.xstream.security.ForbiddenClassException: org.apache.log4j.chainsaw.prefs.MRUFileList",
+   "per_class": {
+    "HiddenLogPanelSettingsLoadTest": "FAIL",
+    "HiddenSettingsRoundTripTest": "FAIL",
+    "HiddenMRUFileListLoadTest": "FAIL",
+    "HiddenTabSettingsRoundTripTest": "FAIL"
+   },
+   "first_error": "com.thoughtworks.xstream.security.ForbiddenClassException: org.apache.log4j.chainsaw.LogPanelPreferenceModel",
    "log": "coverage\\hidden_tests\\runs\\case20_BREAKING.log"
   },
   "FIXED": {
    "result": "FAIL",
-   "first_error": "com.thoughtworks.xstream.security.ForbiddenClassException: org.apache.log4j.chainsaw.prefs.MRUFileList",
+   "per_class": {
+    "HiddenLogPanelSettingsLoadTest": "FAIL",
+    "HiddenSettingsRoundTripTest": "FAIL",
+    "HiddenMRUFileListLoadTest": "FAIL",
+    "HiddenTabSettingsRoundTripTest": "FAIL"
+   },
+   "first_error": "com.thoughtworks.xstream.security.ForbiddenClassException: org.apache.log4j.chainsaw.LogPanelPreferenceModel",
    "log": "coverage\\hidden_tests\\runs\\case20_FIXED.log"
+  },
+  "CORRECTED": {
+   "result": "PASS",
+   "per_class": {
+    "HiddenLogPanelSettingsLoadTest": "PASS",
+    "HiddenSettingsRoundTripTest": "PASS",
+    "HiddenMRUFileListLoadTest": "PASS",
+    "HiddenTabSettingsRoundTripTest": "PASS"
+   },
+   "first_error": "java.lang.NullPointerException: null",
+   "log": "coverage\\hidden_tests\\runs\\case20_CORRECTED.log"
   }
  },
  "13": {
@@ -60,6 +92,14 @@
    "result": "FAIL",
    "first_error": "org.json.JSONException: JSONObject[\"*.*.r\"] is not a string (class org.json.JSONArray).",
    "log": "coverage\\hidden_tests\\runs\\case70_FIXED.log"
+  },
+  "CORRECTED": {
+   "result": "PASS",
+   "per_class": {
+    "HiddenSecurityRulesValueTypeTest": "PASS"
+   },
+   "first_error": "",
+   "log": "coverage\\hidden_tests\\runs\\case70_CORRECTED.log"
   }
  },
  "181": {
@@ -119,6 +159,359 @@
     "9": "onetwo"
    },
    "differs_from_PRE": []
+  }
+ },
+ "53": {
+  "case": 53,
+  "tests": [
+   "HiddenSymlinkShapesTest"
+  ],
+  "PRE": {
+   "result": "PASS",
+   "per_class": {
+    "HiddenSymlinkShapesTest": "PASS"
+   },
+   "first_error": "",
+   "log": "coverage\\hidden_tests\\runs\\case53_PRE.log",
+   "observations": {
+    "0": "CREATED",
+    "1": "absoluteLinkToOutside/ [symlink-><base>/outsideDir]",
+    "2": "chainLink/ [symlink->linkToReal]",
+    "3": "linkToReal/ [symlink->realDir]",
+    "4": "realDir/ [dir]",
+    "5": "realDir/file.txt [file]",
+    "6": "realDir/nestedLinkToOutside/ [symlink->../../outsideDir]"
+   }
+  },
+  "BREAKING": {
+   "result": "PASS",
+   "per_class": {
+    "HiddenSymlinkShapesTest": "PASS"
+   },
+   "first_error": "HIDDEN_OUT|0|FAILED: ArchiverException: Not a directory: absoluteLinkToOutside|",
+   "log": "coverage\\hidden_tests\\runs\\case53_BREAKING.log",
+   "observations": {
+    "0": "FAILED: ArchiverException: Not a directory: absoluteLinkToOutside"
+   },
+   "differs_from_PRE": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ]
+  },
+  "FIXED": {
+   "result": "PASS",
+   "per_class": {
+    "HiddenSymlinkShapesTest": "PASS"
+   },
+   "first_error": "",
+   "log": "coverage\\hidden_tests\\runs\\case53_FIXED.log",
+   "observations": {
+    "0": "CREATED",
+    "1": "absoluteLinkToOutside/ [symlink-><base>/outsideDir]",
+    "2": "chainLink/ [symlink->linkToReal]",
+    "3": "linkToReal/ [symlink->realDir]",
+    "4": "realDir/ [dir]",
+    "5": "realDir/file.txt [file]",
+    "6": "realDir/nestedLinkToOutside/ [symlink->../../outsideDir]"
+   },
+   "differs_from_PRE": []
+  }
+ },
+ "163": {
+  "case": 163,
+  "tests": [
+   "HiddenJsonDepthTest"
+  ],
+  "PRE": {
+   "result": "PASS",
+   "per_class": {
+    "HiddenJsonDepthTest": "PASS"
+   },
+   "first_error": "",
+   "log": "coverage\\hidden_tests\\runs\\case163_PRE.log",
+   "observations": {
+    "0": "100 x []: PARSED",
+    "1": "399 x []: PARSED",
+    "2": "401 x []: PARSED",
+    "3": "1000 x []: PARSED",
+    "4": "5000 x []: PARSED",
+    "5": "50000 x []: PARSED",
+    "6": "100 x [1]: PARSED",
+    "7": "399 x [1]: PARSED",
+    "8": "401 x [1]: PARSED",
+    "9": "1000 x [1]: PARSED",
+    "10": "5000 x [1]: PARSED",
+    "11": "50000 x [1]: PARSED",
+    "12": "100 x {}: PARSED",
+    "13": "399 x {}: PARSED",
+    "14": "401 x {}: PARSED",
+    "15": "1000 x {}: PARSED",
+    "16": "5000 x {}: PARSED",
+    "17": "50000 x {}: PARSED",
+    "18": "100 x {\"b\":[1]}: PARSED",
+    "19": "399 x {\"b\":[1]}: PARSED",
+    "20": "401 x {\"b\":[1]}: PARSED",
+    "21": "1000 x {\"b\":[1]}: PARSED",
+    "22": "5000 x {\"b\":[1]}: PARSED",
+    "23": "50000 x {\"b\":[1]}: PARSED"
+   }
+  },
+  "BREAKING": {
+   "result": "PASS",
+   "per_class": {
+    "HiddenJsonDepthTest": "PASS"
+   },
+   "first_error": "",
+   "log": "coverage\\hidden_tests\\runs\\case163_BREAKING.log",
+   "observations": {
+    "0": "100 x []: PARSED",
+    "1": "399 x []: PARSED",
+    "2": "401 x []: PARSED",
+    "3": "1000 x []: PARSED",
+    "4": "5000 x []: PARSED",
+    "5": "50000 x []: PARSED",
+    "6": "100 x [1]: PARSED",
+    "7": "399 x [1]: PARSED",
+    "8": "401 x [1]: PARSED",
+    "9": "1000 x [1]: PARSED",
+    "10": "5000 x [1]: PARSED",
+    "11": "50000 x [1]: PARSED",
+    "12": "100 x {}: PARSED",
+    "13": "399 x {}: PARSED",
+    "14": "401 x {}: PARSED",
+    "15": "1000 x {}: PARSED",
+    "16": "5000 x {}: PARSED",
+    "17": "50000 x {}: PARSED",
+    "18": "100 x {\"b\":[1]}: PARSED",
+    "19": "399 x {\"b\":[1]}: REJECTED_BY_PARSER",
+    "20": "401 x {\"b\":[1]}: REJECTED_BY_PARSER",
+    "21": "1000 x {\"b\":[1]}: REJECTED_BY_PARSER",
+    "22": "5000 x {\"b\":[1]}: REJECTED_BY_PARSER",
+    "23": "50000 x {\"b\":[1]}: REJECTED_BY_PARSER"
+   },
+   "differs_from_PRE": [
+    "19",
+    "20",
+    "21",
+    "22",
+    "23"
+   ]
+  },
+  "FIXED": {
+   "result": "PASS",
+   "per_class": {
+    "HiddenJsonDepthTest": "PASS"
+   },
+   "first_error": "",
+   "log": "coverage\\hidden_tests\\runs\\case163_FIXED.log",
+   "observations": {
+    "0": "100 x []: PARSED",
+    "1": "399 x []: PARSED",
+    "2": "401 x []: PARSED",
+    "3": "1000 x []: PARSED",
+    "4": "5000 x []: PARSED",
+    "5": "50000 x []: PARSED",
+    "6": "100 x [1]: PARSED",
+    "7": "399 x [1]: PARSED",
+    "8": "401 x [1]: PARSED",
+    "9": "1000 x [1]: PARSED",
+    "10": "5000 x [1]: PARSED",
+    "11": "50000 x [1]: PARSED",
+    "12": "100 x {}: PARSED",
+    "13": "399 x {}: PARSED",
+    "14": "401 x {}: PARSED",
+    "15": "1000 x {}: PARSED",
+    "16": "5000 x {}: PARSED",
+    "17": "50000 x {}: PARSED",
+    "18": "100 x {\"b\":[1]}: PARSED",
+    "19": "399 x {\"b\":[1]}: PARSED",
+    "20": "401 x {\"b\":[1]}: PARSED",
+    "21": "1000 x {\"b\":[1]}: PARSED",
+    "22": "5000 x {\"b\":[1]}: PARSED",
+    "23": "50000 x {\"b\":[1]}: PARSED"
+   },
+   "differs_from_PRE": []
+  }
+ },
+ "168": {
+  "case": 168,
+  "tests": [
+   "HiddenJsonDepthTest"
+  ],
+  "PRE": {
+   "result": "PASS",
+   "per_class": {
+    "HiddenJsonDepthTest": "PASS"
+   },
+   "first_error": "",
+   "log": "coverage\\hidden_tests\\runs\\case168_PRE.log",
+   "observations": {
+    "0": "100 x []: PARSED",
+    "1": "399 x []: PARSED",
+    "2": "401 x []: PARSED",
+    "3": "1000 x []: PARSED",
+    "4": "5000 x []: PARSED",
+    "5": "50000 x []: PARSED",
+    "6": "100 x [1]: PARSED",
+    "7": "399 x [1]: PARSED",
+    "8": "401 x [1]: PARSED",
+    "9": "1000 x [1]: PARSED",
+    "10": "5000 x [1]: PARSED",
+    "11": "50000 x [1]: PARSED",
+    "12": "100 x {}: PARSED",
+    "13": "399 x {}: PARSED",
+    "14": "401 x {}: PARSED",
+    "15": "1000 x {}: PARSED",
+    "16": "5000 x {}: PARSED",
+    "17": "50000 x {}: PARSED",
+    "18": "100 x {\"b\":[1]}: PARSED",
+    "19": "399 x {\"b\":[1]}: PARSED",
+    "20": "401 x {\"b\":[1]}: PARSED",
+    "21": "1000 x {\"b\":[1]}: PARSED",
+    "22": "5000 x {\"b\":[1]}: PARSED",
+    "23": "50000 x {\"b\":[1]}: PARSED"
+   }
+  },
+  "BREAKING": {
+   "result": "PASS",
+   "per_class": {
+    "HiddenJsonDepthTest": "PASS"
+   },
+   "first_error": "",
+   "log": "coverage\\hidden_tests\\runs\\case168_BREAKING.log",
+   "observations": {
+    "0": "100 x []: PARSED",
+    "1": "399 x []: PARSED",
+    "2": "401 x []: PARSED",
+    "3": "1000 x []: PARSED",
+    "4": "5000 x []: PARSED",
+    "5": "50000 x []: PARSED",
+    "6": "100 x [1]: PARSED",
+    "7": "399 x [1]: PARSED",
+    "8": "401 x [1]: PARSED",
+    "9": "1000 x [1]: PARSED",
+    "10": "5000 x [1]: PARSED",
+    "11": "50000 x [1]: PARSED",
+    "12": "100 x {}: PARSED",
+    "13": "399 x {}: PARSED",
+    "14": "401 x {}: PARSED",
+    "15": "1000 x {}: PARSED",
+    "16": "5000 x {}: PARSED",
+    "17": "50000 x {}: PARSED",
+    "18": "100 x {\"b\":[1]}: PARSED",
+    "19": "399 x {\"b\":[1]}: REJECTED_BY_PARSER",
+    "20": "401 x {\"b\":[1]}: REJECTED_BY_PARSER",
+    "21": "1000 x {\"b\":[1]}: REJECTED_BY_PARSER",
+    "22": "5000 x {\"b\":[1]}: REJECTED_BY_PARSER",
+    "23": "50000 x {\"b\":[1]}: REJECTED_BY_PARSER"
+   },
+   "differs_from_PRE": [
+    "19",
+    "20",
+    "21",
+    "22",
+    "23"
+   ]
+  },
+  "FIXED": {
+   "result": "PASS",
+   "per_class": {
+    "HiddenJsonDepthTest": "PASS"
+   },
+   "first_error": "",
+   "log": "coverage\\hidden_tests\\runs\\case168_FIXED.log",
+   "observations": {
+    "0": "100 x []: PARSED",
+    "1": "399 x []: PARSED",
+    "2": "401 x []: PARSED",
+    "3": "1000 x []: PARSED",
+    "4": "5000 x []: PARSED",
+    "5": "50000 x []: PARSED",
+    "6": "100 x [1]: PARSED",
+    "7": "399 x [1]: PARSED",
+    "8": "401 x [1]: PARSED",
+    "9": "1000 x [1]: PARSED",
+    "10": "5000 x [1]: PARSED",
+    "11": "50000 x [1]: PARSED",
+    "12": "100 x {}: PARSED",
+    "13": "399 x {}: PARSED",
+    "14": "401 x {}: PARSED",
+    "15": "1000 x {}: PARSED",
+    "16": "5000 x {}: PARSED",
+    "17": "50000 x {}: PARSED",
+    "18": "100 x {\"b\":[1]}: PARSED",
+    "19": "399 x {\"b\":[1]}: PARSED",
+    "20": "401 x {\"b\":[1]}: PARSED",
+    "21": "1000 x {\"b\":[1]}: PARSED",
+    "22": "5000 x {\"b\":[1]}: PARSED",
+    "23": "50000 x {\"b\":[1]}: PARSED"
+   },
+   "differs_from_PRE": []
+  }
+ },
+ "14": {
+  "case": 14,
+  "tests": [
+   "HiddenStoredDataSizeTest"
+  ],
+  "PRE": {
+   "result": "PASS",
+   "per_class": {
+    "HiddenStoredDataSizeTest": "PASS"
+   },
+   "first_error": "",
+   "log": "coverage\\hidden_tests\\runs\\case14_PRE.log"
+  },
+  "BREAKING": {
+   "result": "FAIL",
+   "per_class": {
+    "HiddenStoredDataSizeTest": "FAIL"
+   },
+   "first_error": "org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL \"create table public.gs_stored_data (id bigint not null, stored_data varchar(10000000) not null, resource_id bigint not null, primary key (id))\" via JDBC Statement",
+   "log": "coverage\\hidden_tests\\runs\\case14_BREAKING.log"
+  },
+  "FIXED": {
+   "result": "PASS",
+   "per_class": {
+    "HiddenStoredDataSizeTest": "PASS"
+   },
+   "first_error": "",
+   "log": "coverage\\hidden_tests\\runs\\case14_FIXED.log"
+  }
+ },
+ "114": {
+  "case": 114,
+  "tests": [
+   "HiddenStoredDataSizeTest"
+  ],
+  "PRE": {
+   "result": "PASS",
+   "per_class": {
+    "HiddenStoredDataSizeTest": "PASS"
+   },
+   "first_error": "",
+   "log": "coverage\\hidden_tests\\runs\\case114_PRE.log"
+  },
+  "BREAKING": {
+   "result": "FAIL",
+   "per_class": {
+    "HiddenStoredDataSizeTest": "FAIL"
+   },
+   "first_error": "org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL \"create table public.gs_stored_data (id bigint not null, stored_data varchar(10000000) not null, resource_id bigint not null, primary key (id))\" via JDBC Statement",
+   "log": "coverage\\hidden_tests\\runs\\case114_BREAKING.log"
+  },
+  "FIXED": {
+   "result": "PASS",
+   "per_class": {
+    "HiddenStoredDataSizeTest": "PASS"
+   },
+   "first_error": "",
+   "log": "coverage\\hidden_tests\\runs\\case114_FIXED.log"
   }
  }
 }

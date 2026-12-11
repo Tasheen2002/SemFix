@@ -1,5 +1,8 @@
+'/tmp/h/tests/./src/test/java/org/apache/log4j/chainsaw/HiddenTabSettingsRoundTripTest.java' -> '././src/test/java/org/apache/log4j/chainsaw/HiddenTabSettingsRoundTripTest.java'
+'/tmp/h/tests/./src/test/java/org/apache/log4j/chainsaw/prefs/HiddenSettingsRoundTripTest.java' -> '././src/test/java/org/apache/log4j/chainsaw/prefs/HiddenSettingsRoundTripTest.java'
 '/tmp/h/tests/./src/test/java/org/apache/log4j/chainsaw/prefs/HiddenMRUFileListLoadTest.java' -> '././src/test/java/org/apache/log4j/chainsaw/prefs/HiddenMRUFileListLoadTest.java'
 '/tmp/h/tests/./src/test/java/org/apache/log4j/chainsaw/prefs' -> '././src/test/java/org/apache/log4j/chainsaw/prefs'
+'/tmp/h/tests/./src/test/java/org/apache/log4j/chainsaw/HiddenLogPanelSettingsLoadTest.java' -> '././src/test/java/org/apache/log4j/chainsaw/HiddenLogPanelSettingsLoadTest.java'
 '/tmp/h/tests/./src/test/java/org/apache/log4j/chainsaw' -> '././src/test/java/org/apache/log4j/chainsaw'
 '/tmp/h/tests/./src/test/java/org/apache/log4j' -> '././src/test/java/org/apache/log4j'
 '/tmp/h/tests/./src/test/java/org/apache' -> '././src/test/java/org/apache'
@@ -47,16 +50,115 @@
 [INFO] 
 [INFO] --- compiler:3.8.1:testCompile (default-testCompile) @ apache-chainsaw ---
 [INFO] Changes detected - recompiling the module!
-[INFO] Compiling 5 source files to /logging-chainsaw/target/test-classes
+[INFO] Compiling 8 source files to /logging-chainsaw/target/test-classes
+[INFO] /logging-chainsaw/src/test/java/org/apache/log4j/chainsaw/HiddenLogPanelSettingsLoadTest.java: /logging-chainsaw/src/test/java/org/apache/log4j/chainsaw/HiddenLogPanelSettingsLoadTest.java uses unchecked or unsafe operations.
+[INFO] /logging-chainsaw/src/test/java/org/apache/log4j/chainsaw/HiddenLogPanelSettingsLoadTest.java: Recompile with -Xlint:unchecked for details.
 [INFO] 
 [INFO] --- surefire:2.22.2:test (default-test) @ apache-chainsaw ---
 [INFO] 
 [INFO] -------------------------------------------------------
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
+[INFO] Running org.apache.log4j.chainsaw.HiddenLogPanelSettingsLoadTest
+create the chainsaw appender
+2026-12-10 12:15:07,159 main ERROR No layout set for the appender named [chainsaw].
+2026-12-10 12:15:07,161 main ERROR No OutputStreamManager set for the appender named [chainsaw].
+12:15:07.370 [main] INFO  org.apache.log4j.chainsaw.LogPanel - configuration for panel exists: /tmp/hidden-home14664309080673486550/.chainsaw/hidden-panel.xml - hidden-panel, loading
+12:15:07.396 [main] INFO  org.apache.log4j.chainsaw.LogPanel - unable to load configuration for panel: /tmp/hidden-home14664309080673486550/.chainsaw/hidden-panel.xml - hidden-panel - using default settings
+com.thoughtworks.xstream.security.ForbiddenClassException: org.apache.log4j.chainsaw.LogPanelPreferenceModel
+	at com.thoughtworks.xstream.security.NoTypePermission.allows(NoTypePermission.java:26) ~[xstream-1.4.19.jar:1.4.19]
+	at com.thoughtworks.xstream.mapper.SecurityMapper.realClass(SecurityMapper.java:74) ~[xstream-1.4.19.jar:1.4.19]
+	at com.thoughtworks.xstream.mapper.MapperWrapper.realClass(MapperWrapper.java:125) ~[xstream-1.4.19.jar:1.4.19]
+	at com.thoughtworks.xstream.mapper.CachingMapper.realClass(CachingMapper.java:47) ~[xstream-1.4.19.jar:1.4.19]
+	at com.thoughtworks.xstream.core.util.HierarchicalStreams.readClassType(HierarchicalStreams.java:29) ~[xstream-1.4.19.jar:1.4.19]
+	at com.thoughtworks.xstream.core.TreeUnmarshaller.start(TreeUnmarshaller.java:135) ~[xstream-1.4.19.jar:1.4.19]
+	at com.thoughtworks.xstream.core.AbstractTreeMarshallingStrategy.unmarshal(AbstractTreeMarshallingStrategy.java:32) ~[xstream-1.4.19.jar:1.4.19]
+	at com.thoughtworks.xstream.XStream.unmarshal(XStream.java:1421) ~[xstream-1.4.19.jar:1.4.19]
+	at com.thoughtworks.xstream.XStream$4.readFromStream(XStream.java:2102) ~[xstream-1.4.19.jar:1.4.19]
+	at com.thoughtworks.xstream.core.util.CustomObjectInputStream.readObjectOverride(CustomObjectInputStream.java:123) ~[xstream-1.4.19.jar:1.4.19]
+	at java.io.ObjectInputStream.readObject(ObjectInputStream.java:480) ~[?:?]
+	at java.io.ObjectInputStream.readObject(ObjectInputStream.java:447) ~[?:?]
+	at org.apache.log4j.chainsaw.LogPanel.loadSettings(LogPanel.java:1967) [classes/:?]
+	at org.apache.log4j.chainsaw.HiddenLogPanelSettingsLoadTest.testSavedPanelSettingsCanBeRead(HiddenLogPanelSettingsLoadTest.java:73) [test-classes/:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[?:?]
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
+	at java.lang.reflect.Method.invoke(Method.java:566) ~[?:?]
+	at junit.framework.TestCase.runTest(TestCase.java:154) [junit-3.8.1.jar:?]
+	at junit.framework.TestCase.runBare(TestCase.java:127) [junit-3.8.1.jar:?]
+	at junit.framework.TestResult$1.protect(TestResult.java:106) [junit-3.8.1.jar:?]
+	at junit.framework.TestResult.runProtected(TestResult.java:124) [junit-3.8.1.jar:?]
+	at junit.framework.TestResult.run(TestResult.java:109) [junit-3.8.1.jar:?]
+	at junit.framework.TestCase.run(TestCase.java:118) [junit-3.8.1.jar:?]
+	at junit.framework.TestSuite.runTest(TestSuite.java:208) [junit-3.8.1.jar:?]
+	at junit.framework.TestSuite.run(TestSuite.java:203) [junit-3.8.1.jar:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[?:?]
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
+	at java.lang.reflect.Method.invoke(Method.java:566) ~[?:?]
+	at org.apache.maven.surefire.junit.JUnitTestSet.execute(JUnitTestSet.java:100) [surefire-junit3-2.22.2.jar:2.22.2]
+	at org.apache.maven.surefire.junit.JUnit3Provider.executeTestSet(JUnit3Provider.java:140) [surefire-junit3-2.22.2.jar:2.22.2]
+	at org.apache.maven.surefire.junit.JUnit3Provider.invoke(JUnit3Provider.java:113) [surefire-junit3-2.22.2.jar:2.22.2]
+	at org.apache.maven.surefire.booter.ForkedBooter.invokeProviderInSameClassLoader(ForkedBooter.java:384) [surefire-booter-2.22.2.jar:2.22.2]
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:345) [surefire-booter-2.22.2.jar:2.22.2]
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:126) [surefire-booter-2.22.2.jar:2.22.2]
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:418) [surefire-booter-2.22.2.jar:2.22.2]
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 1.692 s <<< FAILURE! - in org.apache.log4j.chainsaw.HiddenLogPanelSettingsLoadTest
+[ERROR] testSavedPanelSettingsCanBeRead(org.apache.log4j.chainsaw.HiddenLogPanelSettingsLoadTest)  Time elapsed: 1.673 s  <<< FAILURE!
+junit.framework.AssertionFailedError: saved panel settings were not read (java.lang.NullPointerException) expected:<12345> but was:<0>
+	at junit.framework.Assert.fail(Assert.java:47)
+	at junit.framework.Assert.failNotEquals(Assert.java:282)
+	at junit.framework.Assert.assertEquals(Assert.java:64)
+	at junit.framework.Assert.assertEquals(Assert.java:201)
+	at org.apache.log4j.chainsaw.HiddenLogPanelSettingsLoadTest.testSavedPanelSettingsCanBeRead(HiddenLogPanelSettingsLoadTest.java:77)
+
+[INFO] Running org.apache.log4j.chainsaw.prefs.HiddenSettingsRoundTripTest
+com.thoughtworks.xstream.security.ForbiddenClassException: org.apache.log4j.chainsaw.ApplicationPreferenceModel
+	at com.thoughtworks.xstream.security.NoTypePermission.allows(NoTypePermission.java:26)
+	at com.thoughtworks.xstream.mapper.SecurityMapper.realClass(SecurityMapper.java:74)
+	at com.thoughtworks.xstream.mapper.MapperWrapper.realClass(MapperWrapper.java:125)
+	at com.thoughtworks.xstream.mapper.CachingMapper.realClass(CachingMapper.java:47)
+	at com.thoughtworks.xstream.core.util.HierarchicalStreams.readClassType(HierarchicalStreams.java:29)
+	at com.thoughtworks.xstream.core.TreeUnmarshaller.start(TreeUnmarshaller.java:135)
+	at com.thoughtworks.xstream.core.AbstractTreeMarshallingStrategy.unmarshal(AbstractTreeMarshallingStrategy.java:32)
+	at com.thoughtworks.xstream.XStream.unmarshal(XStream.java:1421)
+	at com.thoughtworks.xstream.XStream.unmarshal(XStream.java:1399)
+	at com.thoughtworks.xstream.XStream.fromXML(XStream.java:1284)
+	at org.apache.log4j.chainsaw.ApplicationPreferenceModelSaver.loadSettings(ApplicationPreferenceModelSaver.java:59)
+	at org.apache.log4j.chainsaw.prefs.HiddenSettingsRoundTripTest.testApplicationSettingsSurviveSaveAndLoad(HiddenSettingsRoundTripTest.java:37)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at junit.framework.TestCase.runTest(TestCase.java:154)
+	at junit.framework.TestCase.runBare(TestCase.java:127)
+	at junit.framework.TestResult$1.protect(TestResult.java:106)
+	at junit.framework.TestResult.runProtected(TestResult.java:124)
+	at junit.framework.TestResult.run(TestResult.java:109)
+	at junit.framework.TestCase.run(TestCase.java:118)
+	at junit.framework.TestSuite.runTest(TestSuite.java:208)
+	at junit.framework.TestSuite.run(TestSuite.java:203)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.maven.surefire.junit.JUnitTestSet.execute(JUnitTestSet.java:100)
+	at org.apache.maven.surefire.junit.JUnit3Provider.executeTestSet(JUnit3Provider.java:140)
+	at org.apache.maven.surefire.junit.JUnit3Provider.invoke(JUnit3Provider.java:113)
+	at org.apache.maven.surefire.booter.ForkedBooter.invokeProviderInSameClassLoader(ForkedBooter.java:384)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:345)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:126)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:418)
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.008 s <<< FAILURE! - in org.apache.log4j.chainsaw.prefs.HiddenSettingsRoundTripTest
+[ERROR] testApplicationSettingsSurviveSaveAndLoad(org.apache.log4j.chainsaw.prefs.HiddenSettingsRoundTripTest)  Time elapsed: 0.006 s  <<< FAILURE!
+junit.framework.AssertionFailedError: the application deleted its own settings file while loading it
+	at junit.framework.Assert.fail(Assert.java:47)
+	at junit.framework.Assert.assertTrue(Assert.java:20)
+	at org.apache.log4j.chainsaw.prefs.HiddenSettingsRoundTripTest.testApplicationSettingsSurviveSaveAndLoad(HiddenSettingsRoundTripTest.java:39)
+
 [INFO] Running org.apache.log4j.chainsaw.prefs.HiddenMRUFileListLoadTest
-[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.882 s <<< FAILURE! - in org.apache.log4j.chainsaw.prefs.HiddenMRUFileListLoadTest
-[ERROR] testSavedMruListCanBeLoadedByTheApplication(org.apache.log4j.chainsaw.prefs.HiddenMRUFileListLoadTest)  Time elapsed: 0.868 s  <<< ERROR!
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0 s <<< FAILURE! - in org.apache.log4j.chainsaw.prefs.HiddenMRUFileListLoadTest
+[ERROR] testSavedMruListCanBeLoadedByTheApplication(org.apache.log4j.chainsaw.prefs.HiddenMRUFileListLoadTest)  Time elapsed: 0 s  <<< ERROR!
 com.thoughtworks.xstream.security.ForbiddenClassException: org.apache.log4j.chainsaw.prefs.MRUFileList
 	at com.thoughtworks.xstream.security.NoTypePermission.allows(NoTypePermission.java:26)
 	at com.thoughtworks.xstream.mapper.SecurityMapper.realClass(SecurityMapper.java:74)
@@ -72,19 +174,67 @@ com.thoughtworks.xstream.security.ForbiddenClassException: org.apache.log4j.chai
 	at org.apache.log4j.chainsaw.prefs.MRUFileList.loadLog4jMRUListFromXML(MRUFileList.java:101)
 	at org.apache.log4j.chainsaw.prefs.HiddenMRUFileListLoadTest.testSavedMruListCanBeLoadedByTheApplication(HiddenMRUFileListLoadTest.java:21)
 
+[INFO] Running org.apache.log4j.chainsaw.HiddenTabSettingsRoundTripTest
+com.thoughtworks.xstream.security.ForbiddenClassException: org.apache.log4j.chainsaw.SavableTabSetting
+	at com.thoughtworks.xstream.security.NoTypePermission.allows(NoTypePermission.java:26)
+	at com.thoughtworks.xstream.mapper.SecurityMapper.realClass(SecurityMapper.java:74)
+	at com.thoughtworks.xstream.mapper.MapperWrapper.realClass(MapperWrapper.java:125)
+	at com.thoughtworks.xstream.mapper.CachingMapper.realClass(CachingMapper.java:47)
+	at com.thoughtworks.xstream.core.util.HierarchicalStreams.readClassType(HierarchicalStreams.java:29)
+	at com.thoughtworks.xstream.core.TreeUnmarshaller.start(TreeUnmarshaller.java:135)
+	at com.thoughtworks.xstream.core.AbstractTreeMarshallingStrategy.unmarshal(AbstractTreeMarshallingStrategy.java:32)
+	at com.thoughtworks.xstream.XStream.unmarshal(XStream.java:1421)
+	at com.thoughtworks.xstream.XStream.unmarshal(XStream.java:1399)
+	at com.thoughtworks.xstream.XStream.fromXML(XStream.java:1284)
+	at org.apache.log4j.chainsaw.ChainsawTabbedPane.loadSettings(ChainsawTabbedPane.java:173)
+	at org.apache.log4j.chainsaw.HiddenTabSettingsRoundTripTest.testTabSettingsSurviveSaveAndLoad(HiddenTabSettingsRoundTripTest.java:28)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at junit.framework.TestCase.runTest(TestCase.java:154)
+	at junit.framework.TestCase.runBare(TestCase.java:127)
+	at junit.framework.TestResult$1.protect(TestResult.java:106)
+	at junit.framework.TestResult.runProtected(TestResult.java:124)
+	at junit.framework.TestResult.run(TestResult.java:109)
+	at junit.framework.TestCase.run(TestCase.java:118)
+	at junit.framework.TestSuite.runTest(TestSuite.java:208)
+	at junit.framework.TestSuite.run(TestSuite.java:203)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.maven.surefire.junit.JUnitTestSet.execute(JUnitTestSet.java:100)
+	at org.apache.maven.surefire.junit.JUnit3Provider.executeTestSet(JUnit3Provider.java:140)
+	at org.apache.maven.surefire.junit.JUnit3Provider.invoke(JUnit3Provider.java:113)
+	at org.apache.maven.surefire.booter.ForkedBooter.invokeProviderInSameClassLoader(ForkedBooter.java:384)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:345)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:126)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:418)
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.153 s <<< FAILURE! - in org.apache.log4j.chainsaw.HiddenTabSettingsRoundTripTest
+[ERROR] testTabSettingsSurviveSaveAndLoad(org.apache.log4j.chainsaw.HiddenTabSettingsRoundTripTest)  Time elapsed: 0.151 s  <<< FAILURE!
+junit.framework.AssertionFailedError: the application deleted its own tab settings file while loading it
+	at junit.framework.Assert.fail(Assert.java:47)
+	at junit.framework.Assert.assertTrue(Assert.java:20)
+	at org.apache.log4j.chainsaw.HiddenTabSettingsRoundTripTest.testTabSettingsSurviveSaveAndLoad(HiddenTabSettingsRoundTripTest.java:30)
+
 [INFO] 
 [INFO] Results:
 [INFO] 
+[ERROR] Failures: 
+[ERROR]   org.apache.log4j.chainsaw.HiddenLogPanelSettingsLoadTest#testSavedPanelSettingsCanBeRead AssertionFailedError
+[ERROR]   org.apache.log4j.chainsaw.HiddenTabSettingsRoundTripTest#testTabSettingsSurviveSaveAndLoad AssertionFailedError
+[ERROR]   org.apache.log4j.chainsaw.prefs.HiddenSettingsRoundTripTest#testApplicationSettingsSurviveSaveAndLoad AssertionFailedError
 [ERROR] Errors: 
 [ERROR]   org.apache.log4j.chainsaw.prefs.HiddenMRUFileListLoadTest#testSavedMruListCanBeLoadedByTheApplication ForbiddenClassException
 [INFO] 
-[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0
+[ERROR] Tests run: 4, Failures: 3, Errors: 1, Skipped: 0
 [INFO] 
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD FAILURE
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  20.654 s
-[INFO] Finished at: 2026-12-08T06:27:07Z
+[INFO] Total time:  20.052 s
+[INFO] Finished at: 2026-12-10T12:15:08Z
 [INFO] ------------------------------------------------------------------------
 [WARNING] 
 [WARNING] Plugin validation issues were detected in 6 plugin(s)
