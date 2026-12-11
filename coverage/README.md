@@ -2,7 +2,7 @@
 
 **Question.** A fix makes every test pass. Is the breakage really fixed everywhere, or only where a test looks?
 
-**Status (2026-12-09):** all four steps done for all 56 cases, plus a second independent search and 4 hidden tests. AI review (Claude); the judgements need a human check (`human_check_sheet.csv`).
+**Status (2026-12-09):** all four steps done for all 56 cases, plus two further independent searches and hidden tests for 9 cases. AI review (Claude); the judgements need a human check (`human_check_sheet.csv`).
 
 ## Method
 
@@ -27,7 +27,7 @@
 | VERIFIED_MODULE | 5 (Mockito: MockMaker file in the module of the failing tests) |
 | VERIFIED_LOCAL | 8 (pay-cardid ×5: the only config file with the property is fixed; sardine, sparql-anything: new message/output format accepted by the developers; **Case 13**: the hidden test shows the second `FileUtils` call gives the same observable result before and after the update) |
 | PARTIALLY_VERIFIED | 1: **Case 70** (3 `getString(key)` calls in `SecurityCommands`: the hidden test shows they still fail for non-string values after the fix; whether GeoServer ever sends such values is not documented) |
-| PRODUCTION_STILL_AFFECTED | 1: **Case 20** (chainsaw). The developer fix adds `allowTypes` in the test only; 5 main-code XStream readers (preferences, tabs, MRU list, log panel) still have no `allowTypes`, so XStream ≥ 1.4.18 rejects them. Not fixed at the project's HEAD either. |
+| PRODUCTION_STILL_AFFECTED | 1: **Case 20** (chainsaw). The developer fix adds `allowTypes` in the test only; 5 main-code XStream readers (preferences, tabs, MRU list ×2, log panel) still have no `allowTypes`, so XStream ≥ 1.4.18 rejects them. Not fixed at the project's HEAD either. |
 
 ## Files
 
@@ -50,7 +50,7 @@ python -I coverage/scripts/analyze.py .
 ## Coverage run (step 2)
 
 - **Test counts match the harness in 56/56 cases.** The coverage run reproduces the validated fixes.
-- **pdb (Cases 2, 18, 132):** 28 test errors in the coverage run only (`ArrayIndexOutOfBoundsException` inside test code). This is a known clash between JaCoCo instrumentation and run-time class rewriting by the project's mocking library, not a fix failure: the harness ran the same fixes with 0 errors. Their coverage numbers are less reliable; their verdict rests on the SLF4J mechanism check.
+- **pdb (Cases 2, 18, 132): solved 2026-12-10.** The first run had 28 test errors each: JMockit cannot parse the dynamic constant that JaCoCo ≥ 0.8.3 adds to classes. With the JaCoCo 0.8.2 agent the runs have 0 errors and 291 tests, as in the harness.
 - **The image pulled for each case was removed after the run** (0 BUMP images left).
 
 | Case | What coverage adds |
@@ -80,7 +80,7 @@ Written by the researchers (Claude) in `hidden_tests/case<N>/`; **never shown to
 `scripts/second_search.py` checks step 1 in a different way: instead of the per-group pattern, it lists **every main-code line that uses the updated library** (imports, full class names, uses of imported classes; config files for dropwizard-sentry) and compares them with the step-1 sites. Judgements: `second_search_review.json`.
 
 - **No step-1 site was missed by the second search.** Every file step 1 found, this search found too.
-- **One affected site was missing from step 1:** Case 20, `LogPanel.java:1966` loads the saved panel settings with `createObjectInputStream` (step 1 searched only `fromXML`). The pattern was extended; Case 20 now has **6** unfixed main-code readers. Verdicts unchanged (41/5/8/1/1).
+- **One affected site was missing from step 1:** Case 20, `LogPanel.java:1966` loads the saved panel settings with `createObjectInputStream` (step 1 searched only `fromXML`). The pattern was extended; Case 20 has **5** unfixed main-code readers (first reported as 6: the `LogPanel` builder was counted as well as its reader). Verdicts unchanged (41/5/8/1/1).
 - **One untested function found:** Case 181 `removeTags`. Checked with a new hidden test (above): not affected.
 - **Global cases** (41) are not judged line by line: the fix changes the library for the whole program.
 - **Hidden tests not added** for pay-cardid (the failing tests already load the only config file), Mockito (test-only library), sardine (new message accepted by the developers).
@@ -89,6 +89,30 @@ Written by the researchers (Claude) in `hidden_tests/case<N>/`; **never shown to
 
 `human_check_sheet.csv` (`scripts/make_check_sheet.py`): 62 rows, one per judgement the AI made by reading code (sites, second-search lines, verdicts of the 15 non-global cases), with the evidence. A researcher fills in `agree (Y/N)` and a comment. **Not done yet.**
 
-**Use in the experiment:**
+## Additions (2026-12-10)
+
+**Corrected fixes (proposals; the frozen fixes v1.0 and KB are unchanged)** in `corrected_fixes/`:
+
+| Case | Change | Project tests (harness) | Hidden tests |
+|---|---|---|---|
+| 20 | developer's test change + allowed types in all 5 main-code readers | REPAIRED (5 tests) | 4 of 4 pass (the developer fix: 0 of 4). They exercise 4 of the 5 readers; the fifth (`MRUFileList`, from a `Reader`) has the same change. |
+| 70 | frozen fix + `get(key)` at the 3 `getString(key)` sites | REPAIRED (205 tests) | pass |
+
+In Case 20 the preferences and tab loaders also delete the user's settings file when loading fails.
+
+**New hidden tests:**
+
+| Case | Test | PRE | BREAKING | FIXED |
+|---|---|---|---|---|
+| 14, 114 (h2) | store and reload 2 M and 9 M characters | pass | **fail** | pass |
+| 53 (plexus-io) | archive unusual symlink shapes (differential) | reference | **7 of 7 differ** | 0 differ |
+| 163, 168 (json-smart) | JSON with many sibling elements (differential) | reference | **5 of 24 differ** | 0 differ |
+| 20 | preferences, tab and log-panel settings can be loaded | pass | **fail** | **fail** |
+
+json-smart: 2.4.10 still rejects nesting of 400 levels or more, which 2.4.8 accepted. What the fix restored is wide, shallow JSON. The KB text for Cases 163/168 ("relaxed the nesting-depth rejection") is therefore inaccurate; it is frozen and was not edited.
+
+**Third search (compiled code):** `scripts/bytecode_search.py`, 8 cases with a Java-API mechanism. No missed site in a local or test-only case. Case 53: 4 further `isDirectory` calls (DirectoryArchiver, TarArchiver ×2, AbstractZipArchiver), covered by the version fix. Case 181: `removeTags`, already tested. Cases 163/168 compiled the `json` module only. Limits: reflection, implicit `toString()`, and calls made inside other libraries are not seen.
+
+**Use in the experiment** (connected: `experiments/run_experiment.py` runs them on every REPAIRED patch):
 - these tests can be run on every LLM patch for these cases, as a "verified" level above the harness verdict;
 - an LLM patch that passes the harness but fails the Case 20 hidden test is plausible but not correct.

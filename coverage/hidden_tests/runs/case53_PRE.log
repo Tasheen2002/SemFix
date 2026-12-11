@@ -1,0 +1,84 @@
+'/tmp/h/tests/./src/test/java/org/codehaus/plexus/archiver/HiddenSymlinkShapesTest.java' -> '././src/test/java/org/codehaus/plexus/archiver/HiddenSymlinkShapesTest.java'
+'/tmp/h/tests/./src/test/java/org/codehaus/plexus/archiver' -> '././src/test/java/org/codehaus/plexus/archiver'
+'/tmp/h/tests/./src/test/java/org/codehaus/plexus' -> '././src/test/java/org/codehaus/plexus'
+'/tmp/h/tests/./src/test/java/org/codehaus' -> '././src/test/java/org/codehaus'
+'/tmp/h/tests/./src/test/java/org' -> '././src/test/java/org'
+'/tmp/h/tests/./src/test/java' -> '././src/test/java'
+'/tmp/h/tests/./src/test' -> '././src/test'
+'/tmp/h/tests/./src' -> '././src'
+'/tmp/h/tests/.' -> './.'
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------< org.codehaus.plexus:plexus-archiver >-----------------
+[INFO] Building Plexus Archiver Component 4.3.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.0.0-M3:enforce (enforce-maven) @ plexus-archiver ---
+[INFO] 
+[INFO] --- resources:2.7:resources (default-resources) @ plexus-archiver ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 1 resource
+[INFO] 
+[INFO] --- compiler:3.8.1:compile (default-compile) @ plexus-archiver ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- plexus-component-metadata:2.1.0:generate-metadata (process-classes) @ plexus-archiver ---
+[INFO] Merging 1 manually-crafted descriptor file(s)
+[INFO] 
+[INFO] --- plexus-component-metadata:2.1.0:generate-metadata (default) @ plexus-archiver ---
+[INFO] Merging 1 manually-crafted descriptor file(s)
+[INFO] 
+[INFO] --- resources:2.7:testResources (default-testResources) @ plexus-archiver ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 67 resources
+[INFO] 
+[INFO] --- compiler:3.8.1:testCompile (default-testCompile) @ plexus-archiver ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 42 source files to /plexus-archiver/target/test-classes
+[INFO] /plexus-archiver/src/test/java/org/codehaus/plexus/archiver/manager/ArchiverManagerTest.java: Some input files use or override a deprecated API.
+[INFO] /plexus-archiver/src/test/java/org/codehaus/plexus/archiver/manager/ArchiverManagerTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] /plexus-archiver/src/test/java/org/codehaus/plexus/archiver/jar/JarToolModularJarArchiverTest.java: Some input files use unchecked or unsafe operations.
+[INFO] /plexus-archiver/src/test/java/org/codehaus/plexus/archiver/jar/JarToolModularJarArchiverTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- plexus-component-metadata:2.1.0:generate-test-metadata (process-test-classes) @ plexus-archiver ---
+[INFO] 
+[INFO] --- surefire:2.22.2:test (default-test) @ plexus-archiver ---
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.codehaus.plexus.archiver.HiddenSymlinkShapesTest
+[INFO] Building tar: /tmp/hidden-symlinks4484805346083344030/out.tar
+HIDDEN_OUT|0|CREATED|
+HIDDEN_OUT|1|absoluteLinkToOutside/ [symlink-><base>/outsideDir]|
+HIDDEN_OUT|2|chainLink/ [symlink->linkToReal]|
+HIDDEN_OUT|3|linkToReal/ [symlink->realDir]|
+HIDDEN_OUT|4|realDir/ [dir]|
+HIDDEN_OUT|5|realDir/file.txt [file]|
+HIDDEN_OUT|6|realDir/nestedLinkToOutside/ [symlink->../../outsideDir]|
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.753 s - in org.codehaus.plexus.archiver.HiddenSymlinkShapesTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  15.923 s
+[INFO] Finished at: 2026-12-10T11:02:35Z
+[INFO] ------------------------------------------------------------------------
+[WARNING] 
+[WARNING] Plugin validation issues were detected in 6 plugin(s)
+[WARNING] 
+[WARNING]  * org.apache.maven.plugins:maven-compiler-plugin:3.8.1
+[WARNING]  * org.apache.maven.plugins:maven-site-plugin:3.9.1
+[WARNING]  * org.apache.maven.plugins:maven-resources-plugin:2.7
+[WARNING]  * org.codehaus.plexus:plexus-component-metadata:2.1.0
+[WARNING]  * org.apache.maven.plugins:maven-surefire-plugin:2.22.2
+[WARNING]  * org.apache.maven.plugins:maven-enforcer-plugin:3.0.0-M3
+[WARNING] 
+[WARNING] For more or less details, use 'maven.plugin.validation' property with one of the values (case insensitive): [BRIEF, DEFAULT, VERBOSE]
+[WARNING] 
+MAVEN_EXIT=0

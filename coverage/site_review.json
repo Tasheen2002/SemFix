@@ -32,8 +32,8 @@
    "Found by the second search (2026-12-09): stream.createObjectInputStream(r) then readObject() loads the saved LogPanelPreferenceModel with the XStream built at line 2140 (no allowTypes). The step-1 pattern (fromXML) missed this reader; pattern extended. The write path (line 2100, createObjectOutputStream) is not affected."
   ],
   "src/main/java/org/apache/log4j/chainsaw/LogPanel.java:2140": [
-   "affected_unfixed",
-   "buildXStreamForLogPanelPreference(): the XStream the app uses to load LogPanelPreferenceModel, the very type the failing test deserializes; no allowTypes."
+   "not_affected",
+   "Builder of the XStream used by the reader at line 1966 (counted there; earlier double-counted). It is where a fix must add allowTypes."
   ],
   "src/main/java/org/apache/log4j/chainsaw/ApplicationPreferenceModelSaver.java:53": [
    "unclear",

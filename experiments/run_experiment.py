@@ -13,6 +13,10 @@ Each (case, condition, trial) is one call of pipeline/scripts/repair.py with --p
   * BUDGET: --max-cost (USD) stops the run after the current case; prices come only from --price-in/--price-out
     (USD per 1M tokens; thinking tokens are billed as output). No prices are built in.
 
+HIDDEN TESTS (level 2): for a REPAIRED trial in a case with researcher hidden tests (coverage/hidden_tests: 13, 20, 70,
+181), the REPAIRED patch is also run against them (Docker, free; never shown to the LLM). row["verified"] is False if
+they fail. Differential tests (181) must reproduce the PRE output exactly. --no-hidden skips this.
+
 REF (handbook part 5): best fraction of the originally failing test classes fixed by an attempt with no regression;
 1.0 if REPAIRED; 0 for attempts without a harness result. Cases without recorded failing-class names: 1.0 if REPAIRED
 else 0. Class level: it differs from Byam's metric of the same name.
@@ -83,6 +87,39 @@ def trial_row(root, label, cond, trial, case, price_in=None, price_out=None, sec
                 seconds=seconds, date=rec.get("date"), record=f"pipeline/runs/{trial_label(label, cond, trial)}/case{case}.json")
 
 
+def hidden_verdict(res, pre_obs=None):
+    """Level-2 verdict from a hidden-test run on an LLM patch: PASS / FAIL / NOT_RUN.
+    Differential tests (they print HIDDEN_OUT lines) pass only if every output equals the PRE output."""
+    r = res.get("LLM") or {}
+    if r.get("result") != "PASS":
+        return "FAIL" if r.get("result") in ("FAIL", "FIX_APPLY_FAILED") else "NOT_RUN"
+    if pre_obs:
+        return "PASS" if r.get("observations") == pre_obs else "FAIL"
+    return "PASS"
+
+
+def run_hidden(root, label, cond, trial, case, rec):
+    """Run the researchers' hidden tests (coverage/hidden_tests/case<N>) on the REPAIRED patch of this trial.
+    Returns None if the case has no hidden tests or the trial is not REPAIRED. Never shown to the LLM."""
+    P = lambda *x: os.path.join(root, *x)
+    if rec.get("final_verdict") != "REPAIRED" or not os.path.isdir(P("coverage", "hidden_tests", f"case{case}")):
+        return None
+    patch = next((a["patch"] for a in reversed(rec["attempts"]) if a.get("verdict") == "REPAIRED" and a.get("patch")), None)
+    if not patch:
+        return None
+    out = P("experiments", "runs", label, "hidden", f"case{case}_{cond}_t{trial}.json")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    subprocess.run([sys.executable, "-I", P("coverage", "scripts", "run_hidden_tests.py"), root, "--cases", str(case),
+                    "--patch", P(patch), "--variant", "LLM", "--out", out])
+    if not os.path.exists(out):
+        return dict(verdict="NOT_RUN", detail=None)
+    res = json.load(open(out, encoding="utf-8"))
+    ref = json.load(open(P("coverage", "hidden_tests", "results.json"), encoding="utf-8")).get(str(case), {})
+    pre_obs = (ref.get("PRE") or {}).get("observations")
+    return dict(verdict=hidden_verdict(res, pre_obs), per_class=(res.get("LLM") or {}).get("per_class"),
+                detail=os.path.relpath(out, root).replace(os.sep, "/"))
+
+
 def load_rows(path):
     rows = {}
     if os.path.exists(path):
@@ -100,6 +137,7 @@ def main(argv=None):
     ap.add_argument("--provider", required=True); ap.add_argument("--model"); ap.add_argument("--thinking")
     ap.add_argument("--price-in", type=float); ap.add_argument("--price-out", type=float); ap.add_argument("--max-cost", type=float)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--no-hidden", action="store_true", help="do not run the hidden tests on REPAIRED patches")
     a = ap.parse_args(argv)
     root = a.root
     P = lambda *x: os.path.join(root, *x)
@@ -144,11 +182,16 @@ def main(argv=None):
                     sys.exit(f"case {case} {cond} t{trial}: no pipeline record was written; stopping")
                 row = trial_row(root, a.label, cond, trial, case, a.price_in, a.price_out, secs)
                 row["inconclusive_retried"] = retried
+                h = None if (a.no_hidden or a.dry_run) else run_hidden(root, a.label, cond, trial, case,
+                                                                       json.load(open(rec_path, encoding="utf-8")))
+                row["hidden"] = h
+                row["verified"] = None if h and h["verdict"] == "NOT_RUN" else row["repaired"] and (h is None or h["verdict"] == "PASS")
                 with open(trials_path, "a", encoding="utf-8") as f:
                     f.write(json.dumps(row) + "\n")
                 rows[key] = row
                 spent += row.get("cost_usd") or 0
-                print(f"[{cond}] case {case} trial {trial} -> {row['final_verdict']} attempts={row['attempts_used']} "
+                print(f"[{cond}] case {case} trial {trial} -> {row['final_verdict']}"
+                      + (f" hidden={h['verdict']}" if h else "") + f" attempts={row['attempts_used']} "
                       f"REF={row['ref']:.2f} tokens={sum(row['tokens'].values())}" + (f" cost=${row['cost_usd']:.4f}" if row['cost_usd'] is not None else ""), flush=True)
                 if row["final_verdict"] == "LLM_ERROR":
                     sys.exit("LLM error: run stopped. Re-run the same command later; finished trials are kept.")

@@ -39,6 +39,12 @@ python -I experiments/aggregate.py . --label pilot
 
 Tests: `.venv/Scripts/python -m pytest tests/test_experiment.py -q`
 
-## Not yet included
+## Hidden tests (the "verified" level)
 
-- **Hidden tests.** The hidden tests in `coverage/hidden_tests/` (Cases 13, 20, 70) are not yet run on LLM patches. They would form the "verified" level above the harness verdict.
+When a patch is REPAIRED in a case that has hidden tests (13, 14, 20, 53, 70, 114, 163, 168, 181), the runner also runs them on that patch in Docker. They cost nothing and are never shown to the LLM.
+
+- `hidden` in the trial row holds the result: `PASS`, `FAIL` or `NOT_RUN`. `verified` is true only for a repaired trial whose hidden tests did not fail; it is empty for `NOT_RUN`.
+- The summary reports **Verified BSR** next to BSR. A `NOT_RUN` trial counts as repaired there, so check `hidden_not_run` in `summary.json` before reporting.
+- **Case 70:** its own frozen fix fails the hidden test, which uses input the server is not documented to send. Decide before the main run whether it should count.
+- `--no-hidden` skips the hidden tests.
+- The developer fix for Case 20 is rejected and the corrected fix accepted (checked end to end on 2026-12-10). Not yet tried on a real LLM patch.

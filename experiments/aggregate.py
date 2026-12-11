@@ -4,6 +4,8 @@ Per condition (handbook part 5):
   BSR majority  per case: REPAIRED in more than n/2 of its trials (the paired binary outcome for the tests)
   BSR any-pass  per case: REPAIRED in at least one trial (reported separately; a "lucky run" view)
   BSR mean      share of all trials REPAIRED
+  Verified BSR  as BSR majority, but a REPAIRED trial whose patch fails the researchers' hidden tests
+                (coverage/hidden_tests; Cases 13, 20, 70, 181) does not count (level 2: plausible vs. verified)
   REF           per case: mean over trials of the trial REF; then the mean over cases
   attempts, file requests, tokens, cost, test/build edits
 Breakdowns: per mechanism family and per project-dependency group (the 56 cases form 18 groups; 36 are SLF4J).
@@ -73,8 +75,9 @@ def summarize(rows, kb_meta):
     for (case, cond), trs in by.items():
         n = len(trs)
         rep = sum(t["repaired"] for t in trs)
+        ver = sum(t["repaired"] if t.get("verified") is None else t["verified"] for t in trs)   # None: no hidden result
         per_case[(case, cond)] = dict(n=n, majority=rep > n / 2, any=rep > 0, mean=rep / n,
-                                      ref=sum(t["ref"] for t in trs) / n)
+                                      ref=sum(t["ref"] for t in trs) / n, verified_majority=ver > n / 2)
     out = dict(conditions={}, mechanisms={}, groups={}, paired={}, notes=[])
     for cond in conds:
         cs = [c for c in cases if (c, cond) in per_case]
@@ -85,6 +88,10 @@ def summarize(rows, kb_meta):
             cases=len(cs), trials=len(trs),
             bsr_majority=sum(p["majority"] for p in pc) / len(pc), bsr_any=sum(p["any"] for p in pc) / len(pc),
             bsr_mean=sum(t["repaired"] for t in trs) / len(trs), ref_mean=sum(p["ref"] for p in pc) / len(pc),
+            verified_bsr_majority=sum(p["verified_majority"] for p in pc) / len(pc),
+            hidden_checked=sum(1 for t in trs if t.get("hidden")),
+            hidden_not_run=sum(1 for t in trs if (t.get("hidden") or {}).get("verdict") == "NOT_RUN"),
+            hidden_failed=sum(1 for t in trs if (t.get("hidden") or {}).get("verdict") == "FAIL"),
             attempts_mean=sum(t["attempts_used"] or 0 for t in trs) / len(trs),
             file_requests=sum(t.get("file_requests", 0) for t in trs),
             tokens=dict(input=sum(t["tokens"]["input"] for t in trs), output=sum(t["tokens"]["output"] for t in trs),
@@ -138,10 +145,10 @@ def kb_metadata(root):
 
 
 def to_markdown(label, s):
-    L = [f"# Experiment summary: {label}", "", "| Condition | Cases | Trials | BSR majority | BSR any | BSR mean | REF | Attempts | Tokens in/out/think | Cost |", "|---|---|---|---|---|---|---|---|---|---|"]
+    L = [f"# Experiment summary: {label}", "", "| Condition | Cases | Trials | BSR majority | Verified BSR | BSR any | BSR mean | REF | Hidden failed/checked | Attempts | Tokens in/out/think | Cost |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for k, v in s["conditions"].items():
         t = v["tokens"]
-        L.append(f"| {k} | {v['cases']} | {v['trials']} | {v['bsr_majority']:.1%} | {v['bsr_any']:.1%} | {v['bsr_mean']:.1%} | {v['ref_mean']:.2f} | "
+        L.append(f"| {k} | {v['cases']} | {v['trials']} | {v['bsr_majority']:.1%} | {v['verified_bsr_majority']:.1%} | {v['bsr_any']:.1%} | {v['bsr_mean']:.1%} | {v['ref_mean']:.2f} | {v['hidden_failed']}/{v['hidden_checked']} | "
                  f"{v['attempts_mean']:.2f} | {t['input']}/{t['output']}/{t['thinking']} | {'' if v['cost_usd'] is None else '$%.2f' % v['cost_usd']} |")
     q = s["paired"].get("cochran_q")
     if q:
