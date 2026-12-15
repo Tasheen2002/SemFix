@@ -20,7 +20,7 @@
   "new JSONObject(result), getJSONObject, getJSONArray": ["not_affected", "Parsing and typed getters for objects/arrays already threw on a wrong type before the update; only getString changed."]
  },
  "158": {
-  "159 lines in 25 files (handlers, streams, HttpClient calls)": ["not_affected", "The change is the exception MESSAGE text. Every handler builds SardineException, whose message is formed at SardineException.java:57 (step 1, accepted new behaviour). No other line reads or compares the message text (checked: getMessage/ReasonPhrase/StatusLine lines)."]
+  "159 lines in 25 files (handlers, streams, HttpClient calls)": ["not_affected", "The change is the exception MESSAGE text. Every handler builds SardineException, whose message is formed at SardineException.java:57 (step 1, accepted new behaviour). No other line compares the message or decides anything from it; ant/Command.java:50 and ant/SardineTask.java:119 print it in the Ant log (corrected 2026-12-15)."]
  },
  "181": {
   "RemoveTags.java:28 (Jsoup.clean, prettyPrint false)": ["not_affected", "fx:String.removeTags. Not an html()/outerHtml() call, so step 1 did not list it, and NO test in the project calls it. Differential hidden test HiddenRemoveTagsTest (2026-12-09): 10 typical inputs give identical output on PRE (jsoup 1.14.2), BREAKING and FIXED (1.15.3, set in the root dependencyManagement, which also governs the engine module's transitive jsoup). Not affected for these inputs."],

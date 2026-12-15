@@ -87,7 +87,7 @@ Written by the researchers (Claude) in `hidden_tests/case<N>/`; **never shown to
 
 ## Human check
 
-`human_check_sheet.csv` (`scripts/make_check_sheet.py`): 62 rows, one per judgement the AI made by reading code (sites, second-search lines, verdicts of the 15 non-global cases), with the evidence. A researcher fills in `agree (Y/N)` and a comment. **Not done yet.**
+`human_check_sheet.csv` (`scripts/make_check_sheet.py`): 62 rows, one per judgement the AI made by reading code (sites, second-search lines, verdicts of the 15 non-global cases), with the evidence. A researcher fills in `agree (Y/N)` and a comment. **Not done yet.** The columns "second AI check (not human)" and "second AI note" hold a second check by the same AI (2026-12-15, `second_ai_check.json`): five rows changed from `unclear` to `not_affected`, one note was corrected, and no case verdict changed.
 
 ## Additions (2026-12-10)
 
@@ -116,3 +116,19 @@ json-smart: 2.4.10 still rejects nesting of 400 levels or more, which 2.4.8 acce
 **Use in the experiment** (connected: `experiments/run_experiment.py` runs them on every REPAIRED patch):
 - these tests can be run on every LLM patch for these cases, as a "verified" level above the harness verdict;
 - an LLM patch that passes the harness but fails the Case 20 hidden test is plausible but not correct.
+
+## Coverage in three versions (2026-12-11 to 2026-12-15)
+
+Each of the 56 cases was run with the old library (PRE), the new library (BREAKING) and the new library plus the frozen fix (FIXED). JaCoCo measured the project and the library.
+
+| Path | Contents |
+|---|---|
+| `report/coverage_evidence.docx`, `.xlsx` | The report, and every method and place behind it |
+| `report/coverage_tree.xlsx` | One sheet per case in the style of a JaCoCo report |
+| `version_runs/case<N>/<version>/` | Test log, JaCoCo reports and run data |
+| `version_diff.json` | The three versions compared |
+| `scripts/version_coverage.py`, `version_diff.py` | Run and compare |
+| `scripts/make_case_text.py`, `make_coverage_report.py`, `make_coverage_tree.py` | Build the reports |
+| `scripts/fetch_image.py` | Downloads an image when `docker pull` freezes |
+
+Result: the evidence supports the fix in 54 cases, partly in Case 70, and not in Case 20. Cases 163 and 168 ran the api, json and choco modules here; the older `runs/case163` and `runs/case168` covered json only.

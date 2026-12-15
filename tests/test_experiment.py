@@ -174,3 +174,10 @@ def test_verified_bsr_counts_hidden_failures():
     a = ag.summarize(rows, {})["conditions"]["A"]
     assert a["bsr_majority"] == 1.0 and a["verified_bsr_majority"] == pytest.approx(2 / 3)
     assert a["hidden_checked"] == 2 and a["hidden_failed"] == 1
+
+
+def test_case70_hidden_failure_is_reported_but_not_counted():
+    rows = [dict(_row(70, "A", 1, True), verified=False, hidden=dict(verdict="FAIL")),
+            dict(_row(20, "A", 1, True), verified=False, hidden=dict(verdict="FAIL"))]
+    a = ag.summarize(rows, {})["conditions"]["A"]
+    assert a["hidden_failed"] == 2 and a["verified_bsr_majority"] == pytest.approx(0.5)

@@ -40,18 +40,21 @@ a = ap.parse_args()
 ROOT = a.root
 P = lambda *x: os.path.join(ROOT, *x)
 N = a.case
-HARNESS_VERSION = "v2.2"
+HARNESS_VERSION = "v2.3"
 
 cases = {c["case"]: c for c in json.load(open(P("fix_mining", "cases.json"), encoding="utf-8"))}
 c = cases[N]
 base = json.load(open(P("harness", "baselines", "pre_tests.json"), encoding="utf-8"))[str(N)]
 index = {int(r["case_number"]): r for r in csv.DictReader(open(P("fix_mining", "fixes_v1.0", "fix_index.csv"), encoding="utf-8"))}
 ft = json.load(open(P("fix_mining", "failing_tests.json"), encoding="utf-8"))
-# Case-specific build commands (identical to fix validation). btrplace's full build takes hours; its failure is in `json`.
-COMMAND = {163: "mvn clean test -B -pl json -am", 168: "mvn clean test -B -pl json -am"}
+# Case-specific build commands. btrplace's full build takes hours, so it is limited to the module with the failing tests
+# (choco: IssuesTest.testIssue100/101) and the modules it needs. v2.2 and earlier ran `-pl json -am`, which never ran
+# those tests and passed even without a fix (found 2026-12-11).
+COMMAND = {163: "mvn clean test -B -pl choco -am", 168: "mvn clean test -B -pl choco -am"}
+REQUIRED_MODULES = {163: {"scheduler-api", "scheduler-json", "scheduler-choco"}, 168: {"scheduler-api", "scheduler-json", "scheduler-choco"}}
 cmd = COMMAND.get(N, "mvn clean test -B")
 restricted = "-pl " in cmd
-pl = " -pl json -am" if restricted else ""
+pl = " -pl choco -am" if restricted else ""
 dep = f"{c['group']}:{c['artifact']}"
 TREE = f"mvn -B -DskipTests{pl} test-compile dependency:tree -Dincludes={dep}"
 TREE_PINNED = f"mvn -B -DskipTests{pl} test-compile org.apache.maven.plugins:maven-dependency-plugin:3.6.1:tree -Dincludes={dep}"
@@ -139,7 +142,11 @@ def evaluate(log):
     regress, fewer, skipped_mods, missing = [], [], [], 0
     for mod, m in base["modules"].items():
         if restricted and mod not in built:
-            skipped_mods.append(mod); continue
+            if mod in REQUIRED_MODULES.get(N, ()):      # v2.3: these must run; only the modules we leave out may be missing
+                regress.append(f"{mod}: module did not run tests"); missing += 1
+            else:
+                skipped_mods.append(mod)
+            continue
         if not m["classes"] and m["aggregate"]:
             r = run_mods.get(mod, {}).get("aggregate")
             if not r:
@@ -151,6 +158,17 @@ def evaluate(log):
             continue
         for k, v in m["classes"].items():
             if not (v[0] > 0 and v[1] == v[2] == 0):
+                continue
+            if k == "TestSuite":
+                # v2.3: TestNG reports one "TestSuite" per module, so compare it module by module (by name alone, the last
+                # module hid the others), and treat fewer tests as a failure: a deleted test is visible only in the count.
+                r = run_mods.get(mod, {}).get("classes", {}).get(k)
+                if r is None:
+                    regress.append(f"{mod}/{k}: did not run"); missing += 1
+                elif r[1] or r[2]:
+                    regress.append(f"{mod}/{k}: {r[1]}F/{r[2]}E")
+                elif r[0] < v[0]:
+                    regress.append(f"{mod}/{k}: only {r[0]} of {v[0]} PRE tests ran")
                 continue
             r = class_result(k)
             if r is None:

@@ -1,0 +1,20 @@
+diff --git a/choco/src/test/java/org/btrplace/scheduler/choco/IssuesTest.java b/choco/src/test/java/org/btrplace/scheduler/choco/IssuesTest.java
+--- a/choco/src/test/java/org/btrplace/scheduler/choco/IssuesTest.java
++++ b/choco/src/test/java/org/btrplace/scheduler/choco/IssuesTest.java
+@@ -531,16 +531,6 @@
+     }
+ 
+     @Test
+-    public void testIssue100() throws Exception {
+-        computable("issue-100.json.gz");
+-    }
+-
+-    @Test
+-    public void testIssue101() throws Exception {
+-        computable("issue-101.json.gz");
+-    }
+-
+-    @Test
+     public void testFoo() throws Exception {
+         String buf = "{\"model\":{\"mapping\":{\"readyVMs\":[],\"onlineNodes\":{\"0\":{\"sleepingVMs\":[],\"runningVMs\":[0]},\"1\":{\"sleepingVMs\":[],\"runningVMs\":[1]}},\"offlineNodes\":[]},\"attributes\":{\"nodes\":{},\"vms\":{}},\"views\":[{\"defConsumption\":2,\"nodes\":{},\"rcId\":\"CPU\",\"id\":\"shareableResource\",\"defCapacity\":7,\"vms\":{}}]},\"constraints\":[{\"nodes\":[0],\"vm\":0,\"continuous\":false,\"id\":\"ban\"},{\"nodes\":[1],\"vm\":1,\"continuous\":false,\"id\":\"ban\"},{\"rc\":\"CPU\",\"amount\":4,\"vm\":0,\"id\":\"preserve\"},{\"rc\":\"CPU\",\"amount\":4,\"vm\":1,\"id\":\"preserve\"}],\"objective\":{\"id\":\"minimizeMTTR\"}}";
+         Instance i = JSON.readInstance(new StringReader(buf));

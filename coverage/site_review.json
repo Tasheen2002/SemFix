@@ -36,8 +36,8 @@
    "Builder of the XStream used by the reader at line 1966 (counted there; earlier double-counted). It is where a fix must add allowTypes."
   ],
   "src/main/java/org/apache/log4j/chainsaw/ApplicationPreferenceModelSaver.java:53": [
-   "unclear",
-   "constructor; affected only where this instance reads XML (line 59)."
+   "not_affected",
+   "constructor; affected only where this instance reads XML (line 59). Counted at that read, as for LogPanel.java:2140. Second AI check, 2026-12-15."
   ],
   "src/main/java/org/apache/log4j/chainsaw/ApplicationPreferenceModelSaver.java:72": [
    "not_affected",
@@ -48,20 +48,20 @@
    "constructor used for writing."
   ],
   "src/main/java/org/apache/log4j/chainsaw/ChainsawTabbedPane.java:169": [
-   "unclear",
-   "constructor; affected through the read at line 173."
+   "not_affected",
+   "constructor; affected through the read at line 173. Counted at that read, as for LogPanel.java:2140. Second AI check, 2026-12-15."
   ],
   "src/main/java/org/apache/log4j/chainsaw/prefs/MRUFileList.java:100": [
-   "unclear",
-   "constructor; affected through the read at line 101."
+   "not_affected",
+   "constructor; affected through the read at line 101. Counted at that read, as for LogPanel.java:2140. Second AI check, 2026-12-15."
   ],
   "src/main/java/org/apache/log4j/chainsaw/prefs/MRUFileList.java:106": [
-   "unclear",
-   "constructor; affected through the read at line 107."
+   "not_affected",
+   "constructor; affected through the read at line 107. Counted at that read, as for LogPanel.java:2140. Second AI check, 2026-12-15."
   ],
   "src/main/java/org/apache/log4j/chainsaw/prefs/MRUFileListPreferenceSaver.java:56": [
-   "unclear",
-   "constructor; read/write use not determined."
+   "not_affected",
+   "Only used for writing (toXML, line 61). Second AI check, 2026-12-15."
   ]
  },
  "70": {
@@ -95,15 +95,15 @@
   ],
   "src/main/java/org/geoserver/shell/SecurityCommands.java:73": [
    "unclear",
-   "getString(key) over every key of the ACL rules object; values are role lists, normally strings. Breaks if the server ever returns a non-string value. No test checks it. Hidden test HiddenSecurityRulesValueTypeTest (layers rule, 2026-12-08): with a non-string value PRE passes, BREAKING and FIXED fail (JSONException 'is not a string'). Still unfixed for such input; whether GeoServer ever sends it is not documented, so the site stays unclear."
+   "getString(key) over every key of the ACL rules object; values are role lists, normally strings. Breaks if the server ever returns a non-string value. No test checks it. Hidden test HiddenSecurityRulesValueTypeTest (layers rule, 2026-12-08): with a non-string value PRE passes, BREAKING and FIXED fail (JSONException 'is not a string'). Still unfixed for such input; whether GeoServer ever sends it is not documented, so the site stays unclear. GeoServer documents all rule values as text (second AI check, 2026-12-15), so this concerns undocumented input only."
   ],
   "src/main/java/org/geoserver/shell/SecurityCommands.java:122": [
    "unclear",
-   "same pattern (service rules). Same code pattern as line 73, where the hidden test shows the failure for non-string values."
+   "same pattern (service rules). Same code pattern as line 73, where the hidden test shows the failure for non-string values. GeoServer documents all rule values as text (second AI check, 2026-12-15), so this concerns undocumented input only."
   ],
   "src/main/java/org/geoserver/shell/SecurityCommands.java:171": [
    "unclear",
-   "same pattern (REST rules). Same code pattern as line 73, where the hidden test shows the failure for non-string values."
+   "same pattern (REST rules). Same code pattern as line 73, where the hidden test shows the failure for non-string values. GeoServer documents all rule values as text (second AI check, 2026-12-15), so this concerns undocumented input only."
   ]
  },
  "158": {

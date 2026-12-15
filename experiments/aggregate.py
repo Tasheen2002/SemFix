@@ -5,7 +5,7 @@ Per condition (handbook part 5):
   BSR any-pass  per case: REPAIRED in at least one trial (reported separately; a "lucky run" view)
   BSR mean      share of all trials REPAIRED
   Verified BSR  as BSR majority, but a REPAIRED trial whose patch fails the researchers' hidden tests
-                (coverage/hidden_tests; Cases 13, 20, 70, 181) does not count (level 2: plausible vs. verified)
+                (coverage/hidden_tests, 9 cases; Case 70 is reported only) does not count (level 2: plausible vs. verified)
   REF           per case: mean over trials of the trial REF; then the mean over cases
   attempts, file requests, tokens, cost, test/build edits
 Breakdowns: per mechanism family and per project-dependency group (the 56 cases form 18 groups; 36 are SLF4J).
@@ -65,6 +65,11 @@ def wilcoxon_ref(x, y):
     return p, (pos - neg) / (pos + neg)
 
 
+# Hidden-test result is reported but does not change Verified BSR. Decided 2026-12-15, before any LLM run: Case 70's
+# hidden test uses input that GeoServer is not documented to send, and the developer fix fails it as well.
+HIDDEN_REPORTED_ONLY = {70}
+
+
 def summarize(rows, kb_meta):
     by = defaultdict(list)                                   # (case, cond) -> trial rows
     for r in rows:
@@ -75,7 +80,7 @@ def summarize(rows, kb_meta):
     for (case, cond), trs in by.items():
         n = len(trs)
         rep = sum(t["repaired"] for t in trs)
-        ver = sum(t["repaired"] if t.get("verified") is None else t["verified"] for t in trs)   # None: no hidden result
+        ver = sum(t["repaired"] if t.get("verified") is None or case in HIDDEN_REPORTED_ONLY else t["verified"] for t in trs)   # None: no hidden result
         per_case[(case, cond)] = dict(n=n, majority=rep > n / 2, any=rep > 0, mean=rep / n,
                                       ref=sum(t["ref"] for t in trs) / n, verified_majority=ver > n / 2)
     out = dict(conditions={}, mechanisms={}, groups={}, paired={}, notes=[])

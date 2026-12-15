@@ -26,7 +26,7 @@ def arg_types(desc):
 
 def parse_report(path):
     """({(class, method, args): (covered, missed) instructions}, {file: {line: covered?}})"""
-    text = re.sub(r"<!DOCTYPE[^>]*>", "", open(path, encoding="utf-8").read())
+    text = re.sub(r"<!DOCTYPE[^>]*>", "", gzip.open(path, "rt", encoding="utf-8").read())
     methods, lines = {}, {}
     for pk in ET.fromstring(text).iter("package"):
         for c in pk.findall("class"):
@@ -90,8 +90,8 @@ def main():
     for n in map(int, a.cases.split(",")):
         d = lambda v, f: P("coverage", "version_runs", f"case{n}", v, f)
         runs = {v: json.load(open(d(v, "run.json"), encoding="utf-8")) for v in VARIANTS}
-        lib = {v: parse_report(d(v, "library.xml"))[0] for v in VARIANTS}
-        proj = {v: parse_report(d(v, "project.xml")) for v in VARIANTS}
+        lib = {v: parse_report(d(v, "library.xml.gz"))[0] for v in VARIANTS}
+        proj = {v: parse_report(d(v, "project.xml.gz")) for v in VARIANTS}
         jp = {v: parse_javap(d(v, "javap.txt.gz")) for v in VARIANTS}
         cov = lambda m, k: None if k not in m else m[k][0] > 0
         rows = []

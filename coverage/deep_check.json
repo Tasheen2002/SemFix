@@ -1504,8 +1504,8 @@
     "line": 53,
     "text": "XStream stream = new XStream(new DomDriver());",
     "coverage": "not_covered",
-    "review": "unclear",
-    "review_reason": "constructor; affected only where this instance reads XML (line 59)."
+    "review": "not_affected",
+    "review_reason": "constructor; affected only where this instance reads XML (line 59). Counted at that read, as for LogPanel.java:2140. Second AI check, 2026-12-15."
    },
    {
     "path": "src/main/java/org/apache/log4j/chainsaw/ApplicationPreferenceModelSaver.java",
@@ -1536,8 +1536,8 @@
     "line": 169,
     "text": "XStream stream = new XStream(new DomDriver());",
     "coverage": "not_covered",
-    "review": "unclear",
-    "review_reason": "constructor; affected through the read at line 173."
+    "review": "not_affected",
+    "review_reason": "constructor; affected through the read at line 173. Counted at that read, as for LogPanel.java:2140. Second AI check, 2026-12-15."
    },
    {
     "path": "src/main/java/org/apache/log4j/chainsaw/ChainsawTabbedPane.java",
@@ -1568,8 +1568,8 @@
     "line": 100,
     "text": "XStream xstream = new XStream(new DomDriver());",
     "coverage": "not_covered",
-    "review": "unclear",
-    "review_reason": "constructor; affected through the read at line 101."
+    "review": "not_affected",
+    "review_reason": "constructor; affected through the read at line 101. Counted at that read, as for LogPanel.java:2140. Second AI check, 2026-12-15."
    },
    {
     "path": "src/main/java/org/apache/log4j/chainsaw/prefs/MRUFileList.java",
@@ -1584,8 +1584,8 @@
     "line": 106,
     "text": "XStream xstream = new XStream(new DomDriver());",
     "coverage": "not_covered",
-    "review": "unclear",
-    "review_reason": "constructor; affected through the read at line 107."
+    "review": "not_affected",
+    "review_reason": "constructor; affected through the read at line 107. Counted at that read, as for LogPanel.java:2140. Second AI check, 2026-12-15."
    },
    {
     "path": "src/main/java/org/apache/log4j/chainsaw/prefs/MRUFileList.java",
@@ -1600,8 +1600,8 @@
     "line": 56,
     "text": "XStream stream = new XStream(new DomDriver());",
     "coverage": "not_covered",
-    "review": "unclear",
-    "review_reason": "constructor; read/write use not determined."
+    "review": "not_affected",
+    "review_reason": "Only used for writing (toXML, line 61). Second AI check, 2026-12-15."
    }
   ],
   "notes": []
@@ -3588,7 +3588,7 @@
     "text": "builder.append(key).append(\" = \").append(jsonObject.getString(key)).append(OsUtils.LINE_SEPARATOR);",
     "coverage": "covered",
     "review": "unclear",
-    "review_reason": "getString(key) over every key of the ACL rules object; values are role lists, normally strings. Breaks if the server ever returns a non-string value. No test checks it. Hidden test HiddenSecurityRulesValueTypeTest (layers rule, 2026-12-08): with a non-string value PRE passes, BREAKING and FIXED fail (JSONException 'is not a string'). Still unfixed for such input; whether GeoServer ever sends it is not documented, so the site stays unclear."
+    "review_reason": "getString(key) over every key of the ACL rules object; values are role lists, normally strings. Breaks if the server ever returns a non-string value. No test checks it. Hidden test HiddenSecurityRulesValueTypeTest (layers rule, 2026-12-08): with a non-string value PRE passes, BREAKING and FIXED fail (JSONException 'is not a string'). Still unfixed for such input; whether GeoServer ever sends it is not documented, so the site stays unclear. GeoServer documents all rule values as text (second AI check, 2026-12-15), so this concerns undocumented input only."
    },
    {
     "path": "src/main/java/org/geoserver/shell/SecurityCommands.java",
@@ -3596,7 +3596,7 @@
     "text": "builder.append(key).append(\" = \").append(jsonObject.getString(key)).append(OsUtils.LINE_SEPARATOR);",
     "coverage": "covered",
     "review": "unclear",
-    "review_reason": "same pattern (service rules). Same code pattern as line 73, where the hidden test shows the failure for non-string values."
+    "review_reason": "same pattern (service rules). Same code pattern as line 73, where the hidden test shows the failure for non-string values. GeoServer documents all rule values as text (second AI check, 2026-12-15), so this concerns undocumented input only."
    },
    {
     "path": "src/main/java/org/geoserver/shell/SecurityCommands.java",
@@ -3604,7 +3604,7 @@
     "text": "builder.append(key).append(\" = \").append(jsonObject.getString(key)).append(OsUtils.LINE_SEPARATOR);",
     "coverage": "covered",
     "review": "unclear",
-    "review_reason": "same pattern (REST rules). Same code pattern as line 73, where the hidden test shows the failure for non-string values."
+    "review_reason": "same pattern (REST rules). Same code pattern as line 73, where the hidden test shows the failure for non-string values. GeoServer documents all rule values as text (second AI check, 2026-12-15), so this concerns undocumented input only."
    }
   ],
   "notes": []

@@ -33,7 +33,7 @@ python -I experiments/run_experiment.py . --label dry --conditions A,B,C,D --cas
 
 # pilot (paid or free-tier: only with the researcher's go-ahead)
 python -I experiments/run_experiment.py . --label pilot --conditions A,D --cases 13,1,70,20,163 --trials 1 \
-    --provider gemini --model <id> --price-in X --price-out Y --max-cost 5
+    --provider gemini --model gemini-4-hydrogen --thinking high --price-in 1.50 --price-out 7.50 --max-cost 5
 python -I experiments/aggregate.py . --label pilot
 ```
 
@@ -45,6 +45,6 @@ When a patch is REPAIRED in a case that has hidden tests (13, 14, 20, 53, 70, 11
 
 - `hidden` in the trial row holds the result: `PASS`, `FAIL` or `NOT_RUN`. `verified` is true only for a repaired trial whose hidden tests did not fail; it is empty for `NOT_RUN`.
 - The summary reports **Verified BSR** next to BSR. A `NOT_RUN` trial counts as repaired there, so check `hidden_not_run` in `summary.json` before reporting.
-- **Case 70:** its own frozen fix fails the hidden test, which uses input the server is not documented to send. Decide before the main run whether it should count.
+- **Case 70:** its own frozen fix fails the hidden test, which uses input the server is not documented to send. Decided 2026-12-15: it is run and reported, but it does not change Verified BSR (`HIDDEN_REPORTED_ONLY` in `aggregate.py`).
 - `--no-hidden` skips the hidden tests.
 - The developer fix for Case 20 is rejected and the corrected fix accepted (checked end to end on 2026-12-10). Not yet tried on a real LLM patch.

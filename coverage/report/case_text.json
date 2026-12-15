@@ -1,29 +1,1117 @@
 {
-"13": {"project":"cucumber-reporting","library":"commons-io","old":"2.7","new":"2.11.0",
- "functionality":"Copying a file","short":"Custom-resource copy",
- "changed":"FileUtils.copyFile and copyInputStreamToFile now throw IllegalArgumentException, not IOException, when the path given is a directory instead of a file.",
- "fix":"Developer's fix, in application code: the catch block at ReportBuilder line 178 also catches IllegalArgumentException.",
- "failing":["ReportBuilderTest.copyCustomResources_OnDirAsFile_ThrowsIOException"],
- "verdict":"Supported","why":"The tests run the repaired code, and fail without the fix.",
- "reading":"The fix is in a method the tests run in full. Coverage of that method falls to 80% when the new library breaks it and returns to 100% with the fix. The second place that copies a file is also run; a hidden test shows its result is the same in all three runs.",
- "hidden":"Copy blocked by a directory, at the second place (line 161)",
- "lib":"FileUtils\\.(copyFile\\(File, File\\)|copyFile\\(File, File, CopyOption|requireFile\\(|requireFileIfExists|requireFileCopy|copyFile\\(File, File, boolean)"},
-"20": {"project":"logging-chainsaw","library":"xstream","old":"1.4.17","new":"1.4.19",
- "functionality":"Loading saved settings from XML","short":"Loading saved settings",
- "changed":"XStream now refuses to load a class from XML unless the program has allowed that class first (allowTypes).",
- "fix":"Developer's fix, in test code only: allowTypes was added to LogPanelPreferenceModelTest. The application was not changed.",
- "failing":["LogPanelPreferenceModelTest.testLogPanelPreferenceModelSerialization"],
- "verdict":"Not supported","why":"The tests run none of the application code that loads settings, and that code is still broken.",
- "reading":"All 5 project tests pass after the fix, but they run none of the 5 places in the application that load saved settings. The failing test loads XML by itself, inside the test class. Four hidden tests that run the application's own loading code fail after the fix. A corrected fix that we wrote passes all four; it is not part of the frozen data set.",
- "hidden":"Loading settings through the application's own code",
- "lib":"XStream\\.(setupSecurity|unmarshal|addPermission)"},
-"70": {"project":"geoserver-shell","library":"org.json","old":"20090211","new":"20230227",
- "functionality":"Reading a JSON value as text","short":"Reading JSON values as text",
- "changed":"JSONObject.getString now throws an exception when the value is not text, for example a number. The old version converted the value to text.",
- "fix":"Researcher-written fix, in application code: getString was replaced by get at ScriptCommands lines 298 and 314.",
- "failing":["ScriptCommandsTest.getSession","ScriptCommandsTest.listSession"],
- "verdict":"Partly supported","why":"Both repaired places are run and checked. Three other places are run only with text values, so a non-text value there is not tested.",
- "reading":"The tests run both repaired places, and stop there when the new library is used without the fix. All 10 places are run. Coverage alone cannot decide the three places in SecurityCommands: our tests give them only text values. A hidden test with a non-text value fails there, but the GeoServer documentation does not describe such a value, so a person should decide whether it matters.",
- "hidden":"Security rule whose value is not text",
- "lib":"JSONObject\\.getString\\("}
+ "1": {
+  "functionality": "Logging through SLF4J",
+  "short": "Logging",
+  "changed": "SLF4J 2 ignores logging providers written for SLF4J 1, such as logback 1.2. Without a suitable provider it uses a logger that throws every message away.",
+  "verdict": "Supported",
+  "why": "The fix changes the logging setup for the whole project. The tests that failed now pass, and SLF4J's warning that no provider was found is gone.",
+  "reading": "The fix is a change to the project's dependencies, so it applies to every place that logs. The line counts below show which of those places the tests run. Without the fix SLF4J prints that it found no provider, and with the fix it does not. Coverage drops without the fix because some tests stop early.",
+  "lib": "LoggerFactory\\.(getLogger|getILoggerFactory|getProvider|findServiceProviders|bind|performInitialization)\\(",
+  "warn": "No SLF4J providers were found",
+  "project": "retest/recheck",
+  "library": "slf4j-api",
+  "old": "1.7.36",
+  "new": "2.0.3",
+  "fix": "Researcher-written fix: upgrade logback from 1.2.11 to 1.3.5, a logging provider made for SLF4J 2. Only pom.xml changes.",
+  "failing": [
+   "DefaultRecheckIgnoreJsTest",
+   "DefaultRecheckIgnoreTest",
+   "JSFilterImplTest",
+   "LoadAndSaveFilterWorkerTest",
+   "MigrateIgnoreFileTest",
+   "AttributeDifferenceTest"
+  ]
+ },
+ "2": {
+  "functionality": "Logging through SLF4J",
+  "short": "Logging",
+  "changed": "SLF4J 2 ignores logging providers written for SLF4J 1, such as logback 1.2. Without a suitable provider it uses a logger that throws every message away.",
+  "verdict": "Supported",
+  "why": "The fix changes the logging setup for the whole project. The tests that failed now pass, and SLF4J's warning that no provider was found is gone.",
+  "reading": "The fix is a change to the project's dependencies, so it applies to every place that logs. The line counts below show which of those places the tests run. Without the fix SLF4J prints that it found no provider, and with the fix it does not. Coverage drops without the fix because some tests stop early.",
+  "lib": "LoggerFactory\\.(getLogger|getILoggerFactory|getProvider|findServiceProviders|bind|performInitialization)\\(",
+  "warn": "No SLF4J providers were found",
+  "project": "feedzai/pdb",
+  "library": "slf4j-api",
+  "old": "1.7.36",
+  "new": "2.0.4",
+  "fix": "Developer's fix: upgrade logback from 1.2.11 to 1.3.16, a logging provider made for SLF4J 2. Only pom.xml changes.",
+  "failing": [
+   "BatchUpdateTest",
+   "EngineCloseTest",
+   "EngineGeneralTest"
+  ]
+ },
+ "5": {
+  "functionality": "Logging through SLF4J",
+  "short": "Logging",
+  "changed": "SLF4J 2 ignores logging providers written for SLF4J 1, such as logback 1.2. Without a suitable provider it uses a logger that throws every message away.",
+  "verdict": "Supported",
+  "why": "The fix changes the logging setup for the whole project. The tests that failed now pass, and SLF4J's warning that no provider was found is gone.",
+  "reading": "The fix is a change to the project's dependencies, so it applies to every place that logs. The line counts below show which of those places the tests run. Without the fix SLF4J prints that it found no provider, and with the fix it does not. Coverage drops without the fix because some tests stop early.",
+  "lib": "LoggerFactory\\.(getLogger|getILoggerFactory|getProvider|findServiceProviders|bind|performInitialization)\\(",
+  "warn": "No SLF4J providers were found",
+  "project": "s4u/sign-maven-plugin",
+  "library": "slf4j-api",
+  "old": "1.7.36",
+  "new": "2.0.2",
+  "fix": "Researcher-written fix: replace the test logger slf4j-mock (made for SLF4J 1) with slf4j2-mock from the same author. Only pom.xml changes.",
+  "failing": [
+   "SignMojoTest",
+   "EnvironmentTest"
+  ]
+ },
+ "9": {
+  "functionality": "Creating mock objects in tests",
+  "short": "Mock objects",
+  "changed": "Mockito 5 creates mock objects in a new way by default (the “inline” mock maker). Some mocked methods now return empty results where the real code used to run.",
+  "fix": "Researcher-written fix: tell Mockito to keep its old way of creating mocks, with a one-line configuration file in the test resources. No application code changes.",
+  "verdict": "Supported",
+  "why": "The change only affects how the tests create mock objects, and the fix restores the old way for the whole test module.",
+  "reading": "No line of the application's own code uses the changed feature: only the tests create mock objects. So the evidence here is the test result and the library methods that the tests run, not the coverage of application code.",
+  "lib": "(MockMaker|PluginLoader|DefaultMockitoPlugins|PluginRegistry)",
+  "project": "pholser/junit-quickcheck",
+  "library": "mockito-core",
+  "old": "4.11.0",
+  "new": "5.1.1",
+  "failing": [
+   "CompositeGeneratorTest"
+  ],
+  "other_fail": "This test uses random numbers and sometimes fails with the old library too: it failed in 3 of the 12 runs of this project's four cases (once in a repeat run on its own), and passed in the original baseline. It is not related to the update."
+ },
+ "12": {
+  "functionality": "Logging through SLF4J",
+  "short": "Logging",
+  "changed": "SLF4J 2 ignores logging providers written for SLF4J 1, such as logback 1.2. Without a suitable provider it uses a logger that throws every message away.",
+  "verdict": "Supported",
+  "why": "The fix changes the logging setup for the whole project. The tests that failed now pass, and SLF4J's warning that no provider was found is gone.",
+  "reading": "The fix is a change to the project's dependencies, so it applies to every place that logs. The line counts below show which of those places the tests run. Without the fix SLF4J prints that it found no provider, and with the fix it does not. Coverage drops without the fix because some tests stop early.",
+  "lib": "LoggerFactory\\.(getLogger|getILoggerFactory|getProvider|findServiceProviders|bind|performInitialization)\\(",
+  "warn": "No SLF4J providers were found",
+  "project": "alphagov/pay-adminusers",
+  "library": "slf4j-api",
+  "old": "1.7.36",
+  "new": "2.0.1",
+  "fix": "Researcher-written fix: upgrade logback from 1.2.11 to 1.3.5, a logging provider made for SLF4J 2. Only pom.xml changes.",
+  "failing": [
+   "EventMessageHandlerTest",
+   "ServiceResourceCreateTest",
+   "ServiceResourceFindTest",
+   "ServiceResourceSearchTest",
+   "ServiceResourceUpdateTest"
+  ]
+ },
+ "13": {
+  "project": "damianszczepanik/cucumber-reporting",
+  "library": "commons-io",
+  "old": "2.7",
+  "new": "2.11.0",
+  "functionality": "Copying a file",
+  "short": "Custom-resource copy",
+  "changed": "FileUtils.copyFile and copyInputStreamToFile now throw IllegalArgumentException, not IOException, when the path given is a directory instead of a file.",
+  "fix": "Developer's fix, in application code: the catch block at ReportBuilder line 178 also catches IllegalArgumentException.",
+  "failing": [
+   "ReportBuilderTest.copyCustomResources_OnDirAsFile_ThrowsIOException"
+  ],
+  "verdict": "Supported",
+  "why": "The tests run the repaired code, and fail without the fix.",
+  "reading": "The fix is in a method the tests run in full. Coverage of that method falls to 80% when the new library breaks it and returns to 100% with the fix. The second place that copies a file is also run; a hidden test shows its result is the same in all three runs.",
+  "hidden": "Copy blocked by a directory, at the second place (line 161)",
+  "lib": "FileUtils\\.(copyFile\\(File, File\\)|copyFile\\(File, File, CopyOption|requireFile\\(|requireFileIfExists|requireFileCopy|copyFile\\(File, File, boolean)",
+  "curated": true
+ },
+ "14": {
+  "functionality": "Creating database tables in H2",
+  "short": "Database tables",
+  "hidden": "Storing and reading back long text values",
+  "changed": "H2 2.0 and 2.1 reject a column definition that version 1.3 accepted: varchar with a length of 10,000,000.",
+  "fix": "Developer's fix: move to H2 2.2.220, which accepts that length again. Only the dependency version changes; the database schema stays the same.",
+  "verdict": "Supported",
+  "why": "The fix changes the H2 version for the whole project, and the tests that use the database pass again.",
+  "reading": "Without the fix the database tables cannot be created, so 67 tests stop with errors and much of the project's code is not run. With the fix, coverage is the same as with the old library, except for one method.",
+  "lib": "",
+  "project": "geosolutions-it/geostore",
+  "library": "h2",
+  "old": "1.3.175",
+  "new": "2.0.206",
+  "failing": []
+ },
+ "15": {
+  "functionality": "Logging through SLF4J",
+  "short": "Logging",
+  "changed": "SLF4J 2 ignores logging providers written for SLF4J 1, such as logback 1.2. Without a suitable provider it uses a logger that throws every message away.",
+  "verdict": "Supported",
+  "why": "The fix changes the logging setup for the whole project. The tests that failed now pass, and SLF4J's warning that no provider was found is gone.",
+  "reading": "The fix is a change to the project's dependencies, so it applies to every place that logs. The line counts below show which of those places the tests run. Without the fix SLF4J prints that it found no provider, and with the fix it does not. Coverage drops without the fix because some tests stop early.",
+  "lib": "LoggerFactory\\.(getLogger|getILoggerFactory|getProvider|findServiceProviders|bind|performInitialization)\\(",
+  "warn": "No SLF4J providers were found",
+  "project": "alphagov/pay-adminusers",
+  "library": "slf4j-api",
+  "old": "1.7.36",
+  "new": "2.0.5",
+  "fix": "Researcher-written fix: upgrade logback from 1.2.11 to 1.3.5, a logging provider made for SLF4J 2. Only pom.xml changes.",
+  "failing": [
+   "EventMessageHandlerTest",
+   "ServiceResourceCreateTest",
+   "ServiceResourceFindTest",
+   "ServiceResourceSearchTest",
+   "ServiceResourceUpdateTest"
+  ]
+ },
+ "18": {
+  "functionality": "Logging through SLF4J",
+  "short": "Logging",
+  "changed": "SLF4J 2 ignores logging providers written for SLF4J 1, such as logback 1.2. Without a suitable provider it uses a logger that throws every message away.",
+  "verdict": "Supported",
+  "why": "The fix changes the logging setup for the whole project. The tests that failed now pass, and SLF4J's warning that no provider was found is gone.",
+  "reading": "The fix is a change to the project's dependencies, so it applies to every place that logs. The line counts below show which of those places the tests run. Without the fix SLF4J prints that it found no provider, and with the fix it does not. Coverage drops without the fix because some tests stop early.",
+  "lib": "LoggerFactory\\.(getLogger|getILoggerFactory|getProvider|findServiceProviders|bind|performInitialization)\\(",
+  "warn": "No SLF4J providers were found",
+  "project": "feedzai/pdb",
+  "library": "slf4j-api",
+  "old": "1.7.36",
+  "new": "2.0.6",
+  "fix": "Developer's fix: upgrade logback from 1.2.11 to 1.3.16, a logging provider made for SLF4J 2. Only pom.xml changes.",
+  "failing": [
+   "BatchUpdateTest",
+   "EngineCloseTest",
+   "EngineGeneralTest"
+  ]
+ },
+ "20": {
+  "project": "apache/logging-chainsaw",
+  "library": "xstream",
+  "old": "1.4.17",
+  "new": "1.4.19",
+  "functionality": "Loading saved settings from XML",
+  "short": "Loading saved settings",
+  "changed": "XStream now refuses to load a class from XML unless the program has allowed that class first (allowTypes).",
+  "fix": "Developer's fix, in test code only: allowTypes was added to LogPanelPreferenceModelTest. The application was not changed.",
+  "failing": [
+   "LogPanelPreferenceModelTest.testLogPanelPreferenceModelSerialization"
+  ],
+  "verdict": "Not supported",
+  "why": "The tests run none of the application code that loads settings, and that code is still broken.",
+  "reading": "All 5 project tests pass after the fix, but they run none of the 5 places in the application that load saved settings. The failing test loads XML by itself, inside the test class. Four hidden tests that run the application's own loading code fail after the fix. A corrected fix that we wrote passes all four; it is not part of the frozen data set.",
+  "hidden": "Loading settings through the application's own code",
+  "lib": "XStream\\.(setupSecurity|unmarshal|addPermission)",
+  "curated": true
+ },
+ "22": {
+  "functionality": "Logging through SLF4J",
+  "short": "Logging",
+  "changed": "SLF4J 2 ignores logging providers written for SLF4J 1, such as logback 1.2. Without a suitable provider it uses a logger that throws every message away.",
+  "verdict": "Supported",
+  "why": "The fix changes the logging setup for the whole project. The tests that failed now pass, and SLF4J's warning that no provider was found is gone.",
+  "reading": "The fix is a change to the project's dependencies, so it applies to every place that logs. The line counts below show which of those places the tests run. Without the fix SLF4J prints that it found no provider, and with the fix it does not. Coverage drops without the fix because some tests stop early.",
+  "lib": "LoggerFactory\\.(getLogger|getILoggerFactory|getProvider|findServiceProviders|bind|performInitialization)\\(",
+  "warn": "No SLF4J providers were found",
+  "project": "s4u/sign-maven-plugin",
+  "library": "slf4j-api",
+  "old": "1.7.36",
+  "new": "2.0.0",
+  "fix": "Researcher-written fix: replace the test logger slf4j-mock (made for SLF4J 1) with slf4j2-mock from the same author. Only pom.xml changes.",
+  "failing": [
+   "SignMojoTest",
+   "EnvironmentTest"
+  ]
+ },
+ "24": {
+  "functionality": "Logging through SLF4J",
+  "short": "Logging",
+  "changed": "SLF4J 2 ignores logging providers written for SLF4J 1, such as logback 1.2. Without a suitable provider it uses a logger that throws every message away.",
+  "verdict": "Supported",
+  "why": "The fix changes the logging setup for the whole project. The tests that failed now pass, and SLF4J's warning that no provider was found is gone.",
+  "reading": "The fix is a change to the project's dependencies, so it applies to every place that logs. The line counts below show which of those places the tests run. Without the fix SLF4J prints that it found no provider, and with the fix it does not. Coverage drops without the fix because some tests stop early.",
+  "lib": "LoggerFactory\\.(getLogger|getILoggerFactory|getProvider|findServiceProviders|bind|performInitialization)\\(",
+  "warn": "No SLF4J providers were found",
+  "project": "s4u/sign-maven-plugin",
+  "library": "slf4j-api",
+  "old": "1.7.36",
+  "new": "2.0.4",
+  "fix": "Researcher-written fix: replace the test logger slf4j-mock (made for SLF4J 1) with slf4j2-mock from the same author. Only pom.xml changes.",
+  "failing": [
+   "SignMojoTest",
+   "EnvironmentTest"
+  ]
+ },
+ "27": {
+  "functionality": "Logging through SLF4J",
+  "short": "Logging",
+  "changed": "SLF4J 2 ignores logging providers written for SLF4J 1, such as logback 1.2. Without a suitable provider it uses a logger that throws every message away.",
+  "verdict": "Supported",
+  "why": "The fix changes the logging setup for the whole project. The tests that failed now pass, and SLF4J's warning that no provider was found is gone.",
+  "reading": "The fix is a change to the project's dependencies, so it applies to every place that logs. The line counts below show which of those places the tests run. Without the fix SLF4J prints that it found no provider, and with the fix it does not. Coverage drops without the fix because some tests stop early.",
+  "lib": "LoggerFactory\\.(getLogger|getILoggerFactory|getProvider|findServiceProviders|bind|performInitialization)\\(",
+  "warn": "No SLF4J providers were found",
+  "project": "alphagov/pay-adminusers",
+  "library": "slf4j-api",
+  "old": "1.7.36",
+  "new": "2.0.6",
+  "fix": "Researcher-written fix: upgrade logback from 1.2.11 to 1.3.5, a logging provider made for SLF4J 2. Only pom.xml changes.",
+  "failing": [
+   "EventMessageHandlerTest",
+   "ServiceResourceCreateTest",
+   "ServiceResourceFindTest",
+   "ServiceResourceSearchTest",
+   "ServiceResourceUpdateTest"
+  ]
+ },
+ "28": {
+  "functionality": "Reading the Sentry error-reporting settings",
+  "short": "Sentry settings",
+  "changed": "The new dropwizard-sentry rejects the setting stacktraceAppPackages in the configuration file. The application then fails to start.",
+  "fix": "Developer's fix: rename the setting to inAppIncludes in config.yaml. No Java code changes.",
+  "verdict": "Supported",
+  "why": "The tests start the application with the repaired configuration file, and the test that failed now passes.",
+  "reading": "The broken part is a line in a configuration file, not Java code, so line coverage cannot show it directly. Without the fix, the application does not start and 10 tests do not run. With the fix, every test runs and the project's coverage is the same as with the old library.",
+  "lib": "SentryAppenderFactory",
+  "project": "alphagov/pay-cardid",
+  "library": "dropwizard-sentry",
+  "old": "2.0.22",
+  "new": "2.0.28-8",
+  "failing": [
+   "CardIdResourceITest"
+  ]
+ },
+ "31": {
+  "functionality": "Logging through SLF4J",
+  "short": "Logging",
+  "changed": "SLF4J 2 ignores logging providers written for SLF4J 1, such as logback 1.2. Without a suitable provider it uses a logger that throws every message away.",
+  "verdict": "Supported",
+  "why": "The fix changes the logging setup for the whole project. The tests that failed now pass, and SLF4J's warning that no provider was found is gone.",
+  "reading": "The fix is a change to the project's dependencies, so it applies to every place that logs. The line counts below show which of those places the tests run. Without the fix SLF4J prints that it found no provider, and with the fix it does not. Coverage drops without the fix because some tests stop early.",
+  "lib": "LoggerFactory\\.(getLogger|getILoggerFactory|getProvider|findServiceProviders|bind|performInitialization)\\(",
+  "warn": "No SLF4J providers were found",
+  "project": "retest/recheck",
+  "library": "slf4j-api",
+  "old": "1.7.36",
+  "new": "2.0.4",
+  "fix": "Researcher-written fix: upgrade logback from 1.2.11 to 1.3.5, a logging provider made for SLF4J 2. Only pom.xml changes.",
+  "failing": [
+   "DefaultRecheckIgnoreJsTest",
+   "DefaultRecheckIgnoreTest",
+   "JSFilterImplTest",
+   "LoadAndSaveFilterWorkerTest",
+   "MigrateIgnoreFileTest",
+   "AttributeDifferenceTest"
+  ]
+ },
+ "35": {
+  "functionality": "Reading the Sentry error-reporting settings",
+  "short": "Sentry settings",
+  "changed": "The new dropwizard-sentry rejects the setting stacktraceAppPackages in the configuration file. The application then fails to start.",
+  "fix": "Developer's fix: rename the setting to inAppIncludes in config.yaml. No Java code changes.",
+  "verdict": "Supported",
+  "why": "The tests start the application with the repaired configuration file, and the test that failed now passes.",
+  "reading": "The broken part is a line in a configuration file, not Java code, so line coverage cannot show it directly. Without the fix, the application does not start and 10 tests do not run. With the fix, every test runs and the project's coverage is the same as with the old library.",
+  "lib": "SentryAppenderFactory",
+  "project": "alphagov/pay-cardid",
+  "library": "dropwizard-sentry",
+  "old": "2.0.22",
+  "new": "2.0.28-3",
+  "failing": [
+   "CardIdResourceITest"
+  ]
+ },
+ "38": {
+  "functionality": "Logging through SLF4J",
+  "short": "Logging",
+  "changed": "SLF4J 2 ignores logging providers written for SLF4J 1, such as logback 1.2. Without a suitable provider it uses a logger that throws every message away.",
+  "verdict": "Supported",
+  "why": "The fix changes the logging setup for the whole project. The tests that failed now pass, and SLF4J's warning that no provider was found is gone.",
+  "reading": "The fix is a change to the project's dependencies, so it applies to every place that logs. The line counts below show which of those places the tests run. Without the fix SLF4J prints that it found no provider, and with the fix it does not. Coverage drops without the fix because some tests stop early.",
+  "lib": "LoggerFactory\\.(getLogger|getILoggerFactory|getProvider|findServiceProviders|bind|performInitialization)\\(",
+  "warn": "No SLF4J providers were found",
+  "project": "retest/recheck",
+  "library": "slf4j-api",
+  "old": "1.7.36",
+  "new": "2.0.0",
+  "fix": "Researcher-written fix: upgrade logback from 1.2.11 to 1.3.5, a logging provider made for SLF4J 2. Only pom.xml changes.",
+  "failing": [
+   "DefaultRecheckIgnoreJsTest",
+   "DefaultRecheckIgnoreTest",
+   "JSFilterImplTest",
+   "LoadAndSaveFilterWorkerTest",
+   "MigrateIgnoreFileTest",
+   "AttributeDifferenceTest"
+  ]
+ },
+ "39": {
+  "functionality": "Reading the Sentry error-reporting settings",
+  "short": "Sentry settings",
+  "changed": "The new dropwizard-sentry rejects the setting stacktraceAppPackages in the configuration file. The application then fails to start.",
+  "fix": "Developer's fix: rename the setting to inAppIncludes in config.yaml. No Java code changes.",
+  "verdict": "Supported",
+  "why": "The tests start the application with the repaired configuration file, and the test that failed now passes.",
+  "reading": "The broken part is a line in a configuration file, not Java code, so line coverage cannot show it directly. Without the fix, the application does not start and 10 tests do not run. With the fix, every test runs and the project's coverage is the same as with the old library.",
+  "lib": "SentryAppenderFactory",
+  "project": "alphagov/pay-cardid",
+  "library": "dropwizard-sentry",
+  "old": "2.0.22",
+  "new": "2.0.26-3",
+  "failing": [
+   "CardIdResourceITest"
+  ]
+ },
+ "48": {
+  "functionality": "Logging through SLF4J",
+  "short": "Logging",
+  "changed": "SLF4J 2 ignores logging providers written for SLF4J 1, such as logback 1.2. Without a suitable provider it uses a logger that throws every message away.",
+  "verdict": "Supported",
+  "why": "The fix changes the logging setup for the whole project. The tests that failed now pass, and SLF4J's warning that no provider was found is gone.",
+  "reading": "The fix is a change to the project's dependencies, so it applies to every place that logs. The line counts below show which of those places the tests run. Without the fix SLF4J prints that it found no provider, and with the fix it does not. Coverage drops without the fix because some tests stop early.",
+  "lib": "LoggerFactory\\.(getLogger|getILoggerFactory|getProvider|findServiceProviders|bind|performInitialization)\\(",
+  "warn": "No SLF4J providers were found",
+  "project": "searls/jasmine-maven-plugin",
+  "library": "slf4j-api",
+  "old": "1.7.32",
+  "new": "2.0.6",
+  "fix": "Researcher-written fix: replace the test logger slf4j-test 1.2.0 (made for SLF4J 1) with its SLF4J 2 version 3.0.1. The pom.xml and the imports in one test file change.",
+  "failing": [
+   "JasmineResultLoggerTest"
+  ]
+ },
+ "52": {
+  "functionality": "Creating mock objects in tests",
+  "short": "Mock objects",
+  "changed": "Mockito 5 creates mock objects in a new way by default (the “inline” mock maker). Some mocked methods now return empty results where the real code used to run.",
+  "fix": "Researcher-written fix: tell Mockito to keep its old way of creating mocks, with a one-line configuration file in the test resources. No application code changes.",
+  "verdict": "Supported",
+  "why": "The change only affects how the tests create mock objects, and the fix restores the old way for the whole test module.",
+  "reading": "No line of the application's own code uses the changed feature: only the tests create mock objects. So the evidence here is the test result and the library methods that the tests run, not the coverage of application code.",
+  "lib": "(MockMaker|PluginLoader|DefaultMockitoPlugins|PluginRegistry)",
+  "project": "pholser/junit-quickcheck",
+  "library": "mockito-core",
+  "old": "4.11.0",
+  "new": "5.4.0",
+  "failing": [
+   "CompositeGeneratorTest"
+  ],
+  "other_fail": "This test uses random numbers and sometimes fails with the old library too: it failed in 3 of the 12 runs of this project's four cases (once in a repeat run on its own), and passed in the original baseline. It is not related to the update."
+ },
+ "53": {
+  "project": "codehaus-plexus/plexus-archiver",
+  "functionality": "Checking whether a file is a directory",
+  "short": "Directory check",
+  "changed": "plexus-io 3.3.0 reports a symbolic link to a directory as “not a directory”. Version 3.2.0 reported it as a directory.",
+  "fix": "Developer's fix: move to plexus-io 3.3.1, which undid the change. Only pom.xml changes.",
+  "verdict": "Supported",
+  "why": "The fix changes the library version for the whole project; the tests that use symbolic links pass, and a hidden test gives the old result for all 7 link shapes.",
+  "reading": "The tests run the places that ask whether a file is a directory. Without the fix 22 tests fail; with the fix, coverage is the same as with the old library. A hidden test with 7 kinds of symbolic link gives the old answers with the fix.",
+  "hidden": "Symbolic links of 7 shapes",
+  "lib": "(isDirectory|isFile|isSymbolicLink)\\(",
+  "library": "plexus-io",
+  "old": "3.2.0",
+  "new": "3.3.0",
+  "failing": [
+   "SymlinkTest",
+   "BZip2ArchiverTest",
+   "GZipArchiverTest",
+   "SnappyArchiverTest",
+   "TarArchiverTest",
+   "TarFileTest",
+   "XzArchiverTest",
+   "ZipArchiverTest"
+  ]
+ },
+ "56": {
+  "functionality": "Logging through SLF4J",
+  "short": "Logging",
+  "changed": "SLF4J 2 ignores logging providers written for SLF4J 1, such as logback 1.2. Without a suitable provider it uses a logger that throws every message away.",
+  "verdict": "Supported",
+  "why": "The fix changes the logging setup for the whole project. The tests that failed now pass, and SLF4J's warning that no provider was found is gone.",
+  "reading": "The fix is a change to the project's dependencies, so it applies to every place that logs. The line counts below show which of those places the tests run. Without the fix SLF4J prints that it found no provider, and with the fix it does not. Coverage drops without the fix because some tests stop early.",
+  "lib": "LoggerFactory\\.(getLogger|getILoggerFactory|getProvider|findServiceProviders|bind|performInitialization)\\(",
+  "warn": "No SLF4J providers were found",
+  "project": "searls/jasmine-maven-plugin",
+  "library": "slf4j-api",
+  "old": "1.7.32",
+  "new": "2.0.1",
+  "fix": "Researcher-written fix: replace the test logger slf4j-test 1.2.0 (made for SLF4J 1) with its SLF4J 2 version 3.0.1. The pom.xml and the imports in one test file change.",
+  "failing": [
+   "JasmineResultLoggerTest"
+  ]
+ },
+ "59": {
+  "functionality": "Logging through SLF4J",
+  "short": "Logging",
+  "changed": "SLF4J 2 ignores logging providers written for SLF4J 1, such as logback 1.2. Without a suitable provider it uses a logger that throws every message away.",
+  "verdict": "Supported",
+  "why": "The fix changes the logging setup for the whole project. The tests that failed now pass, and SLF4J's warning that no provider was found is gone.",
+  "reading": "The fix is a change to the project's dependencies, so it applies to every place that logs. The line counts below show which of those places the tests run. Without the fix SLF4J prints that it found no provider, and with the fix it does not. Coverage drops without the fix because some tests stop early.",
+  "lib": "LoggerFactory\\.(getLogger|getILoggerFactory|getProvider|findServiceProviders|bind|performInitialization)\\(",
+  "warn": "No SLF4J providers were found",
+  "project": "searls/jasmine-maven-plugin",
+  "library": "slf4j-api",
+  "old": "1.7.32",
+  "new": "2.0.3",
+  "fix": "Researcher-written fix: replace the test logger slf4j-test 1.2.0 (made for SLF4J 1) with its SLF4J 2 version 3.0.1. The pom.xml and the imports in one test file change.",
+  "failing": [
+   "JasmineResultLoggerTest"
+  ]
+ },
+ "70": {
+  "project": "jericks/geoserver-shell",
+  "library": "org.json",
+  "old": "20090211",
+  "new": "20230227",
+  "functionality": "Reading a JSON value as text",
+  "short": "Reading JSON values as text",
+  "changed": "JSONObject.getString now throws an exception when the value is not text, for example a number. The old version converted the value to text.",
+  "fix": "Researcher-written fix, in application code: getString was replaced by get at ScriptCommands lines 298 and 314.",
+  "failing": [
+   "ScriptCommandsTest.getSession",
+   "ScriptCommandsTest.listSession"
+  ],
+  "verdict": "Partly supported",
+  "why": "Both repaired places are run and checked. Three other places are run only with text values, so the project does not test a non-text value there.",
+  "reading": "The tests run both repaired places, and stop there when the new library is used without the fix. All 10 places are run. Coverage alone cannot decide the three places in SecurityCommands: our tests give them only text values. A hidden test with a non-text value fails there. GeoServer's documentation shows these values only as text, so the failure concerns input the server is not documented to send.",
+  "hidden": "Security rule whose value is not text",
+  "lib": "JSONObject\\.getString\\(",
+  "curated": true
+ },
+ "76": {
+  "functionality": "Logging through SLF4J",
+  "short": "Logging",
+  "changed": "SLF4J 2 ignores logging providers written for SLF4J 1, such as logback 1.2. Without a suitable provider it uses a logger that throws every message away.",
+  "verdict": "Supported",
+  "why": "The fix changes the logging setup for the whole project. The tests that failed now pass, and SLF4J's warning that no provider was found is gone.",
+  "reading": "The fix is a change to the project's dependencies, so it applies to every place that logs. The line counts below show which of those places the tests run. Without the fix SLF4J prints that it found no provider, and with the fix it does not. Coverage drops without the fix because some tests stop early.",
+  "lib": "LoggerFactory\\.(getLogger|getILoggerFactory|getProvider|findServiceProviders|bind|performInitialization)\\(",
+  "warn": "No SLF4J providers were found",
+  "project": "retest/recheck",
+  "library": "slf4j-api",
+  "old": "1.7.36",
+  "new": "2.0.2",
+  "fix": "Researcher-written fix: upgrade logback from 1.2.11 to 1.3.5, a logging provider made for SLF4J 2. Only pom.xml changes.",
+  "failing": [
+   "DefaultRecheckIgnoreJsTest",
+   "DefaultRecheckIgnoreTest",
+   "JSFilterImplTest",
+   "LoadAndSaveFilterWorkerTest",
+   "MigrateIgnoreFileTest",
+   "AttributeDifferenceTest"
+  ]
+ },
+ "78": {
+  "functionality": "Logging through SLF4J",
+  "short": "Logging",
+  "changed": "SLF4J 2 ignores logging providers written for SLF4J 1, such as logback 1.2. Without a suitable provider it uses a logger that throws every message away.",
+  "verdict": "Supported",
+  "why": "The fix changes the logging setup for the whole project. The tests that failed now pass, and SLF4J's warning that no provider was found is gone.",
+  "reading": "The fix is a change to the project's dependencies, so it applies to every place that logs. The line counts below show which of those places the tests run. Without the fix SLF4J prints that it found no provider, and with the fix it does not. Coverage drops without the fix because some tests stop early.",
+  "lib": "LoggerFactory\\.(getLogger|getILoggerFactory|getProvider|findServiceProviders|bind|performInitialization)\\(",
+  "warn": "No SLF4J providers were found",
+  "project": "searls/jasmine-maven-plugin",
+  "library": "slf4j-api",
+  "old": "1.7.32",
+  "new": "2.0.2",
+  "fix": "Researcher-written fix: replace the test logger slf4j-test 1.2.0 (made for SLF4J 1) with its SLF4J 2 version 3.0.1. The pom.xml and the imports in one test file change.",
+  "failing": [
+   "JasmineResultLoggerTest"
+  ]
+ },
+ "89": {
+  "functionality": "Creating mock objects in tests",
+  "short": "Mock objects",
+  "changed": "Mockito 5 creates mock objects in a new way by default (the “inline” mock maker). Some mocked methods now return empty results where the real code used to run.",
+  "fix": "Researcher-written fix: tell Mockito to keep its old way of creating mocks, with a one-line configuration file in the test resources. No application code changes.",
+  "verdict": "Supported",
+  "why": "The change only affects how the tests create mock objects, and the fix restores the old way for the whole test module.",
+  "reading": "No line of the application's own code uses the changed feature: only the tests create mock objects. So the evidence here is the test result and the library methods that the tests run, not the coverage of application code.",
+  "lib": "(MockMaker|PluginLoader|DefaultMockitoPlugins|PluginRegistry)",
+  "project": "pholser/junit-quickcheck",
+  "library": "mockito-core",
+  "old": "4.11.0",
+  "new": "5.3.1",
+  "failing": [
+   "CompositeGeneratorTest"
+  ],
+  "other_fail": "This test uses random numbers and sometimes fails with the old library too: it failed in 3 of the 12 runs of this project's four cases (once in a repeat run on its own), and passed in the original baseline. It is not related to the update."
+ },
+ "90": {
+  "functionality": "Logging through SLF4J",
+  "short": "Logging",
+  "changed": "SLF4J 2 ignores logging providers written for SLF4J 1, such as logback 1.2. Without a suitable provider it uses a logger that throws every message away.",
+  "verdict": "Supported",
+  "why": "The fix changes the logging setup for the whole project. The tests that failed now pass, and SLF4J's warning that no provider was found is gone.",
+  "reading": "The fix is a change to the project's dependencies, so it applies to every place that logs. The line counts below show which of those places the tests run. Without the fix SLF4J prints that it found no provider, and with the fix it does not. Coverage drops without the fix because some tests stop early.",
+  "lib": "LoggerFactory\\.(getLogger|getILoggerFactory|getProvider|findServiceProviders|bind|performInitialization)\\(",
+  "warn": "No SLF4J providers were found",
+  "project": "retest/recheck",
+  "library": "slf4j-api",
+  "old": "1.7.36",
+  "new": "2.0.5",
+  "fix": "Researcher-written fix: upgrade logback from 1.2.11 to 1.3.5, a logging provider made for SLF4J 2. Only pom.xml changes.",
+  "failing": [
+   "DefaultRecheckIgnoreJsTest",
+   "DefaultRecheckIgnoreTest",
+   "JSFilterImplTest",
+   "LoadAndSaveFilterWorkerTest",
+   "MigrateIgnoreFileTest",
+   "AttributeDifferenceTest"
+  ]
+ },
+ "98": {
+  "functionality": "Creating mock objects in tests",
+  "short": "Mock objects",
+  "changed": "Mockito 5 creates mock objects in a new way by default (the “inline” mock maker). Some mocked methods now return empty results where the real code used to run.",
+  "fix": "Researcher-written fix: tell Mockito to keep its old way of creating mocks, with a one-line configuration file in the test resources. No application code changes.",
+  "verdict": "Supported",
+  "why": "The change only affects how the tests create mock objects, and the fix restores the old way for the whole test module.",
+  "reading": "No line of the application's own code uses the changed feature: only the tests create mock objects. So the evidence here is the test result and the library methods that the tests run, not the coverage of application code.",
+  "lib": "(MockMaker|PluginLoader|DefaultMockitoPlugins|PluginRegistry)",
+  "project": "pholser/junit-quickcheck",
+  "library": "mockito-core",
+  "old": "4.11.0",
+  "new": "5.2.0",
+  "failing": [
+   "CompositeGeneratorTest"
+  ],
+  "other_fail": "This test uses random numbers and sometimes fails with the old library too: it failed in 3 of the 12 runs of this project's four cases (once in a repeat run on its own), and passed in the original baseline. It is not related to the update."
+ },
+ "100": {
+  "functionality": "Logging through SLF4J",
+  "short": "Logging",
+  "changed": "SLF4J 2 ignores logging providers written for SLF4J 1, such as logback 1.2. Without a suitable provider it uses a logger that throws every message away.",
+  "verdict": "Supported",
+  "why": "The fix changes the logging setup for the whole project. The tests that failed now pass, and SLF4J's warning that no provider was found is gone.",
+  "reading": "The fix is a change to the project's dependencies, so it applies to every place that logs. The line counts below show which of those places the tests run. Without the fix SLF4J prints that it found no provider, and with the fix it does not. Coverage drops without the fix because some tests stop early.",
+  "lib": "LoggerFactory\\.(getLogger|getILoggerFactory|getProvider|findServiceProviders|bind|performInitialization)\\(",
+  "warn": "No SLF4J providers were found",
+  "project": "jadler-mocking/jadler",
+  "library": "slf4j-api",
+  "old": "1.7.36",
+  "new": "2.0.0",
+  "fix": "Developer's fix: upgrade logback from 1.2.11 to 1.3.4, a logging provider made for SLF4J 2. Only pom.xml changes.",
+  "failing": [
+   "JadlerMockerTest"
+  ]
+ },
+ "113": {
+  "functionality": "Creating mock objects in tests",
+  "short": "Mock objects",
+  "changed": "Mockito 5 creates mock objects in a new way by default (the “inline” mock maker). Some mocked methods now return empty results where the real code used to run.",
+  "fix": "Researcher-written fix: tell Mockito to keep its old way of creating mocks, with a one-line configuration file in the test resources. No application code changes.",
+  "verdict": "Supported",
+  "why": "The change only affects how the tests create mock objects, and the fix restores the old way for the whole test module.",
+  "reading": "No line of the application's own code uses the changed feature: only the tests create mock objects. So the evidence here is the test result and the library methods that the tests run, not the coverage of application code.",
+  "lib": "(MockMaker|PluginLoader|DefaultMockitoPlugins|PluginRegistry)",
+  "project": "googleapis/gax-java",
+  "library": "mockito-core",
+  "old": "4.11.0",
+  "new": "5.1.0",
+  "failing": [
+   "OpencensusTracerFactoryTest",
+   "OpencensusTracerTest"
+  ]
+ },
+ "114": {
+  "functionality": "Creating database tables in H2",
+  "short": "Database tables",
+  "hidden": "Storing and reading back long text values",
+  "changed": "H2 2.0 and 2.1 reject a column definition that version 1.3 accepted: varchar with a length of 10,000,000.",
+  "fix": "Developer's fix: move to H2 2.2.220, which accepts that length again. Only the dependency version changes; the database schema stays the same.",
+  "verdict": "Supported",
+  "why": "The fix changes the H2 version for the whole project, and the tests that use the database pass again.",
+  "reading": "Without the fix the database tables cannot be created, so 67 tests stop with errors and much of the project's code is not run. With the fix, coverage is the same as with the old library, except for one method.",
+  "lib": "",
+  "project": "geosolutions-it/geostore",
+  "library": "h2",
+  "old": "1.3.175",
+  "new": "2.1.210",
+  "failing": []
+ },
+ "117": {
+  "functionality": "Logging through SLF4J",
+  "short": "Logging",
+  "changed": "SLF4J 2 ignores logging providers written for SLF4J 1, such as logback 1.2. Without a suitable provider it uses a logger that throws every message away.",
+  "verdict": "Supported",
+  "why": "The fix changes the logging setup for the whole project. The tests that failed now pass, and SLF4J's warning that no provider was found is gone.",
+  "reading": "The fix is a change to the project's dependencies, so it applies to every place that logs. The line counts below show which of those places the tests run. Without the fix SLF4J prints that it found no provider, and with the fix it does not. Coverage drops without the fix because some tests stop early.",
+  "lib": "LoggerFactory\\.(getLogger|getILoggerFactory|getProvider|findServiceProviders|bind|performInitialization)\\(",
+  "warn": "No SLF4J providers were found",
+  "project": "searls/jasmine-maven-plugin",
+  "library": "slf4j-api",
+  "old": "1.7.32",
+  "new": "2.0.0",
+  "fix": "Researcher-written fix: replace the test logger slf4j-test 1.2.0 (made for SLF4J 1) with its SLF4J 2 version 3.0.1. The pom.xml and the imports in one test file change.",
+  "failing": [
+   "JasmineResultLoggerTest"
+  ]
+ },
+ "132": {
+  "functionality": "Logging through SLF4J",
+  "short": "Logging",
+  "changed": "SLF4J 2 ignores logging providers written for SLF4J 1, such as logback 1.2. Without a suitable provider it uses a logger that throws every message away.",
+  "verdict": "Supported",
+  "why": "The fix changes the logging setup for the whole project. The tests that failed now pass, and SLF4J's warning that no provider was found is gone.",
+  "reading": "The fix is a change to the project's dependencies, so it applies to every place that logs. The line counts below show which of those places the tests run. Without the fix SLF4J prints that it found no provider, and with the fix it does not. Coverage drops without the fix because some tests stop early.",
+  "lib": "LoggerFactory\\.(getLogger|getILoggerFactory|getProvider|findServiceProviders|bind|performInitialization)\\(",
+  "warn": "No SLF4J providers were found",
+  "project": "feedzai/pdb",
+  "library": "slf4j-api",
+  "old": "1.7.36",
+  "new": "2.0.5",
+  "fix": "Developer's fix: upgrade logback from 1.2.11 to 1.3.16, a logging provider made for SLF4J 2. Only pom.xml changes.",
+  "failing": [
+   "BatchUpdateTest",
+   "EngineCloseTest",
+   "EngineGeneralTest"
+  ]
+ },
+ "134": {
+  "functionality": "Logging through SLF4J",
+  "short": "Logging",
+  "changed": "SLF4J 2 ignores logging providers written for SLF4J 1, such as logback 1.2. Without a suitable provider it uses a logger that throws every message away.",
+  "verdict": "Supported",
+  "why": "The fix changes the logging setup for the whole project. The tests that failed now pass, and SLF4J's warning that no provider was found is gone.",
+  "reading": "The fix is a change to the project's dependencies, so it applies to every place that logs. The line counts below show which of those places the tests run. Without the fix SLF4J prints that it found no provider, and with the fix it does not. Coverage drops without the fix because some tests stop early.",
+  "lib": "LoggerFactory\\.(getLogger|getILoggerFactory|getProvider|findServiceProviders|bind|performInitialization)\\(",
+  "warn": "No SLF4J providers were found",
+  "project": "s4u/sign-maven-plugin",
+  "library": "slf4j-api",
+  "old": "1.7.36",
+  "new": "2.0.6",
+  "fix": "Researcher-written fix: replace the test logger slf4j-mock (made for SLF4J 1) with slf4j2-mock from the same author. Only pom.xml changes.",
+  "failing": [
+   "SignMojoTest",
+   "EnvironmentTest"
+  ]
+ },
+ "142": {
+  "functionality": "Logging through SLF4J",
+  "short": "Logging",
+  "changed": "SLF4J 2 ignores logging providers written for SLF4J 1, such as logback 1.2. Without a suitable provider it uses a logger that throws every message away.",
+  "verdict": "Supported",
+  "why": "The fix changes the logging setup for the whole project. The tests that failed now pass, and SLF4J's warning that no provider was found is gone.",
+  "reading": "The fix is a change to the project's dependencies, so it applies to every place that logs. The line counts below show which of those places the tests run. Without the fix SLF4J prints that it found no provider, and with the fix it does not. Coverage drops without the fix because some tests stop early.",
+  "lib": "LoggerFactory\\.(getLogger|getILoggerFactory|getProvider|findServiceProviders|bind|performInitialization)\\(",
+  "warn": "No SLF4J providers were found",
+  "project": "searls/jasmine-maven-plugin",
+  "library": "slf4j-api",
+  "old": "1.7.32",
+  "new": "2.0.4",
+  "fix": "Researcher-written fix: replace the test logger slf4j-test 1.2.0 (made for SLF4J 1) with its SLF4J 2 version 3.0.1. The pom.xml and the imports in one test file change.",
+  "failing": [
+   "JasmineResultLoggerTest"
+  ]
+ },
+ "144": {
+  "functionality": "Logging through SLF4J",
+  "short": "Logging",
+  "changed": "SLF4J 2 ignores logging providers written for SLF4J 1, such as logback 1.2. Without a suitable provider it uses a logger that throws every message away.",
+  "verdict": "Supported",
+  "why": "The fix changes the logging setup for the whole project. The tests that failed now pass, and SLF4J's warning that no provider was found is gone.",
+  "reading": "The fix is a change to the project's dependencies, so it applies to every place that logs. The line counts below show which of those places the tests run. Without the fix SLF4J prints that it found no provider, and with the fix it does not. Coverage drops without the fix because some tests stop early.",
+  "lib": "LoggerFactory\\.(getLogger|getILoggerFactory|getProvider|findServiceProviders|bind|performInitialization)\\(",
+  "warn": "No SLF4J providers were found",
+  "project": "s4u/sign-maven-plugin",
+  "library": "slf4j-api",
+  "old": "1.7.36",
+  "new": "2.0.1",
+  "fix": "Researcher-written fix: replace the test logger slf4j-mock (made for SLF4J 1) with slf4j2-mock from the same author. Only pom.xml changes.",
+  "failing": [
+   "SignMojoTest",
+   "EnvironmentTest"
+  ]
+ },
+ "145": {
+  "functionality": "Logging through SLF4J",
+  "short": "Logging",
+  "changed": "SLF4J 2 ignores logging providers written for SLF4J 1, such as logback 1.2. Without a suitable provider it uses a logger that throws every message away.",
+  "verdict": "Supported",
+  "why": "The fix changes the logging setup for the whole project. The tests that failed now pass, and SLF4J's warning that no provider was found is gone.",
+  "reading": "The fix is a change to the project's dependencies, so it applies to every place that logs. The line counts below show which of those places the tests run. Without the fix SLF4J prints that it found no provider, and with the fix it does not. Coverage drops without the fix because some tests stop early.",
+  "lib": "LoggerFactory\\.(getLogger|getILoggerFactory|getProvider|findServiceProviders|bind|performInitialization)\\(",
+  "warn": "No SLF4J providers were found",
+  "project": "retest/recheck",
+  "library": "slf4j-api",
+  "old": "1.7.36",
+  "new": "2.0.6",
+  "fix": "Researcher-written fix: upgrade logback from 1.2.11 to 1.3.5, a logging provider made for SLF4J 2. Only pom.xml changes.",
+  "failing": [
+   "DefaultRecheckIgnoreJsTest",
+   "DefaultRecheckIgnoreTest",
+   "JSFilterImplTest",
+   "LoadAndSaveFilterWorkerTest",
+   "MigrateIgnoreFileTest",
+   "AttributeDifferenceTest"
+  ]
+ },
+ "147": {
+  "functionality": "Logging through SLF4J",
+  "short": "Logging",
+  "changed": "SLF4J 2 ignores logging providers written for SLF4J 1, such as logback 1.2. Without a suitable provider it uses a logger that throws every message away.",
+  "verdict": "Supported",
+  "why": "The fix changes the logging setup for the whole project. The tests that failed now pass, and SLF4J's warning that no provider was found is gone.",
+  "reading": "The fix is a change to the project's dependencies, so it applies to every place that logs. The line counts below show which of those places the tests run. Without the fix SLF4J prints that it found no provider, and with the fix it does not. Coverage drops without the fix because some tests stop early.",
+  "lib": "LoggerFactory\\.(getLogger|getILoggerFactory|getProvider|findServiceProviders|bind|performInitialization)\\(",
+  "warn": "No SLF4J providers were found",
+  "project": "s4u/sign-maven-plugin",
+  "library": "slf4j-api",
+  "old": "1.7.36",
+  "new": "2.0.7",
+  "fix": "Researcher-written fix: replace the test logger slf4j-mock (made for SLF4J 1) with slf4j2-mock from the same author. Only pom.xml changes.",
+  "failing": [
+   "SignMojoTest",
+   "EnvironmentTest"
+  ]
+ },
+ "148": {
+  "functionality": "Logging through SLF4J",
+  "short": "Logging",
+  "changed": "SLF4J 2 ignores logging providers written for SLF4J 1, such as logback 1.2. Without a suitable provider it uses a logger that throws every message away.",
+  "verdict": "Supported",
+  "why": "The fix changes the logging setup for the whole project. The tests that failed now pass, and SLF4J's warning that no provider was found is gone.",
+  "reading": "The fix is a change to the project's dependencies, so it applies to every place that logs. The line counts below show which of those places the tests run. Without the fix SLF4J prints that it found no provider, and with the fix it does not. Coverage drops without the fix because some tests stop early.",
+  "lib": "LoggerFactory\\.(getLogger|getILoggerFactory|getProvider|findServiceProviders|bind|performInitialization)\\(",
+  "warn": "No SLF4J providers were found",
+  "project": "jadler-mocking/jadler",
+  "library": "slf4j-api",
+  "old": "1.7.36",
+  "new": "2.0.2",
+  "fix": "Developer's fix: upgrade logback from 1.2.11 to 1.3.4, a logging provider made for SLF4J 2. Only pom.xml changes.",
+  "failing": [
+   "JadlerMockerTest"
+  ]
+ },
+ "150": {
+  "functionality": "Logging through SLF4J",
+  "short": "Logging",
+  "changed": "SLF4J 2 ignores logging providers written for SLF4J 1, such as logback 1.2. Without a suitable provider it uses a logger that throws every message away.",
+  "verdict": "Supported",
+  "why": "The fix changes the logging setup for the whole project. The tests that failed now pass, and SLF4J's warning that no provider was found is gone.",
+  "reading": "The fix is a change to the project's dependencies, so it applies to every place that logs. The line counts below show which of those places the tests run. Without the fix SLF4J prints that it found no provider, and with the fix it does not. Coverage drops without the fix because some tests stop early.",
+  "lib": "LoggerFactory\\.(getLogger|getILoggerFactory|getProvider|findServiceProviders|bind|performInitialization)\\(",
+  "warn": "No SLF4J providers were found",
+  "project": "alphagov/pay-adminusers",
+  "library": "slf4j-api",
+  "old": "1.7.36",
+  "new": "2.0.3",
+  "fix": "Researcher-written fix: upgrade logback from 1.2.11 to 1.3.5, a logging provider made for SLF4J 2. Only pom.xml changes.",
+  "failing": [
+   "EventMessageHandlerTest",
+   "ServiceResourceCreateTest",
+   "ServiceResourceFindTest",
+   "ServiceResourceSearchTest",
+   "ServiceResourceUpdateTest"
+  ]
+ },
+ "151": {
+  "functionality": "Logging through SLF4J",
+  "short": "Logging",
+  "changed": "SLF4J 2 ignores logging providers written for SLF4J 1, such as logback 1.2. Without a suitable provider it uses a logger that throws every message away.",
+  "verdict": "Supported",
+  "why": "The fix changes the logging setup for the whole project. The tests that failed now pass, and SLF4J's warning that no provider was found is gone.",
+  "reading": "The fix is a change to the project's dependencies, so it applies to every place that logs. The line counts below show which of those places the tests run. Without the fix SLF4J prints that it found no provider, and with the fix it does not. Coverage drops without the fix because some tests stop early.",
+  "lib": "LoggerFactory\\.(getLogger|getILoggerFactory|getProvider|findServiceProviders|bind|performInitialization)\\(",
+  "warn": "No SLF4J providers were found",
+  "project": "retest/recheck",
+  "library": "slf4j-api",
+  "old": "1.7.36",
+  "new": "2.0.1",
+  "fix": "Researcher-written fix: upgrade logback from 1.2.11 to 1.3.5, a logging provider made for SLF4J 2. Only pom.xml changes.",
+  "failing": [
+   "DefaultRecheckIgnoreJsTest",
+   "DefaultRecheckIgnoreTest",
+   "JSFilterImplTest",
+   "LoadAndSaveFilterWorkerTest",
+   "MigrateIgnoreFileTest",
+   "AttributeDifferenceTest"
+  ]
+ },
+ "153": {
+  "functionality": "Logging through SLF4J",
+  "short": "Logging",
+  "changed": "SLF4J 2 ignores logging providers written for SLF4J 1, such as logback 1.2. Without a suitable provider it uses a logger that throws every message away.",
+  "verdict": "Supported",
+  "why": "The fix changes the logging setup for the whole project. The tests that failed now pass, and SLF4J's warning that no provider was found is gone.",
+  "reading": "The fix is a change to the project's dependencies, so it applies to every place that logs. The line counts below show which of those places the tests run. Without the fix SLF4J prints that it found no provider, and with the fix it does not. Coverage drops without the fix because some tests stop early.",
+  "lib": "LoggerFactory\\.(getLogger|getILoggerFactory|getProvider|findServiceProviders|bind|performInitialization)\\(",
+  "warn": "No SLF4J providers were found",
+  "project": "s4u/sign-maven-plugin",
+  "library": "slf4j-api",
+  "old": "1.7.36",
+  "new": "2.0.3",
+  "fix": "Researcher-written fix: replace the test logger slf4j-mock (made for SLF4J 1) with slf4j2-mock from the same author. Only pom.xml changes.",
+  "failing": [
+   "SignMojoTest",
+   "EnvironmentTest"
+  ]
+ },
+ "155": {
+  "functionality": "Logging through SLF4J",
+  "short": "Logging",
+  "changed": "SLF4J 2 ignores logging providers written for SLF4J 1, such as logback 1.2. Without a suitable provider it uses a logger that throws every message away.",
+  "verdict": "Supported",
+  "why": "The fix changes the logging setup for the whole project. The tests that failed now pass, and SLF4J's warning that no provider was found is gone.",
+  "reading": "The fix is a change to the project's dependencies, so it applies to every place that logs. The line counts below show which of those places the tests run. Without the fix SLF4J prints that it found no provider, and with the fix it does not. Coverage drops without the fix because some tests stop early.",
+  "lib": "LoggerFactory\\.(getLogger|getILoggerFactory|getProvider|findServiceProviders|bind|performInitialization)\\(",
+  "warn": "No SLF4J providers were found",
+  "project": "s4u/sign-maven-plugin",
+  "library": "slf4j-api",
+  "old": "1.7.36",
+  "new": "2.0.5",
+  "fix": "Researcher-written fix: replace the test logger slf4j-mock (made for SLF4J 1) with slf4j2-mock from the same author. Only pom.xml changes.",
+  "failing": [
+   "SignMojoTest",
+   "EnvironmentTest"
+  ]
+ },
+ "156": {
+  "functionality": "Logging through SLF4J",
+  "short": "Logging",
+  "changed": "SLF4J 2 ignores logging providers written for SLF4J 1, such as logback 1.2. Without a suitable provider it uses a logger that throws every message away.",
+  "verdict": "Supported",
+  "why": "The fix changes the logging setup for the whole project. The tests that failed now pass, and SLF4J's warning that no provider was found is gone.",
+  "reading": "The fix is a change to the project's dependencies, so it applies to every place that logs. The line counts below show which of those places the tests run. Without the fix SLF4J prints that it found no provider, and with the fix it does not. Coverage drops without the fix because some tests stop early.",
+  "lib": "LoggerFactory\\.(getLogger|getILoggerFactory|getProvider|findServiceProviders|bind|performInitialization)\\(",
+  "warn": "No SLF4J providers were found",
+  "project": "searls/jasmine-maven-plugin",
+  "library": "slf4j-api",
+  "old": "1.7.32",
+  "new": "2.0.5",
+  "fix": "Researcher-written fix: replace the test logger slf4j-test 1.2.0 (made for SLF4J 1) with its SLF4J 2 version 3.0.1. The pom.xml and the imports in one test file change.",
+  "failing": [
+   "JasmineResultLoggerTest"
+  ]
+ },
+ "158": {
+  "project": "lookfirst/sardine",
+  "functionality": "Error messages for failed web requests",
+  "short": "Error messages",
+  "changed": "httpclient 4.5.13 puts the status code and reason in front of the message of an HTTP error.",
+  "fix": "Developer's fix, in test code only: the test now expects the new message text.",
+  "verdict": "Supported",
+  "why": "The new message is accepted as the library's intended behaviour; the developer only updated the test's expectation.",
+  "reading": "The application code that builds the error message is run in all three runs; only the text the library produces changed. Coverage is the same in all three runs. The fix changes no application code, which is right here: the project simply passes the library's message on.",
+  "lib": "HttpResponseException\\.",
+  "library": "httpclient",
+  "old": "4.5.1",
+  "new": "4.5.13",
+  "failing": [
+   "SardineExceptionTest"
+  ]
+ },
+ "159": {
+  "functionality": "Logging through SLF4J",
+  "short": "Logging",
+  "changed": "SLF4J 2 ignores logging providers written for SLF4J 1, such as logback 1.2. Without a suitable provider it uses a logger that throws every message away.",
+  "verdict": "Supported",
+  "why": "The fix changes the logging setup for the whole project. The tests that failed now pass, and SLF4J's warning that no provider was found is gone.",
+  "reading": "The fix is a change to the project's dependencies, so it applies to every place that logs. The line counts below show which of those places the tests run. Without the fix SLF4J prints that it found no provider, and with the fix it does not. Coverage drops without the fix because some tests stop early.",
+  "lib": "LoggerFactory\\.(getLogger|getILoggerFactory|getProvider|findServiceProviders|bind|performInitialization)\\(",
+  "warn": "No SLF4J providers were found",
+  "project": "alphagov/pay-adminusers",
+  "library": "slf4j-api",
+  "old": "1.7.36",
+  "new": "2.0.4",
+  "fix": "Researcher-written fix: upgrade logback from 1.2.11 to 1.3.5, a logging provider made for SLF4J 2. Only pom.xml changes.",
+  "failing": [
+   "EventMessageHandlerTest",
+   "ServiceResourceCreateTest",
+   "ServiceResourceFindTest",
+   "ServiceResourceSearchTest",
+   "ServiceResourceUpdateTest"
+  ]
+ },
+ "162": {
+  "functionality": "Reading the Sentry error-reporting settings",
+  "short": "Sentry settings",
+  "changed": "The new dropwizard-sentry rejects the setting stacktraceAppPackages in the configuration file. The application then fails to start.",
+  "fix": "Developer's fix: rename the setting to inAppIncludes in config.yaml. No Java code changes.",
+  "verdict": "Supported",
+  "why": "The tests start the application with the repaired configuration file, and the test that failed now passes.",
+  "reading": "The broken part is a line in a configuration file, not Java code, so line coverage cannot show it directly. Without the fix, the application does not start and 10 tests do not run. With the fix, every test runs and the project's coverage is the same as with the old library.",
+  "lib": "SentryAppenderFactory",
+  "project": "alphagov/pay-cardid",
+  "library": "dropwizard-sentry",
+  "old": "2.0.22",
+  "new": "2.0.28-4",
+  "failing": [
+   "CardIdResourceITest"
+  ]
+ },
+ "163": {
+  "project": "btrplace/scheduler",
+  "library": "json-smart",
+  "old": "2.4.8",
+  "new": "2.4.9",
+  "functionality": "Reading JSON data",
+  "short": "Reading JSON data",
+  "changed": "The JSON parser now rejects some files that version 2.4.8 accepted. It reports “Malicious payload, having non natural depths”.",
+  "fix": "Developer's fix: move to json-smart 2.4.10. Only the dependency version in json/pom.xml changes; no Java code changes.",
+  "failing": [
+   "IssuesTest.testIssue100",
+   "IssuesTest.testIssue101"
+  ],
+  "verdict": "Supported",
+  "why": "The tests run the code that reads JSON, and fail without the fix.",
+  "reading": "The tests run the code that reads JSON in all three runs. Coverage rises with the new library because reading fails and the error-handling code runs. With the fix, every project method has the same coverage as with the old library. In the hidden test, all 24 inputs give the old result with the fix. However, version 2.4.10 still rejects JSON nested 400 or more levels deep, which version 2.4.8 accepted.",
+  "hidden": "Reading JSON with many sibling elements",
+  "lib": "JSONParserBase\\.(readArray|readObject|<init>)|ParseException",
+  "scope": "Only the api, json and choco modules were run. The failing tests are in choco, and the other modules take hours. The second place, in the safeplace module, was therefore not measured.",
+  "places": {
+   "JSONObjectConverter.java:64": [
+    "fixed",
+    "Creates the parser that rejected the files; the fixed library version accepts them again."
+   ],
+   "TestCase.java:152": [
+    "not_measured",
+    "In the safeplace module, which was not run."
+   ]
+  },
+  "curated": true
+ },
+ "166": {
+  "functionality": "Reading the Sentry error-reporting settings",
+  "short": "Sentry settings",
+  "changed": "The new dropwizard-sentry rejects the setting stacktraceAppPackages in the configuration file. The application then fails to start.",
+  "fix": "Developer's fix: rename the setting to inAppIncludes in config.yaml. No Java code changes.",
+  "verdict": "Supported",
+  "why": "The tests start the application with the repaired configuration file, and the test that failed now passes.",
+  "reading": "The broken part is a line in a configuration file, not Java code, so line coverage cannot show it directly. Without the fix, the application does not start and 10 tests do not run. With the fix, every test runs and the project's coverage is the same as with the old library.",
+  "lib": "SentryAppenderFactory",
+  "project": "alphagov/pay-cardid",
+  "library": "dropwizard-sentry",
+  "old": "2.0.22",
+  "new": "2.0.25-2",
+  "failing": [
+   "CardIdResourceITest"
+  ]
+ },
+ "168": {
+  "project": "btrplace/scheduler",
+  "library": "json-smart",
+  "old": "2.4.8",
+  "new": "2.4.9",
+  "functionality": "Reading JSON data",
+  "short": "Reading JSON data",
+  "changed": "The JSON parser now rejects some files that version 2.4.8 accepted. It reports “Malicious payload, having non natural depths”.",
+  "fix": "Developer's fix: move to json-smart 2.4.10. Only the dependency version in json/pom.xml changes; no Java code changes.",
+  "failing": [
+   "IssuesTest.testIssue100",
+   "IssuesTest.testIssue101"
+  ],
+  "verdict": "Supported",
+  "why": "The tests run the code that reads JSON, and fail without the fix.",
+  "reading": "The tests run the code that reads JSON in all three runs. Coverage rises with the new library because reading fails and the error-handling code runs. With the fix, every project method has the same coverage as with the old library. In the hidden test, all 24 inputs give the old result with the fix. However, version 2.4.10 still rejects JSON nested 400 or more levels deep, which version 2.4.8 accepted.",
+  "hidden": "Reading JSON with many sibling elements",
+  "lib": "JSONParserBase\\.(readArray|readObject|<init>)|ParseException",
+  "scope": "Only the api, json and choco modules were run. The failing tests are in choco, and the other modules take hours. The second place, in the safeplace module, was therefore not measured.",
+  "places": {
+   "JSONObjectConverter.java:64": [
+    "fixed",
+    "Creates the parser that rejected the files; the fixed library version accepts them again."
+   ],
+   "TestCase.java:152": [
+    "not_measured",
+    "In the safeplace module, which was not run."
+   ]
+  },
+  "curated": true
+ },
+ "171": {
+  "functionality": "Logging through SLF4J",
+  "short": "Logging",
+  "changed": "SLF4J 2 ignores logging providers written for SLF4J 1, such as logback 1.2. Without a suitable provider it uses a logger that throws every message away.",
+  "verdict": "Supported",
+  "why": "The fix changes the logging setup for the whole project. The tests that failed now pass, and SLF4J's warning that no provider was found is gone.",
+  "reading": "The fix is a change to the project's dependencies, so it applies to every place that logs. The line counts below show which of those places the tests run. Without the fix SLF4J prints that it found no provider, and with the fix it does not. Coverage drops without the fix because some tests stop early.",
+  "lib": "LoggerFactory\\.(getLogger|getILoggerFactory|getProvider|findServiceProviders|bind|performInitialization)\\(",
+  "warn": "No SLF4J providers were found",
+  "project": "pac4j/dropwizard-pac4j",
+  "library": "slf4j-api",
+  "old": "1.7.30",
+  "new": "2.0.0",
+  "fix": "Developer's fix, replayed onto this commit: the move to Dropwizard 4 and a newer pac4j, which bring an SLF4J 2 logging provider. It changes pom.xml and two Java files.",
+  "failing": [
+   "BundleFactoryTest",
+   "EndToEndServletTest",
+   "EndToEndTest"
+  ]
+ },
+ "181": {
+  "project": "SPARQL-Anything/sparql.anything",
+  "functionality": "Turning HTML into text",
+  "short": "HTML output",
+  "changed": "jsoup 1.15.3 changes how it writes HTML: it handles spaces and line breaks differently.",
+  "fix": "Developer's fix, in test data only: the expected output file Microdata1.nq was regenerated for the new format.",
+  "verdict": "Supported",
+  "why": "The new output is the library's intended behaviour; the developer only updated the expected test output.",
+  "hidden": "Removing HTML tags from text",
+  "reading": "The places that turn HTML into text are run in all three runs. The fix changes only expected test data, so the application behaves as jsoup 1.15.3 intends. One method's coverage changes with the new jsoup; it reads files inside archives and is not related to the HTML change.",
+  "lib": "(Element\\.(html|outerHtml)|Node\\.outerHtml)",
+  "library": "jsoup",
+  "old": "1.14.2",
+  "new": "1.15.3",
+  "failing": [
+   "HTMLMicrodataRemoteTest",
+   "HTMLMicrodataTest"
+  ]
+ },
+ "184": {
+  "functionality": "Logging through SLF4J",
+  "short": "Logging",
+  "changed": "SLF4J 2 ignores logging providers written for SLF4J 1, such as logback 1.2. Without a suitable provider it uses a logger that throws every message away.",
+  "verdict": "Supported",
+  "why": "The fix changes the logging setup for the whole project. The tests that failed now pass, and SLF4J's warning that no provider was found is gone.",
+  "reading": "The fix is a change to the project's dependencies, so it applies to every place that logs. The line counts below show which of those places the tests run. Without the fix SLF4J prints that it found no provider, and with the fix it does not. Coverage drops without the fix because some tests stop early.",
+  "lib": "LoggerFactory\\.(getLogger|getILoggerFactory|getProvider|findServiceProviders|bind|performInitialization)\\(",
+  "warn": "No SLF4J providers were found",
+  "project": "jadler-mocking/jadler",
+  "library": "slf4j-api",
+  "old": "1.7.36",
+  "new": "2.0.1",
+  "fix": "Developer's fix: upgrade logback from 1.2.11 to 1.3.4, a logging provider made for SLF4J 2. Only pom.xml changes.",
+  "failing": [
+   "JadlerMockerTest"
+  ]
+ },
+ "185": {
+  "functionality": "Logging through SLF4J",
+  "short": "Logging",
+  "changed": "SLF4J 2 ignores logging providers written for SLF4J 1, such as logback 1.2. Without a suitable provider it uses a logger that throws every message away.",
+  "verdict": "Supported",
+  "why": "The fix changes the logging setup for the whole project. The tests that failed now pass, and SLF4J's warning that no provider was found is gone.",
+  "reading": "The fix is a change to the project's dependencies, so it applies to every place that logs. The line counts below show which of those places the tests run. Without the fix SLF4J prints that it found no provider, and with the fix it does not. Coverage drops without the fix because some tests stop early.",
+  "lib": "LoggerFactory\\.(getLogger|getILoggerFactory|getProvider|findServiceProviders|bind|performInitialization)\\(",
+  "warn": "No SLF4J providers were found",
+  "project": "alphagov/pay-adminusers",
+  "library": "slf4j-api",
+  "old": "1.7.36",
+  "new": "2.0.0",
+  "fix": "Researcher-written fix: upgrade logback from 1.2.11 to 1.3.5, a logging provider made for SLF4J 2. Only pom.xml changes.",
+  "failing": [
+   "EventMessageHandlerTest",
+   "ServiceResourceCreateTest",
+   "ServiceResourceFindTest",
+   "ServiceResourceSearchTest",
+   "ServiceResourceUpdateTest"
+  ]
+ },
+ "186": {
+  "functionality": "Logging through SLF4J",
+  "short": "Logging",
+  "changed": "SLF4J 2 ignores logging providers written for SLF4J 1, such as logback 1.2. Without a suitable provider it uses a logger that throws every message away.",
+  "verdict": "Supported",
+  "why": "The fix changes the logging setup for the whole project. The tests that failed now pass, and SLF4J's warning that no provider was found is gone.",
+  "reading": "The fix is a change to the project's dependencies, so it applies to every place that logs. The line counts below show which of those places the tests run. Without the fix SLF4J prints that it found no provider, and with the fix it does not. Coverage drops without the fix because some tests stop early.",
+  "lib": "LoggerFactory\\.(getLogger|getILoggerFactory|getProvider|findServiceProviders|bind|performInitialization)\\(",
+  "warn": "No SLF4J providers were found",
+  "project": "alphagov/pay-adminusers",
+  "library": "slf4j-api",
+  "old": "1.7.36",
+  "new": "2.0.2",
+  "fix": "Researcher-written fix: upgrade logback from 1.2.11 to 1.3.5, a logging provider made for SLF4J 2. Only pom.xml changes.",
+  "failing": [
+   "EventMessageHandlerTest",
+   "ServiceResourceCreateTest",
+   "ServiceResourceFindTest",
+   "ServiceResourceSearchTest",
+   "ServiceResourceUpdateTest"
+  ]
+ }
 }
