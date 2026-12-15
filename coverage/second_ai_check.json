@@ -1,0 +1,251 @@
+{
+ "_about": "Second check of the 62 rows of human_check_sheet.csv, made by the same AI (Claude) on 2026-12-15 by reading the source at the BREAKING commit again and comparing with the version_runs coverage. It is NOT a human check and NOT independent of the first one.",
+ "S1": [
+  "agree",
+  "copyFile is inside the try block whose catch the fix widens. The tests run the line in all three versions."
+ ],
+ "S2": [
+  "agree",
+  "generateReports() catches every Exception, writes the error page and returns null, so the exception type does not change the result."
+ ],
+ "S3": [
+  "agree",
+  "fromXML on an XStream without allowTypes. The catch block also deletes the settings file."
+ ],
+ "S4": [
+  "agree",
+  "fromXML on an XStream without allowTypes. The catch block also deletes the tab-settings file."
+ ],
+ "S5": [
+  "agree",
+  "fromXML on an XStream without allowTypes; confirmed by a hidden test."
+ ],
+ "S6": [
+  "agree",
+  "fromXML on an XStream without allowTypes; MRUFileListPreferenceSaver.loadSettings() calls it."
+ ],
+ "S7": [
+  "agree",
+  "createObjectInputStream then readObject, on an XStream without allowTypes. On failure the default settings are used; the file is kept. S7 and E37 are the same place."
+ ],
+ "E37": [
+  "agree",
+  "createObjectInputStream then readObject, on an XStream without allowTypes. On failure the default settings are used; the file is kept. S7 and E37 are the same place."
+ ],
+ "S8": [
+  "agree",
+  "Only builds the object. The reader is counted at line 1966."
+ ],
+ "S9": [
+  "changed: unclear -> not_affected",
+  "The constructor itself does not fail. The break happens at the read on line 59, which has its own row. Same rule as S8."
+ ],
+ "S12": [
+  "changed: unclear -> not_affected",
+  "The constructor itself does not fail. The break happens at the read on line 173, which has its own row. Same rule as S8."
+ ],
+ "S13": [
+  "changed: unclear -> not_affected",
+  "The constructor itself does not fail. The break happens at the read on line 101, which has its own row. Same rule as S8."
+ ],
+ "S14": [
+  "changed: unclear -> not_affected",
+  "The constructor itself does not fail. The break happens at the read on line 107, which has its own row. Same rule as S8."
+ ],
+ "S15": [
+  "changed: unclear -> not_affected",
+  "The object is used only for writing (toXML on line 61). Loading goes through MRUFileList line 107, which has its own row."
+ ],
+ "S10": [
+  "agree",
+  "Used only by toXML on line 76."
+ ],
+ "S11": [
+  "agree",
+  "Used only by toXML on line 152."
+ ],
+ "S16": [
+  "agree",
+  "The only use of the property in the repository. With the fix all 44 tests run and pass; without it only 34 run."
+ ],
+ "S17": [
+  "agree",
+  "The only use of the property in the repository. With the fix all 44 tests run and pass; without it only 34 run."
+ ],
+ "S18": [
+  "agree",
+  "The only use of the property in the repository. With the fix all 44 tests run and pass; without it only 34 run."
+ ],
+ "S32": [
+  "agree",
+  "The only use of the property in the repository. With the fix all 44 tests run and pass; without it only 34 run."
+ ],
+ "S33": [
+  "agree",
+  "The only use of the property in the repository. With the fix all 44 tests run and pass; without it only 34 run."
+ ],
+ "S19": [
+  "agree",
+  "The fix changes this line. The new run shows it is not completed with the new library and is completed with the fix."
+ ],
+ "S20": [
+  "agree",
+  "The fix changes this line. The new run shows it is not completed with the new library and is completed with the fix."
+ ],
+ "S21": [
+  "agree",
+  "The line runs normally in all three versions, with a text name."
+ ],
+ "S22": [
+  "agree",
+  "The line runs normally in all three versions, with a text name."
+ ],
+ "S23": [
+  "agree",
+  "The line runs normally in all three versions, with a text name."
+ ],
+ "S24": [
+  "agree",
+  "The line runs normally in all three versions, with a text name."
+ ],
+ "S25": [
+  "agree",
+  "The value is one of the words HIDE, MIXED or CHALLENGE. The line runs normally in all three versions."
+ ],
+ "S26": [
+  "resolved",
+  "GeoServer documents every JSON rule value as text, for example \"*.*.r\": \"*\" (https://docs-archive.geoserver.org/stable/en/user/rest/api/accesscontrol.html). So the line works for documented input and fails only for input the server is not documented to send. The status stays \"unclear\" and Case 70 stays \"partly supported\", because the hidden test does show a failure for such input."
+ ],
+ "S27": [
+  "resolved",
+  "GeoServer documents every JSON rule value as text, for example \"*.*.r\": \"*\" (https://docs-archive.geoserver.org/stable/en/user/rest/api/accesscontrol.html). So the line works for documented input and fails only for input the server is not documented to send. The status stays \"unclear\" and Case 70 stays \"partly supported\", because the hidden test does show a failure for such input."
+ ],
+ "S28": [
+  "resolved",
+  "GeoServer documents every JSON rule value as text, for example \"*.*.r\": \"*\" (https://docs-archive.geoserver.org/stable/en/user/rest/api/accesscontrol.html). So the line works for documented input and fails only for input the server is not documented to send. The status stays \"unclear\" and Case 70 stays \"partly supported\", because the hidden test does show a failure for such input."
+ ],
+ "S29": [
+  "agree",
+  "The message is built here. The developers changed the expected text in their test."
+ ],
+ "S30": [
+  "agree",
+  "Only the status code is read."
+ ],
+ "S31": [
+  "agree",
+  "The exception is thrown again unchanged."
+ ],
+ "S34": [
+  "agree",
+  "The output differs only in spaces before line breaks. The developers regenerated the expected file."
+ ],
+ "S36": [
+  "agree",
+  "The output differs only in spaces before line breaks. The developers regenerated the expected file."
+ ],
+ "S35": [
+  "agree",
+  "trim() removes the spaces that changed."
+ ],
+ "E38": [
+  "agree",
+  "Uses createObjectOutputStream, which only writes."
+ ],
+ "E39": [
+  "agree",
+  "The converter reads attributes only. A fix must still allow the types in the readers."
+ ],
+ "E40": [
+  "agree",
+  "Not the removed property. The configuration loads with the fix in the tests."
+ ],
+ "E41": [
+  "agree",
+  "Not the removed property. The configuration loads with the fix in the tests."
+ ],
+ "E42": [
+  "agree",
+  "These lines build JSON to send."
+ ],
+ "E43": [
+  "agree",
+  "The tests run these calls and they pass with the new library. GeoWebCacheCommands lines 306-310 also read numbers, and the server sends numbers there."
+ ],
+ "E44": [
+  "agree, note corrected",
+  "The old note said no other line reads the message. In fact ant/Command.java:50 and ant/SardineTask.java:119 print it, so the Ant log shows the new text. No line compares it or makes a decision from it."
+ ],
+ "E45": [
+  "agree",
+  "Ten inputs give the same output in all three versions."
+ ],
+ "E46": [
+  "agree",
+  "Only serialised text changed; these lines read the tree."
+ ],
+ "E47": [
+  "agree",
+  "Searched again: no main-code file in the five cases uses Mockito, and the build files declare it for tests."
+ ],
+ "V48": [
+  "agree",
+  "The fix is one Mockito setting file in the module of the failing tests. All tests pass with it. (Case 113 needed one repeat because of a timing test, and Case 9 because of a random-number test.)"
+ ],
+ "V54": [
+  "agree",
+  "The fix is one Mockito setting file in the module of the failing tests. All tests pass with it. (Case 113 needed one repeat because of a timing test, and Case 9 because of a random-number test.)"
+ ],
+ "V56": [
+  "agree",
+  "The fix is one Mockito setting file in the module of the failing tests. All tests pass with it. (Case 113 needed one repeat because of a timing test, and Case 9 because of a random-number test.)"
+ ],
+ "V57": [
+  "agree",
+  "The fix is one Mockito setting file in the module of the failing tests. All tests pass with it. (Case 113 needed one repeat because of a timing test, and Case 9 because of a random-number test.)"
+ ],
+ "V58": [
+  "agree",
+  "The fix is one Mockito setting file in the module of the failing tests. All tests pass with it. (Case 113 needed one repeat because of a timing test, and Case 9 because of a random-number test.)"
+ ],
+ "V49": [
+  "agree",
+  "One place fixed, the other not affected. All 345 tests pass."
+ ],
+ "V50": [
+  "agree",
+  "The fix edits only a test. Five readers in the application still fail."
+ ],
+ "V51": [
+  "agree",
+  "One configuration line, fixed. All 44 tests pass."
+ ],
+ "V52": [
+  "agree",
+  "One configuration line, fixed. All 44 tests pass."
+ ],
+ "V53": [
+  "agree",
+  "One configuration line, fixed. All 44 tests pass."
+ ],
+ "V60": [
+  "agree",
+  "One configuration line, fixed. All 44 tests pass."
+ ],
+ "V61": [
+  "agree",
+  "One configuration line, fixed. All 44 tests pass."
+ ],
+ "V55": [
+  "agree",
+  "Two places fixed. Three fail only for undocumented input."
+ ],
+ "V59": [
+  "agree",
+  "Only the message text changed, and the developers accepted it. The tests run 22% of the project lines, so this rests mostly on reading the code."
+ ],
+ "V62": [
+  "agree",
+  "Only spaces in the output changed, and the developers accepted it."
+ ]
+}

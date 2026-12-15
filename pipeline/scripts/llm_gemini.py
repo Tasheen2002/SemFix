@@ -75,7 +75,8 @@ def _code(exc):
 class GeminiProvider:
     name = "gemini"
 
-    def __init__(self, model, thinking=None, temperature=0.0, max_tokens=16000, seed=None, client=None,
+    def __init__(self, model, thinking=None, temperature=0.0, max_tokens=65536,   # limit covers thinking + answer
+                  seed=None, client=None,
                  max_tries=5, sleep=time.sleep):
         if not model:
             raise ValueError("GeminiProvider needs an explicit --model (no default: the experiment model is not chosen yet)")

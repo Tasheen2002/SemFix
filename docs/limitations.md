@@ -16,9 +16,11 @@ We therefore examined every fix beyond its tests: we located the client code tha
 
 ## Internal validity
 
+**A checker error was found and corrected.** For Cases 163 and 168 the first checker ran a module that does not contain the failing tests, so it accepted the project even without a fix. We corrected it before any LLM experiment and checked both reference fixes again: all 617 tests pass with the fix, and 2 fail without it.
+
 **Affected code may be missed.** Two source-text searches covered all 56 cases, and a search of compiled code covered the 8 cases where the change is a direct Java API call. The second search found one reader that the first had missed; the third found no further affected location in the cases with a local or test-only fix. None of the searches detects reflection, implicit `toString()` calls, or calls made by other libraries on the project's behalf.
 
-**AI-assisted judgements.** The site judgements, the hidden tests, 28 fixes written without a developer reference and 7 fixes reduced from developer commits were produced with an AI model (Claude). [Human review of the 62 recorded judgements is pending; report the agreement rate here.]
+**AI-assisted judgements.** The site judgements, the hidden tests, 28 fixes written without a developer reference and 7 fixes reduced from developer commits were produced with an AI model (Claude). The same model checked the 62 recorded judgements a second time against the source code. It changed five from "unclear" to "not affected" and corrected one note; no case verdict changed. This second check is not independent of the first and is not a human review. [Human review is pending; report the agreement rate here.]
 
 **Program-wide fixes.** In 41 cases the fix changes a library version or provider for the whole program. We checked its effect on the cause rather than at each use: in the 36 SLF4J cases the no-provider warning is absent after the fix.
 

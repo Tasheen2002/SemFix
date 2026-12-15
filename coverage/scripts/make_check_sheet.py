@@ -54,7 +54,9 @@ def main():
                          code="", ai_judgement=d["verdict"], ai_reason="; ".join(d.get("notes") or []) if isinstance(d.get("notes"), list) else (d.get("notes") or ""),
                          evidence="; ".join(x for x in (f"project line coverage {d['project_line_coverage']:.0%}" if d.get("project_line_coverage") is not None else "",
                                                          hidden_note(case)) if x)))
+    second = json.load(open(P("coverage", "second_ai_check.json"), encoding="utf-8"))
     for r in rows:
+        r["second AI check (not human)"], r["second AI note"] = second.get(r["id"], ["", ""])
         r["agree (Y/N)"] = ""; r["reviewer comment"] = ""
     with open(P("coverage", "human_check_sheet.csv"), "w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)

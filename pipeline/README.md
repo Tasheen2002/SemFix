@@ -42,7 +42,9 @@ BREAKING build log ─► breakage reader ─► retrieval (kb/, leakage-safe) �
 
 `scripts/llm_gemini.py`, official `google-genai` SDK. **There is no default model:** every run must pass `--model <exact id>`, because the experiment model has not been chosen.
 - **Key:** `GOOGLE_API_KEY=...` in the git-ignored `.env` at the repository root. It is read at run time, never printed and never recorded.
-- **Settings:** temperature 0. Optional `--thinking minimal|low|medium|high|xhigh` or a token budget; keep one value for a whole study.
+- **Planned model (2026-12-15):** `gemini-4-hydrogen`, `--thinking high`; see `docs/decisions.md`.
+- **Output limit:** 65,536 tokens. In Gemini 4 this limit covers thinking and answer together, so the earlier 16,000 could cut patches off.
+- **Settings:** temperature 0, but Gemini 4 models ignore this value. Optional `--thinking minimal|low|medium|high|xhigh` or a token budget; keep one value for a whole study.
 - **Recorded per call:** model requested and served, thinking setting, input/output/thinking/cached tokens.
 - **Rate limits:** HTTP 429/5xx are retried with backoff (5 tries).
 - **Errors:** if a call still fails (for example the daily quota is used up), the case is saved as `LLM_ERROR`, the run stops cleanly, and the same command resumes later (LLM_ERROR cases are retried).

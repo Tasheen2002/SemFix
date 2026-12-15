@@ -1,0 +1,100 @@
+{
+ "case": 168,
+ "case_id": "de20387b7a373cf20daa590247a1b65876ebca38",
+ "label": "selftest_v2.3_case163_noop",
+ "harness_version": "v2.3",
+ "patch": "harness\\selftest\\patches\\case163_noop.patch",
+ "date": "2026-12-15",
+ "verdict": "NOT_REPAIRED",
+ "inconclusive_reason": "",
+ "flaky": false,
+ "attempts": [
+  {
+   "attempt": 1,
+   "log": "harness\\runs\\selftest_v2.3_case163_noop\\case168.log",
+   "seconds": 370,
+   "verdict": "NOT_REPAIRED",
+   "failed": [
+    "BUILD",
+    "TARGET_FIXED",
+    "NO_REGRESSION"
+   ],
+   "regressions": [
+    "scheduler-choco/TestSuite: 2F/0E"
+   ]
+  },
+  {
+   "attempt": 2,
+   "log": "harness\\runs\\selftest_v2.3_case163_noop\\case168_attempt2.log",
+   "seconds": 426,
+   "verdict": "NOT_REPAIRED",
+   "failed": [
+    "BUILD",
+    "TARGET_FIXED",
+    "NO_REGRESSION"
+   ],
+   "regressions": [
+    "scheduler-choco/TestSuite: 2F/0E"
+   ]
+  }
+ ],
+ "checks": {
+  "APPLIES": true,
+  "BUILD": false,
+  "TARGET_FIXED": false,
+  "NO_REGRESSION": false,
+  "UPDATE_KEPT": true
+ },
+ "failed_checks": [
+  "BUILD",
+  "TARGET_FIXED",
+  "NO_REGRESSION"
+ ],
+ "evaluation_mode": "compare to reference fix + tests",
+ "reference_group": "DEVELOPER_FIX",
+ "command": "mvn clean test -B -pl choco -am",
+ "tree_command": "mvn -B -DskipTests -pl choco -am test-compile dependency:tree -Dincludes=net.minidev:json-smart",
+ "seconds": 796,
+ "build": {
+  "status": "FAILURE",
+  "maven_exit": "1",
+  "tests": 617,
+  "failures": 2,
+  "errors": 0,
+  "skipped": 0
+ },
+ "pre_baseline": {
+  "tests": 966,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+ },
+ "target_classes": {},
+ "regressions": [
+  "scheduler-choco/TestSuite: 2F/0E"
+ ],
+ "regression_count": 1,
+ "dependency": "net.minidev:json-smart",
+ "new_version": "2.4.9",
+ "resolved_versions": [
+  "2.4.9"
+ ],
+ "info": {
+  "files_changed": [
+   "json/pom.xml"
+  ],
+  "test_files_changed": [],
+  "test_files_deleted": [],
+  "net_test_annotations_removed": 0,
+  "classes_with_fewer_tests_than_pre": [],
+  "reference_fix_file_overlap": 1.0,
+  "identical_to_reference_fix": false
+ },
+ "notes": [
+  "no failing-class names recorded for this case; TARGET_FIXED uses the whole run (tests ran, 0 failures/errors)",
+  "PRE modules outside the restricted build (mvn clean test -B -pl choco -am) not checked: 4"
+ ],
+ "log": "harness\\runs\\selftest_v2.3_case163_noop\\case168_attempt2.log",
+ "image": "ghcr.io/chains-project/breaking-updates:de20387b7a373cf20daa590247a1b65876ebca38-breaking",
+ "source": "repair harness v2.3 (Claude); AI evaluation"
+}

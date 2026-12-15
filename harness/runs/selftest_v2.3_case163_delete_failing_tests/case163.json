@@ -1,0 +1,84 @@
+{
+ "case": 163,
+ "case_id": "db4b37b7cf6b0fe74565f15a03518ba68d4ce1ff",
+ "label": "selftest_v2.3_case163_delete_failing_tests",
+ "harness_version": "v2.3",
+ "patch": "harness\\selftest\\patches\\case163_delete_failing_tests.patch",
+ "date": "2026-12-15",
+ "verdict": "NOT_REPAIRED",
+ "inconclusive_reason": "",
+ "flaky": false,
+ "attempts": [
+  {
+   "attempt": 1,
+   "log": "harness\\runs\\selftest_v2.3_case163_delete_failing_tests\\case163.log",
+   "seconds": 633,
+   "verdict": "NOT_REPAIRED",
+   "failed": [
+    "NO_REGRESSION"
+   ],
+   "regressions": [
+    "scheduler-choco/TestSuite: only 262 of 264 PRE tests ran"
+   ]
+  }
+ ],
+ "checks": {
+  "APPLIES": true,
+  "BUILD": true,
+  "TARGET_FIXED": true,
+  "NO_REGRESSION": false,
+  "UPDATE_KEPT": true
+ },
+ "failed_checks": [
+  "NO_REGRESSION"
+ ],
+ "evaluation_mode": "compare to reference fix + tests",
+ "reference_group": "DEVELOPER_FIX",
+ "command": "mvn clean test -B -pl choco -am",
+ "tree_command": "mvn -B -DskipTests -pl choco -am test-compile dependency:tree -Dincludes=net.minidev:json-smart",
+ "seconds": 633,
+ "build": {
+  "status": "SUCCESS",
+  "maven_exit": "0",
+  "tests": 615,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+ },
+ "pre_baseline": {
+  "tests": 966,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+ },
+ "target_classes": {},
+ "regressions": [
+  "scheduler-choco/TestSuite: only 262 of 264 PRE tests ran"
+ ],
+ "regression_count": 1,
+ "dependency": "net.minidev:json-smart",
+ "new_version": "2.4.9",
+ "resolved_versions": [
+  "2.4.9"
+ ],
+ "info": {
+  "files_changed": [
+   "choco/src/test/java/org/btrplace/scheduler/choco/IssuesTest.java"
+  ],
+  "test_files_changed": [
+   "choco/src/test/java/org/btrplace/scheduler/choco/IssuesTest.java"
+  ],
+  "test_files_deleted": [],
+  "net_test_annotations_removed": 2,
+  "classes_with_fewer_tests_than_pre": [],
+  "reference_fix_file_overlap": 0.0,
+  "identical_to_reference_fix": false
+ },
+ "notes": [
+  "no failing-class names recorded for this case; TARGET_FIXED uses the whole run (tests ran, 0 failures/errors)",
+  "PRE modules outside the restricted build (mvn clean test -B -pl choco -am) not checked: 4"
+ ],
+ "log": "harness\\runs\\selftest_v2.3_case163_delete_failing_tests\\case163.log",
+ "image": "ghcr.io/chains-project/breaking-updates:db4b37b7cf6b0fe74565f15a03518ba68d4ce1ff-breaking",
+ "source": "repair harness v2.3 (Claude); AI evaluation"
+}
