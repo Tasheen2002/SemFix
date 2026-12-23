@@ -26,6 +26,8 @@ We therefore examined every fix beyond its tests: we located the client code tha
 
 **Instrumentation.** For three cases of one project (2, 18 and 132) we used JaCoCo 0.8.2 rather than 0.8.12, because the newer agent conflicts with the project's mocking library. All 291 tests then pass, as in the harness.
 
+**Library coverage warnings.** In Cases 12, 15, 27, 150, 159, 185 and 186 (all pay-adminusers SLF4J updates), the three-version coverage reports contain execution-data/class-file mismatch warnings in BREAKING and FIXED. JaCoCo could not associate execution data with the matching bytecode for some SLF4J helper classes. Those reports are retained but their library-method coverage totals are excluded from quantitative claims until class identity is reconciled. The independent project test and logger-provider results still support the repairs. Case 52 has a separate flaky PRE property test; the saved failed coverage baselines are retained and are not treated as clean PRE measurements. A fresh PRE rerun on 2026-12-21 reported 1,114 tests, 21 skips, and zero failures or errors. Use the supplemental analysis in `coverage/preparation_reruns/version_diff.json` for these eight cases.
+
 ## Knowledge base accuracy
 
 The knowledge base was frozen before the hidden tests were written, and one explanation is inaccurate. For Cases 163 and 168 it states that json-smart 2.4.10 relaxed the nesting-depth rejection. Our tests show that 2.4.10, like 2.4.9, still rejects JSON nested 400 or more levels deep, which 2.4.8 accepted. What 2.4.10 restored is shallow JSON with many sibling elements. The fix itself is effective. The entry was left unchanged to preserve the frozen version, so a model that retrieves it may be shown an inaccurate rationale.

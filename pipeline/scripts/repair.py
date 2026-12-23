@@ -93,7 +93,9 @@ def provider_for(n):
         load_env(ROOT)                                   # key from the git-ignored .env; never printed or recorded
         return GeminiProvider(model=a.model, thinking=a.thinking)
     from llm_claude import ClaudeProvider, DEFAULT_MODEL
-    return ClaudeProvider(model=a.model or DEFAULT_MODEL, effort=a.effort)
+    from llm_gemini import load_env
+    load_env(ROOT)                                       # Claude also reads credentials from the git-ignored .env
+    return ClaudeProvider(model=a.model or DEFAULT_MODEL, effort=a.effort, fallbacks=False)
 
 
 for n in todo:

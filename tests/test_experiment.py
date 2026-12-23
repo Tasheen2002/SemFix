@@ -71,11 +71,37 @@ def test_trial_row_repaired_and_no_prices(tmp_path):
     assert r["repaired"] and r["ref"] == 1.0 and r["cost_usd"] is None
 
 
+def test_claude_trial_accounts_for_cache_tokens(tmp_path):
+    usage = dict(input_tokens=1000, output_tokens=200, cache_read_input_tokens=500, cache_creation_input_tokens=400)
+    _fake_trial(str(tmp_path), "REPAIRED", [("REPAIRED", None, usage)])
+    path = tmp_path / "pipeline/runs/t__D__t1/case7.json"
+    rec = json.loads(path.read_text()); rec["provider"] = "claude"; path.write_text(json.dumps(rec))
+    row = rx.trial_row(str(tmp_path), "t", "D", 1, 7, price_in=1.0, price_out=5.0)
+    assert row["tokens"]["input"] == 1900
+    assert row["cost_usd"] == pytest.approx((1000 + 500 * 0.1 + 400 * 1.25 + 200 * 5) / 1e6)
+
+
 def test_load_rows_later_row_wins(tmp_path):
     p = tmp_path / "trials.jsonl"
     p.write_text(json.dumps(dict(case=1, condition="A", trial=1, final_verdict="INCONCLUSIVE")) + "\n\n"
                  + json.dumps(dict(case=1, condition="A", trial=1, final_verdict="REPAIRED")) + "\n", encoding="utf-8")
     assert rx.load_rows(str(p))[(1, "A", 1)]["final_verdict"] == "REPAIRED"
+
+
+def test_budget_includes_superseded_trial_costs(tmp_path):
+    p = tmp_path / "trials.jsonl"
+    p.write_text('\n'.join(json.dumps(dict(cost_usd=cost)) for cost in (0.03, 0.06, None)), encoding="utf-8")
+    assert rx.total_recorded_cost(str(p)) == pytest.approx(0.09)
+
+
+def test_case_batches_cover_all_cases_without_overlap():
+    cases = sorted(c['case'] for c in json.load(open(os.path.join(ROOT, 'fix_mining', 'cases.json'), encoding='utf-8')))
+    batches = [rx.select_batch(cases, n) for n in range(1, 8)]
+    assert all(len(batch) == 8 for batch in batches)
+    assert [case for batch in batches for case in batch] == cases
+    assert rx.select_batch(cases, None) == cases
+    with pytest.raises(ValueError):
+        rx.select_batch(cases, 8)
 
 
 def test_not_done_verdicts_are_redone():
@@ -144,6 +170,24 @@ def test_summarize_drops_incomplete_cases_from_paired_tests():
     s = ag.summarize(rows, {})
     assert s["paired"]["pairs"][0]["cases"] == 1
     assert any("lack some condition" in n for n in s["notes"])
+
+
+def test_planned_trials_exclude_infrastructure_failures_and_partial_cases():
+    rows = [_row(1, c, t, True) for c in ("A", "D") for t in range(1, 4)]
+    rows += [_row(2, "A", t, True) for t in range(1, 4)]
+    rows += [_row(2, "D", 1, True), dict(_row(2, "D", 2, False), final_verdict="INCONCLUSIVE")]
+    s = ag.summarize(rows, {}, expected_trials=3, expected_conditions=["A", "D"])
+    assert s["conditions"]["A"]["cases"] == 2
+    assert s["conditions"]["D"]["cases"] == 1
+    assert s["paired"]["pairs"][0]["cases"] == 1
+    assert any("infrastructure" in note for note in s["notes"])
+
+
+def test_not_run_hidden_test_is_not_counted_as_verified():
+    r = dict(_row(20, "A", 1, True), verified=None, hidden=dict(verdict="NOT_RUN"))
+    a = ag.summarize([r], {})["conditions"]["A"]
+    assert a["bsr_majority"] == 1.0 and a["verified_bsr_majority"] == 0.0
+    assert a["hidden_not_run"] == 1
 
 
 # ---------- hidden tests (level 2) ----------

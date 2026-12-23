@@ -132,3 +132,5 @@ Each of the 56 cases was run with the old library (PRE), the new library (BREAKI
 | `scripts/fetch_image.py` | Downloads an image when `docker pull` freezes |
 
 Result: the evidence supports the fix in 54 cases, partly in Case 70, and not in Case 20. Cases 163 and 168 ran the api, json and choco modules here; the older `runs/case163` and `runs/case168` covered json only.
+
+**Phase 1 preparation (2026-12-21).** The original reports remain historical evidence. Case 52's fresh PRE run reported 1,114 tests, 21 skips, zero failures and errors. Library-method coverage in 14 BREAKING/FIXED reports from seven pay-adminusers cases is marked unavailable because of JaCoCo class identity mismatches. The supplemental comparison in `preparation_reruns/version_diff.json` supersedes the corresponding eight entries for coverage claims. See `../docs/phase1_preparation.md` for the complete review and commands.

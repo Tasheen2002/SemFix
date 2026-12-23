@@ -19,8 +19,14 @@ import fetch_image
 
 ap = argparse.ArgumentParser()
 ap.add_argument("root"); ap.add_argument("--cases", required=True); ap.add_argument("--force", action="store_true"); ap.add_argument("--workers", type=int, default=2)
+ap.add_argument("--variants", default="PRE,BREAKING,FIXED", help="comma-separated variants to run")
+ap.add_argument("--output-dir", help="separate directory for diagnostic reruns; defaults to coverage/version_runs")
 a = ap.parse_args()
+variants = set(a.variants.split(","))
+if not variants or not variants <= {"PRE", "BREAKING", "FIXED"}:
+    ap.error("--variants must contain PRE, BREAKING or FIXED")
 P = lambda *x: os.path.join(a.root, *x)
+OUTPUT = a.output_dir or P("coverage", "version_runs")
 cases = {c["case"]: c for c in json.load(open(P("fix_mining", "cases.json"), encoding="utf-8"))}
 index = {int(r["case_number"]): r for r in csv.DictReader(open(P("fix_mining", "fixes_v1.0", "fix_index.csv"), encoding="utf-8"))}
 CLI, SPLIT = P("coverage", "tools", "org.jacoco.cli-0.8.12-nodeps.jar"), P("coverage", "tools", "KeepTestJvms.java")
@@ -69,7 +75,7 @@ for f in project.xml library.xml javap.txt; do echo "=== FILE $f"; gzip -c /tmp/
 """
 
 
-LIST = P("coverage", "version_runs", "images_to_remove.txt")      # kept on disk so that an interrupted batch still cleans up
+LIST = os.path.join(OUTPUT, "images_to_remove.txt")      # kept on disk so that an interrupted batch still cleans up
 
 
 LOCK = threading.Lock()
@@ -111,7 +117,7 @@ def pull(img):
 
 def run(n, variant, tag, version):
     c = cases[n]
-    d = P("coverage", "version_runs", f"case{n}", variant); os.makedirs(d, exist_ok=True)
+    d = os.path.join(OUTPUT, f"case{n}", variant); os.makedirs(d, exist_ok=True)
     done = os.path.join(d, "run.json")
     if os.path.exists(done) and not a.force: return
     img = f"ghcr.io/chains-project/breaking-updates:{c['id']}-{tag}"
@@ -168,15 +174,15 @@ def run(n, variant, tag, version):
           f"mvn={rec['maven_exit']} {rec['sessions']} {rec['seconds']}s", flush=True)
 
 
-os.makedirs(P("coverage", "version_runs"), exist_ok=True)
+os.makedirs(OUTPUT, exist_ok=True)
 todo = list(cases) if a.cases == "all" else [int(x) for x in a.cases.split(",")]
-VARIANTS = lambda n: (("PRE", "pre", cases[n]["old"]), ("BREAKING", "breaking", cases[n]["new"]), ("FIXED", "breaking", FIXED_VERSION.get(n, cases[n]["new"])))
-is_done = lambda n: not a.force and all(os.path.exists(P("coverage", "version_runs", f"case{n}", v, "run.json")) for v, _, _ in VARIANTS(n))
+VARIANTS = lambda n: tuple(x for x in (("PRE", "pre", cases[n]["old"]), ("BREAKING", "breaking", cases[n]["new"]), ("FIXED", "breaking", FIXED_VERSION.get(n, cases[n]["new"]))) if x[0] in variants)
+is_done = lambda n: not a.force and all(os.path.exists(os.path.join(OUTPUT, f"case{n}", v, "run.json")) for v, _, _ in VARIANTS(n))
 image = lambda n, tag: f"ghcr.io/chains-project/breaking-updates:{cases[n]['id']}-{tag}"
 queue = [n for n in sorted(todo, key=lambda n: (cases[n]["repo"], n)) if not is_done(n)]   # same project together: shared layers
 repos = list(dict.fromkeys(cases[n]["repo"] for n in queue))
 left = {r: sum(cases[n]["repo"] == r for n in queue) for r in repos}
-imgs = {r: [image(n, t) for n in queue if cases[n]["repo"] == r for t in ("pre", "breaking")] for r in repos}
+imgs = {r: list(dict.fromkeys(image(n, t) for n in queue if cases[n]["repo"] == r for _, t, _ in VARIANTS(n))) for r in repos}
 for r in repos:
     for i in imgs[r]: READY[i] = threading.Event()
 started = threading.Semaphore(2)                     # the downloader stays at most 2 projects ahead of the tests

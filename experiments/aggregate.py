@@ -70,31 +70,41 @@ def wilcoxon_ref(x, y):
 HIDDEN_REPORTED_ONLY = {70}
 
 
-def summarize(rows, kb_meta):
+def summarize(rows, kb_meta, expected_trials=None, expected_conditions=None):
+    # Infrastructure failures and interrupted trials are missing observations.
+    unusable = {"INCONCLUSIVE", "LLM_ERROR", "DRY_RUN", "AWAITING_MANUAL_RESPONSE"}
+    excluded = [r for r in rows if r["final_verdict"] in unusable]
+    rows = [r for r in rows if r["final_verdict"] not in unusable]
     by = defaultdict(list)                                   # (case, cond) -> trial rows
     for r in rows:
         by[(r["case"], r["condition"])].append(r)
-    conds = sorted({c for _, c in by})
+    conds = sorted(expected_conditions or {c for _, c in by})
     cases = sorted({k for k, _ in by})
     per_case = {}
     for (case, cond), trs in by.items():
         n = len(trs)
         rep = sum(t["repaired"] for t in trs)
-        ver = sum(t["repaired"] if t.get("verified") is None or case in HIDDEN_REPORTED_ONLY else t["verified"] for t in trs)   # None: no hidden result
+        ver = sum(t["repaired"] if case in HIDDEN_REPORTED_ONLY or "verified" not in t else t["verified"] is True for t in trs)
         per_case[(case, cond)] = dict(n=n, majority=rep > n / 2, any=rep > 0, mean=rep / n,
                                       ref=sum(t["ref"] for t in trs) / n, verified_majority=ver > n / 2)
     out = dict(conditions={}, mechanisms={}, groups={}, paired={}, notes=[])
+    if excluded:
+        out["notes"].append(f"{len(excluded)} infrastructure or unfinished trial(s) excluded from repair outcomes")
     for cond in conds:
-        cs = [c for c in cases if (c, cond) in per_case]
+        cs = [c for c in cases if (c, cond) in per_case and
+              (expected_trials is None or {t['trial'] for t in by[(c, cond)]} == set(range(1, expected_trials + 1)))]
+        if not cs:
+            out["notes"].append(f"Condition {cond} has no case with all planned trials")
+            continue
         trs = [t for c in cs for t in by[(c, cond)]]
         pc = [per_case[(c, cond)] for c in cs]
-        cost = [t["cost_usd"] for t in trs if t.get("cost_usd") is not None]
+        cost = [t.get("trial_cost_usd", t["cost_usd"]) for t in trs if t.get("cost_usd") is not None]
         out["conditions"][cond] = dict(
             cases=len(cs), trials=len(trs),
             bsr_majority=sum(p["majority"] for p in pc) / len(pc), bsr_any=sum(p["any"] for p in pc) / len(pc),
             bsr_mean=sum(t["repaired"] for t in trs) / len(trs), ref_mean=sum(p["ref"] for p in pc) / len(pc),
             verified_bsr_majority=sum(p["verified_majority"] for p in pc) / len(pc),
-            hidden_checked=sum(1 for t in trs if t.get("hidden")),
+            hidden_checked=sum(1 for t in trs if (t.get("hidden") or {}).get("verdict") in ("PASS", "FAIL")),
             hidden_not_run=sum(1 for t in trs if (t.get("hidden") or {}).get("verdict") == "NOT_RUN"),
             hidden_failed=sum(1 for t in trs if (t.get("hidden") or {}).get("verdict") == "FAIL"),
             attempts_mean=sum(t["attempts_used"] or 0 for t in trs) / len(trs),
@@ -113,10 +123,12 @@ def summarize(rows, kb_meta):
             for g, (rep, n) in agg.items():
                 out[key].setdefault(g, {})[cond] = f"{rep}/{n}"
     # paired analysis on complete cases only
-    complete = [c for c in cases if all((c, k) in per_case for k in conds)]
+    complete = [c for c in cases if all((c, k) in per_case and
+                (expected_trials is None or {t['trial'] for t in by[(c, k)]} == set(range(1, expected_trials + 1)))
+                for k in conds)]
     dropped = len(cases) - len(complete)
     if dropped:
-        out["notes"].append(f"{dropped} case(s) lack some condition and are left out of the paired tests")
+        out["notes"].append(f"{dropped} case(s) lack some condition or planned trial and are left out of the paired tests")
     if len(conds) >= 2 and complete:
         q, df, p = cochran_q([[int(per_case[(c, k)]["majority"]) for k in conds] for c in complete])
         out["paired"]["cochran_q"] = dict(conditions=conds, cases=len(complete), Q=q, df=df, p=p)
@@ -177,13 +189,27 @@ def main(argv=None):
     a = ap.parse_args(argv)
     d = os.path.join(a.root, "experiments", "runs", a.label)
     rows = {}
+    recorded_cost = 0.0
     for l in open(os.path.join(d, "trials.jsonl"), encoding="utf-8"):
         if l.strip():
             r = json.loads(l); rows[(r["case"], r["condition"], r["trial"])] = r
+            recorded_cost += r.get("cost_usd") or 0.0
     final = [r for r in rows.values() if r["final_verdict"] not in ("LLM_ERROR", "DRY_RUN", "AWAITING_MANUAL_RESPONSE")]
     if not final:
         print(f"no finished trials in {d} (dry-run, waiting or LLM-error rows are not results)"); return
-    s = summarize(final, kb_metadata(a.root))
+    config_path = os.path.join(d, "run_config.json")
+    config = json.load(open(config_path, encoding="utf-8")) if os.path.exists(config_path) else {}
+    s = summarize(list(rows.values()), kb_metadata(a.root), config.get("trials"), config.get("conditions"))
+    if config.get("cases") and config.get("conditions") and config.get("trials"):
+        planned = {(case, condition, trial) for case in config["cases"] for condition in config["conditions"]
+                   for trial in range(1, config["trials"] + 1)}
+        completed = {key for key, row in rows.items() if row["final_verdict"] in ("REPAIRED", "NOT_REPAIRED")}
+        s["planned_trials"] = len(planned)
+        s["completed_trials"] = len(completed & planned)
+        s["missing_trials"] = len(planned - completed)
+        s["notes"].insert(0, f"Completed {s['completed_trials']} of {s['planned_trials']} planned trials; {s['missing_trials']} outstanding")
+    s["total_recorded_cost_usd"] = round(recorded_cost, 6)
+    s["notes"].append(f"Total estimated API cost at configured rates, including interrupted and superseded trials: ${recorded_cost:.4f}")
     s["kb_sha256"] = sorted({r.get("kb_sha256") for r in final})
     s["models_served"] = sorted({m for r in final for m in r.get("model_served", [])})
     if len(s["kb_sha256"]) > 1:

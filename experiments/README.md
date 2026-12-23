@@ -44,7 +44,7 @@ Tests: `.venv/Scripts/python -m pytest tests/test_experiment.py -q`
 When a patch is REPAIRED in a case that has hidden tests (13, 14, 20, 53, 70, 114, 163, 168, 181), the runner also runs them on that patch in Docker. They cost nothing and are never shown to the LLM.
 
 - `hidden` in the trial row holds the result: `PASS`, `FAIL` or `NOT_RUN`. `verified` is true only for a repaired trial whose hidden tests did not fail; it is empty for `NOT_RUN`.
-- The summary reports **Verified BSR** next to BSR. A `NOT_RUN` trial counts as repaired there, so check `hidden_not_run` in `summary.json` before reporting.
+- The summary reports **Verified BSR** next to BSR. For cases with applicable hidden tests, a `NOT_RUN` trial does not count as verified. Report `hidden_not_run` in `summary.json`. For cases without hidden tests, this measure rests on the harness only and needs the planned blind patch review.
 - **Case 70:** its own frozen fix fails the hidden test, which uses input the server is not documented to send. Decided 2026-12-15: it is run and reported, but it does not change Verified BSR (`HIDDEN_REPORTED_ONLY` in `aggregate.py`).
 - `--no-hidden` skips the hidden tests.
 - The developer fix for Case 20 is rejected and the corrected fix accepted (checked end to end on 2026-12-10). Not yet tried on a real LLM patch.

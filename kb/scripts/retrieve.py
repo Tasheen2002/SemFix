@@ -22,6 +22,7 @@ CLI:
 import argparse, json, math, os, re, sys
 from collections import Counter
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "."
 
 

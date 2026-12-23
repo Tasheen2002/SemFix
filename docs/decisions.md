@@ -1,6 +1,6 @@
 # Decisions before the main experiment
 
-**Date:** 2026-12-15. The researcher asked the AI assistant (Claude) to make these decisions. They were made before any LLM repair run, and the researcher can change them until the main run starts.
+**Date:** 2026-12-15. The researcher asked the AI assistant (Claude) to make these decisions. They predate the planned main experiment. Two exploratory Gemini repair runs (Cases 1 and 13, condition D) were recorded on 2026-12-01 and committed on 2026-12-09, so these decisions follow earlier model exposure. See `experiment_protocol.md` for the main experiment plan.
 
 | # | Question | Decision | Reason |
 |---|---|---|---|
@@ -10,6 +10,10 @@
 | 4 | How many trials? | 3 per case and condition, as the handbook says. | Gemini 4 models [ignore the temperature setting](https://ai.google.dev/gemini-api/docs/whats-new-gemini-4-hydrogen), so repeated runs can differ. |
 
 Hidden tests of the other 8 cases count in Verified BSR.
+
+## Model selection after the Haiku pilot
+
+The researcher selected `claude-haiku-5-5` for all main-experiment conditions. This supersedes the earlier Gemini model and pricing plan below, which is retained as historical context. Use high effort, adaptive thinking, a 16,000-token output limit and disabled model fallback, as in the completed Haiku pilot. The pilot completed 10/10 trials and 14 model calls at an estimated $0.049868. The main run is divided into seven eight-case batches, using one label and a single 672-trial ledger. Confirm the main-run budget before paid execution. See `main_experiment_batches.md` and `experiments/runs/pilot_haiku55/pilot_report.md`.
 
 ## Expected cost of the main run
 

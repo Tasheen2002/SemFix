@@ -24,7 +24,7 @@ Rebuild with `python -I kb/scripts/build_kb.py <root>`. `kb_manifest.json` holds
 - **Scorers:**
   - `bm25`: identifier-aware tokens (dotted names and camelCase are split);
   - `hybrid`: BM25 plus a boost for the same dependency group and the same artifact;
-  - `dense`: cosine similarity of `all-MiniLM-L6-v2` embeddings (`scripts/dense.py`; document vectors cached in `index/`, tied to the model and the KB fingerprint);
+  - `dense`: cosine similarity of `all-MiniLM-L6-v2` embeddings (`scripts/dense.py`; document vectors cached in `index/`, tied to model revision `1110a243fdf4706b3f48f1d95db1a4f5529b4d41` and the KB fingerprint);
   - `rrf`: Reciprocal Rank Fusion of the dense rank (weight 0.6) and the hybrid rank, k = 60 (handbook 5.1). **This is the scorer for the experiments.**
 - **Relevance gate** (`DEFAULT_GATE`): a candidate is shown to the LLM only if cosine ≥ 0.5 **or** lexical ≥ 50. If nothing passes, no example is shown. See "Gate" below for how the values were chosen.
 - **Leakage:** the target case and its L1/L2/L3 exclusions are always removed.

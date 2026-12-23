@@ -81,15 +81,22 @@ def short(k):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("root"); ap.add_argument("--cases", required=True); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("root"); ap.add_argument("--cases", required=True)
+    ap.add_argument("--reruns", help="directory containing complete replacement variant records")
+    ap.add_argument("--out", help="separate analysis output path")
+    a = ap.parse_args()
     P = lambda *x: os.path.join(a.root, *x)
     sites = json.load(open(P("coverage", "affected_sites.json"), encoding="utf-8"))
     review = json.load(open(P("coverage", "site_review.json"), encoding="utf-8"))
-    out_path = P("coverage", "version_diff.json")
+    out_path = a.out or P("coverage", "version_diff.json")
     out = json.load(open(out_path, encoding="utf-8")) if os.path.exists(out_path) else {}
     for n in map(int, a.cases.split(",")):
-        d = lambda v, f: P("coverage", "version_runs", f"case{n}", v, f)
+        def d(v, f):
+            if a.reruns and os.path.exists(os.path.join(a.reruns, f"case{n}", v, "run.json")):
+                return os.path.join(a.reruns, f"case{n}", v, f)
+            return P("coverage", "version_runs", f"case{n}", v, f)
         runs = {v: json.load(open(d(v, "run.json"), encoding="utf-8")) for v in VARIANTS}
+        library_usable = {v: not runs[v].get("problems") and runs[v].get("library_mismatch") == 0 for v in VARIANTS}
         lib = {v: parse_report(d(v, "library.xml.gz"))[0] for v in VARIANTS}
         proj = {v: parse_report(d(v, "project.xml.gz")) for v in VARIANTS}
         jp = {v: parse_javap(d(v, "javap.txt.gz")) for v in VARIANTS}
@@ -98,8 +105,8 @@ def main():
         for k in sorted(set(jp["PRE"]) | set(jp["FIXED"])):
             o, w = jp["PRE"].get(k), jp["FIXED"].get(k)
             status = "added" if o is None else "removed" if w is None else "same" if o == w else "changed"
-            r = dict(method=short(k), cls=k[0], status=status, **{v: cov(lib[v], k) for v in VARIANTS})
-            if any(r[v] is not None for v in VARIANTS):      # methods without code (abstract) have no coverage
+            r = dict(method=short(k), cls=k[0], status=status, **{v: cov(lib[v], k) if library_usable[v] else None for v in VARIANTS})
+            if any(k in lib[v] for v in VARIANTS):      # methods without code (abstract) have no coverage
                 rows.append(r)
         unmatched = {v: sum(k not in jp[v] for k in lib[v]) for v in VARIANTS}
         count = lambda s, v=None: sum(r["status"] == s and (v is None or r[v] is True) for r in rows)
@@ -119,8 +126,8 @@ def main():
             j = review.get(str(n), {}).get(f"{s['path']}:{s['line']}", ["", ""])
             pl.append(dict(place=f"{src.split('/')[-1]}:{s['line']}", path=s["path"], code=s["text"], judgement=j[0], reason=j[1],
                            **{v: proj[v][1].get(src, {}).get(line[v]) for v in VARIANTS}))
-        out[str(n)] = dict(case=n, runs=runs, library=dict(counts={s: dict(total=count(s), **{v: count(s, v) for v in VARIANTS}) for s in ("same", "changed", "added", "removed")},
-                           unmatched=unmatched, methods=rows), project=dict(totals={v: tot(v) for v in VARIANTS}, methods=pm,
+        out[str(n)] = dict(case=n, runs=runs, library=dict(counts={s: dict(total=count(s), **{v: count(s, v) if library_usable[v] else None for v in VARIANTS}) for s in ("same", "changed", "added", "removed")},
+                           coverage_usable=library_usable, unmatched=unmatched, methods=rows), project=dict(totals={v: tot(v) for v in VARIANTS}, methods=pm,
                            differs_pre_fixed=[m["method"] for m in pm if m["PRE"] != m["FIXED"]], differs_pre_breaking=[m["method"] for m in pm if m["PRE"] != m["BREAKING"]]), places=pl)
         x = out[str(n)]
         print(n, {v: (runs[v]["tests"], runs[v]["failures"], runs[v]["errors"]) for v in VARIANTS}, x["library"]["counts"], "unmatched", unmatched)

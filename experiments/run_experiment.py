@@ -54,6 +54,9 @@ def trial_row(root, label, cond, trial, case, price_in=None, price_out=None, sec
     P = lambda *x: os.path.join(root, *x)
     rec = json.load(open(P("pipeline", "runs", trial_label(label, cond, trial), f"case{case}.json"), encoding="utf-8"))
     attempts, tok = [], dict(input=0, output=0, thinking=0, cached=0)
+    claude = rec.get("provider") == "claude"
+    if claude:
+        tok["cache_creation"] = 0
     served = set()
     for at in rec["attempts"]:
         h = None
@@ -64,6 +67,11 @@ def trial_row(root, label, cond, trial, case, price_in=None, price_out=None, sec
         tok["output"] += u.get("output_tokens", 0) or 0
         tok["thinking"] += u.get("thinking_tokens", 0) or 0
         tok["cached"] += (u.get("cached_input_tokens") or u.get("cache_read_input_tokens") or 0)
+        if claude:
+            read = u.get("cache_read_input_tokens") or 0
+            created = u.get("cache_creation_input_tokens") or 0
+            tok["input"] += read + created  # Anthropic reports these outside input_tokens.
+            tok["cache_creation"] += created
         if (at.get("llm") or {}).get("model_served"):
             served.add(at["llm"]["model_served"])
         attempts.append(dict(attempt=at["attempt"], verdict=at.get("verdict") or at.get("status"),
@@ -75,14 +83,18 @@ def trial_row(root, label, cond, trial, case, price_in=None, price_out=None, sec
     final = rec.get("final_verdict")
     cost = None
     if price_in is not None and price_out is not None:
-        cost = round(((tok["input"]) * price_in + (tok["output"] + tok["thinking"]) * price_out) / 1e6, 6)
+        priced_input = tok["input"]
+        if claude:
+            priced_input += 0.25 * tok["cache_creation"] - 0.9 * tok["cached"]  # five-minute write/read rates
+        cost = round((priced_input * price_in + (tok["output"] + tok["thinking"]) * price_out) / 1e6, 6)
     return dict(label=label, case=case, condition=cond, trial=trial, preset=rec.get("preset"), final_verdict=final,
                 repaired=final == "REPAIRED", ref=1.0 if final == "REPAIRED" else (max(refs) if refs else 0.0),
                 attempts_used=rec.get("attempts_used"), max_attempts=rec.get("max_attempts"),
                 file_requests=rec.get("file_requests_used", 0), attempts=attempts,
                 model_requested=rec.get("model"), model_served=sorted(served), provider=rec.get("provider"),
-                thinking=rec.get("thinking"), kb_sha256=rec.get("kb_sha256"), scorer=rec.get("scorer"), gate=rec.get("gate"),
-                level=rec.get("level"), retrieved=[r["case"] for r in rec.get("retrieved", [])], tokens=tok, cost_usd=cost,
+                thinking=rec.get("thinking"), effort=rec.get("effort"), kb_sha256=rec.get("kb_sha256"), scorer=rec.get("scorer"), gate=rec.get("gate"),
+                level=rec.get("level"), retrieval_k=rec.get("k"), include_researcher_written=rec.get("include_researcher_written"),
+                strict_guards=rec.get("strict_guards"), retrieved=[r["case"] for r in rec.get("retrieved", [])], tokens=tok, cost_usd=cost,
                 any_test_edit=any(x.get("edits_tests") for x in attempts), any_build_edit=any(x.get("edits_build") for x in attempts),
                 seconds=seconds, date=rec.get("date"), record=f"pipeline/runs/{trial_label(label, cond, trial)}/case{case}.json")
 
@@ -106,7 +118,7 @@ def run_hidden(root, label, cond, trial, case, rec):
         return None
     patch = next((a["patch"] for a in reversed(rec["attempts"]) if a.get("verdict") == "REPAIRED" and a.get("patch")), None)
     if not patch:
-        return None
+        return dict(verdict="NOT_RUN", detail=None)
     out = P("experiments", "runs", label, "hidden", f"case{case}_{cond}_t{trial}.json")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     subprocess.run([sys.executable, "-I", P("coverage", "scripts", "run_hidden_tests.py"), root, "--cases", str(case),
@@ -130,11 +142,30 @@ def load_rows(path):
     return rows
 
 
+def total_recorded_cost(path):
+    """Include all billed trial rows, even when a retry supersedes the result."""
+    if not os.path.exists(path):
+        return 0.0
+    with open(path, encoding="utf-8") as f:
+        return sum(json.loads(line).get("cost_usd") or 0.0 for line in f if line.strip())
+
+
+def select_batch(cases, batch, size=8):
+    if batch is None:
+        return cases
+    start = (batch - 1) * size
+    if batch < 1 or start >= len(cases):
+        raise ValueError(f"batch must be between 1 and {(len(cases) + size - 1) // size}")
+    return cases[start:start + size]
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("root"); ap.add_argument("--label", required=True); ap.add_argument("--cases", required=True)
     ap.add_argument("--conditions", default="A,B,C,D"); ap.add_argument("--trials", type=int, default=1)
+    ap.add_argument("--batch", type=int, help="run an eight-case batch from the full case list (starting at 1)")
     ap.add_argument("--provider", required=True); ap.add_argument("--model"); ap.add_argument("--thinking")
+    ap.add_argument("--effort", default="high", help="Claude reasoning effort (fixed within a run)")
     ap.add_argument("--price-in", type=float); ap.add_argument("--price-out", type=float); ap.add_argument("--max-cost", type=float)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--no-hidden", action="store_true", help="do not run the hidden tests on REPAIRED patches")
@@ -149,15 +180,37 @@ def main(argv=None):
         cases = sorted(c["case"] for c in json.load(open(P("fix_mining", "cases.json"), encoding="utf-8")))
     else:
         cases = [int(x) for x in a.cases.split(",")]
+    try:
+        selected_cases = select_batch(cases, a.batch)
+    except ValueError as exc:
+        ap.error(str(exc))
     out_dir = P("experiments", "runs", a.label); os.makedirs(out_dir, exist_ok=True)
     trials_path = os.path.join(out_dir, "trials.jsonl")
-    json.dump(dict(label=a.label, started=datetime.datetime.now().isoformat(timespec="seconds"), cases=cases, conditions=conds,
-                   trials=a.trials, provider=a.provider, model=a.model, thinking=a.thinking, price_in=a.price_in,
-                   price_out=a.price_out, max_cost=a.max_cost, dry_run=a.dry_run),
-              open(os.path.join(out_dir, "run_config.json"), "w", encoding="utf-8"), indent=1)
+    config_path = os.path.join(out_dir, "run_config.json")
+    config = dict(label=a.label, started=datetime.datetime.now().isoformat(timespec="seconds"), cases=cases,
+                  conditions=conds, trials=a.trials, provider=a.provider, model=a.model, thinking=a.thinking, effort=a.effort,
+                  price_in=a.price_in, price_out=a.price_out, max_cost=a.max_cost, dry_run=a.dry_run,
+                  no_hidden=a.no_hidden)
+    if os.path.exists(config_path):
+        previous_config = json.load(open(config_path, encoding="utf-8"))
+        fixed_keys = ("cases", "conditions", "trials", "provider", "model", "thinking", "effort", "price_in", "price_out", "no_hidden")
+        defaults = {"no_hidden": False, "effort": "high"}
+        changed = [key for key in fixed_keys if previous_config.get(key, defaults.get(key)) != config[key]]
+        if changed:
+            sys.exit(f"Run {a.label} already has a different configuration ({', '.join(changed)}); use a new label.")
+        if a.dry_run and not previous_config.get("dry_run"):
+            sys.exit(f"Run {a.label} already contains live experiment settings; use a new dry-run label.")
+        config["started"] = previous_config["started"]
+    with open(config_path, "w", encoding="utf-8") as f:
+        json.dump(config, f, indent=1)
     rows = load_rows(trials_path)
-    spent = sum(r.get("cost_usd") or 0 for r in rows.values() if r["label"] == a.label)
-    for case in cases:                                   # case-major
+    spent = total_recorded_cost(trials_path)
+    if a.batch is not None:
+        print(f"Batch {a.batch}: cases {','.join(map(str, selected_cases))}", flush=True)
+    for case in selected_cases:                          # case-major; config retains the full planned set
+        if a.max_cost is not None and spent >= a.max_cost:
+            print(f"budget reached (${spent:.2f} >= ${a.max_cost:.2f}); stopping before case {case}")
+            break
         for trial in range(1, a.trials + 1):
             for cond in conds:
                 key = (case, cond, trial)
@@ -174,6 +227,7 @@ def main(argv=None):
                        "--label", tl, "--provider", a.provider]
                 if a.model: cmd += ["--model", a.model]
                 if a.thinking: cmd += ["--thinking", a.thinking]
+                if a.provider == "claude": cmd += ["--effort", a.effort]
                 if a.dry_run: cmd += ["--dry-run"]
                 t0 = datetime.datetime.now()
                 subprocess.run(cmd)
@@ -184,6 +238,8 @@ def main(argv=None):
                 row["inconclusive_retried"] = retried
                 h = None if (a.no_hidden or a.dry_run) else run_hidden(root, a.label, cond, trial, case,
                                                                        json.load(open(rec_path, encoding="utf-8")))
+                if a.no_hidden and row["repaired"] and os.path.isdir(P("coverage", "hidden_tests", f"case{case}")):
+                    h = dict(verdict="NOT_RUN", detail=None)
                 row["hidden"] = h
                 row["verified"] = None if h and h["verdict"] == "NOT_RUN" else row["repaired"] and (h is None or h["verdict"] == "PASS")
                 with open(trials_path, "a", encoding="utf-8") as f:
@@ -192,7 +248,7 @@ def main(argv=None):
                 spent += row.get("cost_usd") or 0
                 print(f"[{cond}] case {case} trial {trial} -> {row['final_verdict']}"
                       + (f" hidden={h['verdict']}" if h else "") + f" attempts={row['attempts_used']} "
-                      f"REF={row['ref']:.2f} tokens={sum(row['tokens'].values())}" + (f" cost=${row['cost_usd']:.4f}" if row['cost_usd'] is not None else ""), flush=True)
+                      f"REF={row['ref']:.2f} tokens={sum(row['tokens'][kind] for kind in ('input', 'output', 'thinking'))}" + (f" cost=${row['cost_usd']:.4f}" if row['cost_usd'] is not None else ""), flush=True)
                 if row["final_verdict"] == "LLM_ERROR":
                     sys.exit("LLM error: run stopped. Re-run the same command later; finished trials are kept.")
                 if row["final_verdict"] == "AWAITING_MANUAL_RESPONSE":
