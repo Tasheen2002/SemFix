@@ -1,0 +1,74 @@
+{
+ "case": 163,
+ "case_id": "db4b37b7cf6b0fe74565f15a03518ba68d4ce1ff",
+ "label": "pilot_haiku55__D__t1__attempt5",
+ "harness_version": "v2.3",
+ "patch": "pipeline\\runs\\pilot_haiku55__D__t1\\patches\\case163_attempt5.patch",
+ "date": "2026-12-21",
+ "verdict": "REPAIRED",
+ "inconclusive_reason": "",
+ "flaky": false,
+ "attempts": [
+  {
+   "attempt": 1,
+   "log": "harness\\runs\\pilot_haiku55__D__t1__attempt5\\case163.log",
+   "seconds": 318,
+   "verdict": "REPAIRED",
+   "failed": [],
+   "regressions": []
+  }
+ ],
+ "checks": {
+  "APPLIES": true,
+  "BUILD": true,
+  "TARGET_FIXED": true,
+  "NO_REGRESSION": true,
+  "UPDATE_KEPT": true
+ },
+ "failed_checks": [],
+ "evaluation_mode": "compare to reference fix + tests",
+ "reference_group": "DEVELOPER_FIX",
+ "command": "mvn clean test -B -pl choco -am",
+ "tree_command": "mvn -B -DskipTests -pl choco -am test-compile dependency:tree -Dincludes=net.minidev:json-smart",
+ "seconds": 318,
+ "build": {
+  "status": "SUCCESS",
+  "maven_exit": "0",
+  "tests": 617,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+ },
+ "pre_baseline": {
+  "tests": 966,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+ },
+ "target_classes": {},
+ "regressions": [],
+ "regression_count": 0,
+ "dependency": "net.minidev:json-smart",
+ "new_version": "2.4.9",
+ "resolved_versions": [
+  "2.5.2"
+ ],
+ "info": {
+  "files_changed": [
+   "json/pom.xml"
+  ],
+  "test_files_changed": [],
+  "test_files_deleted": [],
+  "net_test_annotations_removed": 0,
+  "classes_with_fewer_tests_than_pre": [],
+  "reference_fix_file_overlap": 1.0,
+  "identical_to_reference_fix": false
+ },
+ "notes": [
+  "no failing-class names recorded for this case; TARGET_FIXED uses the whole run (tests ran, 0 failures/errors)",
+  "PRE modules outside the restricted build (mvn clean test -B -pl choco -am) not checked: 4"
+ ],
+ "log": "harness\\runs\\pilot_haiku55__D__t1__attempt5\\case163.log",
+ "image": "ghcr.io/chains-project/breaking-updates:db4b37b7cf6b0fe74565f15a03518ba68d4ce1ff-breaking",
+ "source": "repair harness v2.3 (Claude); AI evaluation"
+}

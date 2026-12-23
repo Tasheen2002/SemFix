@@ -1,0 +1,13 @@
+diff --git a/src/main/java/net/masterthought/cucumber/ReportBuilder.java b/src/main/java/net/masterthought/cucumber/ReportBuilder.java
+--- a/src/main/java/net/masterthought/cucumber/ReportBuilder.java
++++ b/src/main/java/net/masterthought/cucumber/ReportBuilder.java
+@@ -140,5 +140,9 @@
+     private void copyCustomResources(String resourceLocation, File srcFile) {
+         File tempFile = createTempFile(resourceLocation, srcFile.getName());
+ 
++        if (srcFile.isDirectory()) {
++            throw new ValidationException(new IOException("Source '" + srcFile + "' exists but is a directory"));
++        }
++
+         try {
+             FileUtils.copyFile(srcFile, tempFile);

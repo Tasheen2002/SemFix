@@ -1,0 +1,85 @@
+{
+ "case": 163,
+ "case_id": "db4b37b7cf6b0fe74565f15a03518ba68d4ce1ff",
+ "label": "pilot_haiku55__D__t1__attempt3",
+ "harness_version": "v2.3",
+ "patch": "pipeline\\runs\\pilot_haiku55__D__t1\\patches\\case163_attempt3.patch",
+ "date": "2026-12-21",
+ "verdict": "NOT_REPAIRED",
+ "inconclusive_reason": "",
+ "flaky": false,
+ "attempts": [
+  {
+   "attempt": 1,
+   "log": "harness\\runs\\pilot_haiku55__D__t1__attempt3\\case163.log",
+   "seconds": 105,
+   "verdict": "NOT_REPAIRED",
+   "failed": [
+    "BUILD",
+    "NO_REGRESSION"
+   ],
+   "regressions": [
+    "scheduler-json: module did not run tests",
+    "scheduler-choco: module did not run tests"
+   ]
+  }
+ ],
+ "checks": {
+  "APPLIES": true,
+  "BUILD": false,
+  "TARGET_FIXED": true,
+  "NO_REGRESSION": false,
+  "UPDATE_KEPT": "UNKNOWN"
+ },
+ "failed_checks": [
+  "BUILD",
+  "NO_REGRESSION"
+ ],
+ "evaluation_mode": "compare to reference fix + tests",
+ "reference_group": "DEVELOPER_FIX",
+ "command": "mvn clean test -B -pl choco -am",
+ "tree_command": "mvn -B -DskipTests -pl choco -am test-compile dependency:tree -Dincludes=net.minidev:json-smart",
+ "seconds": 105,
+ "build": {
+  "status": "FAILURE",
+  "maven_exit": "1",
+  "tests": 260,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+ },
+ "pre_baseline": {
+  "tests": 966,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+ },
+ "target_classes": {},
+ "regressions": [
+  "scheduler-json: module did not run tests",
+  "scheduler-choco: module did not run tests"
+ ],
+ "regression_count": 2,
+ "dependency": "net.minidev:json-smart",
+ "new_version": "2.4.9",
+ "resolved_versions": [],
+ "info": {
+  "files_changed": [
+   "json/src/main/java/org/btrplace/json/JSONObjectConverter.java"
+  ],
+  "test_files_changed": [],
+  "test_files_deleted": [],
+  "net_test_annotations_removed": 0,
+  "classes_with_fewer_tests_than_pre": [],
+  "reference_fix_file_overlap": 0.0,
+  "identical_to_reference_fix": false
+ },
+ "notes": [
+  "no failing-class names recorded for this case; TARGET_FIXED uses the whole run (tests ran, 0 failures/errors)",
+  "PRE modules outside the restricted build (mvn clean test -B -pl choco -am) not checked: 4",
+  "dependency:tree failed twice (plain and pinned 3.6.1); UPDATE_KEPT unknown"
+ ],
+ "log": "harness\\runs\\pilot_haiku55__D__t1__attempt3\\case163.log",
+ "image": "ghcr.io/chains-project/breaking-updates:db4b37b7cf6b0fe74565f15a03518ba68d4ce1ff-breaking",
+ "source": "repair harness v2.3 (Claude); AI evaluation"
+}

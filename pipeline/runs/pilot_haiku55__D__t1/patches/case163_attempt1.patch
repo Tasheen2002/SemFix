@@ -1,0 +1,12 @@
+diff --git a/json/src/main/java/org/btrplace/json/JSONObjectConverter.java b/json/src/main/java/org/btrplace/json/JSONObjectConverter.java
+--- a/json/src/main/java/org/btrplace/json/JSONObjectConverter.java
++++ b/json/src/main/java/org/btrplace/json/JSONObjectConverter.java
+@@ -61,7 +61,7 @@
+      */
+     default E fromJSON(Reader r) throws JSONConverterException {
+         try {
+-            JSONParser p = new JSONParser(JSONParser.MODE_RFC4627);
++            JSONParser p = new JSONParser(JSONParser.MODE_RFC4627 | JSONParser.ACCEPT_NON_NATURAL_DEPTH);
+             Object o = p.parse(r);
+             if (!(o instanceof JSONObject)) {
+                 throw new JSONConverterException("Unable to parse a JSON object");

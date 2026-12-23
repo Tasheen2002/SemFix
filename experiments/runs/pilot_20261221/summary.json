@@ -1,0 +1,117 @@
+{
+ "conditions": {
+  "A": {
+   "cases": 2,
+   "trials": 2,
+   "bsr_majority": 1.0,
+   "bsr_any": 1.0,
+   "bsr_mean": 1.0,
+   "ref_mean": 1.0,
+   "verified_bsr_majority": 1.0,
+   "hidden_checked": 1,
+   "hidden_not_run": 0,
+   "hidden_failed": 0,
+   "attempts_mean": 1.0,
+   "file_requests": 0,
+   "tokens": {
+    "input": 23926,
+    "output": 647,
+    "thinking": 6741
+   },
+   "cost_usd": 0.0913,
+   "repaired_with_test_edit": 0,
+   "repaired_with_build_edit": 1,
+   "verdicts": {
+    "REPAIRED": 2
+   }
+  },
+  "D": {
+   "cases": 1,
+   "trials": 1,
+   "bsr_majority": 1.0,
+   "bsr_any": 1.0,
+   "bsr_mean": 1.0,
+   "ref_mean": 1.0,
+   "verified_bsr_majority": 1.0,
+   "hidden_checked": 1,
+   "hidden_not_run": 0,
+   "hidden_failed": 0,
+   "attempts_mean": 1.0,
+   "file_requests": 0,
+   "tokens": {
+    "input": 8438,
+    "output": 290,
+    "thinking": 6605
+   },
+   "cost_usd": 0.0644,
+   "repaired_with_test_edit": 0,
+   "repaired_with_build_edit": 0,
+   "verdicts": {
+    "REPAIRED": 1
+   }
+  }
+ },
+ "mechanisms": {
+  "SLF4J2_IGNORES_LEGACY_BINDING": {
+   "A": "1/1"
+  },
+  "SINGLETON": {
+   "A": "1/1",
+   "D": "1/1"
+  }
+ },
+ "groups": {
+  "retest/recheck::org.slf4j:slf4j-api": {
+   "A": "1/1"
+  },
+  "damianszczepanik/cucumber-reporting::commons-io:commons-io": {
+   "A": "1/1",
+   "D": "1/1"
+  }
+ },
+ "paired": {
+  "cochran_q": {
+   "conditions": [
+    "A",
+    "D"
+   ],
+   "cases": 1,
+   "Q": 0.0,
+   "df": 1,
+   "p": 1.0
+  },
+  "pairs": [
+   {
+    "pair": "D vs A",
+    "cases": 1,
+    "b": 0,
+    "c": 0,
+    "bsr_diff": 0.0,
+    "odds_ratio": null,
+    "p_mcnemar": 1.0,
+    "ref_diff": 0.0,
+    "p_wilcoxon": 1.0,
+    "rank_biserial": 0.0,
+    "p_mcnemar_holm": 1.0,
+    "p_wilcoxon_holm": 1.0
+   }
+  ]
+ },
+ "notes": [
+  "Completed 3 of 10 planned trials; 7 outstanding",
+  "1 infrastructure or unfinished trial(s) excluded from repair outcomes",
+  "1 case(s) lack some condition or planned trial and are left out of the paired tests",
+  "only 1 complete cases: the tests have little power; treat p-values as descriptive",
+  "Total estimated API cost at configured rates, including interrupted and superseded trials: $0.1891"
+ ],
+ "planned_trials": 10,
+ "completed_trials": 3,
+ "missing_trials": 7,
+ "total_recorded_cost_usd": 0.189131,
+ "kb_sha256": [
+  "1324fe90a511ed2e5f1e2fa66945f2f15b78095a69f5ee5e1ab2bbcbed518c00"
+ ],
+ "models_served": [
+  "gemini-4-hydrogen"
+ ]
+}

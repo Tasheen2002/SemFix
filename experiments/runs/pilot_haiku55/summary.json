@@ -1,0 +1,134 @@
+{
+ "conditions": {
+  "A": {
+   "cases": 5,
+   "trials": 5,
+   "bsr_majority": 0.8,
+   "bsr_any": 0.8,
+   "bsr_mean": 0.8,
+   "ref_mean": 0.8,
+   "verified_bsr_majority": 0.6,
+   "hidden_checked": 4,
+   "hidden_not_run": 0,
+   "hidden_failed": 2,
+   "attempts_mean": 1.0,
+   "file_requests": 0,
+   "tokens": {
+    "input": 71609,
+    "output": 11533,
+    "thinking": 0
+   },
+   "cost_usd": 0.0129,
+   "repaired_with_test_edit": 1,
+   "repaired_with_build_edit": 1,
+   "verdicts": {
+    "NOT_REPAIRED": 1,
+    "REPAIRED": 4
+   }
+  },
+  "D": {
+   "cases": 5,
+   "trials": 5,
+   "bsr_majority": 1.0,
+   "bsr_any": 1.0,
+   "bsr_mean": 1.0,
+   "ref_mean": 1.0,
+   "verified_bsr_majority": 0.8,
+   "hidden_checked": 4,
+   "hidden_not_run": 0,
+   "hidden_failed": 2,
+   "attempts_mean": 1.8,
+   "file_requests": 0,
+   "tokens": {
+    "input": 135329,
+    "output": 46961,
+    "thinking": 0
+   },
+   "cost_usd": 0.0369,
+   "repaired_with_test_edit": 1,
+   "repaired_with_build_edit": 2,
+   "verdicts": {
+    "REPAIRED": 5
+   }
+  }
+ },
+ "mechanisms": {
+  "SLF4J2_IGNORES_LEGACY_BINDING": {
+   "A": "0/1",
+   "D": "1/1"
+  },
+  "SINGLETON": {
+   "A": "3/3",
+   "D": "3/3"
+  },
+  "JSON_SMART_DEPTH_LIMIT": {
+   "A": "1/1",
+   "D": "1/1"
+  }
+ },
+ "groups": {
+  "retest/recheck::org.slf4j:slf4j-api": {
+   "A": "0/1",
+   "D": "1/1"
+  },
+  "damianszczepanik/cucumber-reporting::commons-io:commons-io": {
+   "A": "1/1",
+   "D": "1/1"
+  },
+  "apache/logging-chainsaw::com.thoughtworks.xstream:xstream": {
+   "A": "1/1",
+   "D": "1/1"
+  },
+  "jericks/geoserver-shell::org.json:json": {
+   "A": "1/1",
+   "D": "1/1"
+  },
+  "btrplace/scheduler::net.minidev:json-smart": {
+   "A": "1/1",
+   "D": "1/1"
+  }
+ },
+ "paired": {
+  "cochran_q": {
+   "conditions": [
+    "A",
+    "D"
+   ],
+   "cases": 5,
+   "Q": 1.0,
+   "df": 1,
+   "p": 0.31731050786291115
+  },
+  "pairs": [
+   {
+    "pair": "D vs A",
+    "cases": 5,
+    "b": 1,
+    "c": 0,
+    "bsr_diff": 0.2,
+    "odds_ratio": null,
+    "p_mcnemar": 1.0,
+    "ref_diff": 0.19999999999999996,
+    "p_wilcoxon": 1.0,
+    "rank_biserial": 1.0,
+    "p_mcnemar_holm": 1.0,
+    "p_wilcoxon_holm": 1.0
+   }
+  ]
+ },
+ "notes": [
+  "Completed 10 of 10 planned trials; 0 outstanding",
+  "only 5 complete cases: the tests have little power; treat p-values as descriptive",
+  "Total estimated API cost at configured rates, including interrupted and superseded trials: $0.0499"
+ ],
+ "planned_trials": 10,
+ "completed_trials": 10,
+ "missing_trials": 0,
+ "total_recorded_cost_usd": 0.049868,
+ "kb_sha256": [
+  "1324fe90a511ed2e5f1e2fa66945f2f15b78095a69f5ee5e1ab2bbcbed518c00"
+ ],
+ "models_served": [
+  "claude-haiku-5-5"
+ ]
+}

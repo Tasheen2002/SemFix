@@ -1,0 +1,13 @@
+diff --git a/src/main/java/net/masterthought/cucumber/ReportBuilder.java b/src/main/java/net/masterthought/cucumber/ReportBuilder.java
+--- a/src/main/java/net/masterthought/cucumber/ReportBuilder.java
++++ b/src/main/java/net/masterthought/cucumber/ReportBuilder.java
+@@ -171,6 +171,9 @@
+         } catch (FileNotFoundException e) {
+             LOG.log(Level.WARNING, "File not found: {0}", srcFile.getAbsolutePath());
+             LOG.log(Level.FINE, "", e);
++        } catch (IllegalArgumentException e) {
++            // since commons-io 2.8 invalid source (e.g. a directory) is reported as IllegalArgumentException
++            throw new ValidationException(e);
+         } catch (IOException e) {
+             throw new ValidationException(e);
+         }
