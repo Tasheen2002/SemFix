@@ -1,0 +1,101 @@
+{
+ "case": 5,
+ "case_id": "072528ee5e678feabeaa1e2962725134564bdd3c",
+ "label": "main_haiku55__D__t1__attempt4",
+ "harness_version": "v2.3",
+ "patch": "pipeline\\runs\\main_haiku55__D__t1\\patches\\case5_attempt4.patch",
+ "date": "2026-12-22",
+ "verdict": "NOT_REPAIRED",
+ "inconclusive_reason": "",
+ "flaky": false,
+ "attempts": [
+  {
+   "attempt": 1,
+   "log": "harness\\runs\\main_haiku55__D__t1__attempt4\\case5.log",
+   "seconds": 81,
+   "verdict": "NOT_REPAIRED",
+   "failed": [
+    "BUILD",
+    "TARGET_FIXED",
+    "NO_REGRESSION"
+   ],
+   "regressions": [
+    "org.simplify4u.plugins.sign.SignMojoTest: 0F/5E",
+    "org.simplify4u.plugins.sign.utils.EnvironmentTest: 0F/7E"
+   ]
+  },
+  {
+   "attempt": 2,
+   "log": "harness\\runs\\main_haiku55__D__t1__attempt4\\case5_attempt2.log",
+   "seconds": 105,
+   "verdict": "NOT_REPAIRED",
+   "failed": [
+    "BUILD",
+    "TARGET_FIXED",
+    "NO_REGRESSION"
+   ],
+   "regressions": [
+    "org.simplify4u.plugins.sign.SignMojoTest: 0F/5E",
+    "org.simplify4u.plugins.sign.utils.EnvironmentTest: 0F/7E"
+   ]
+  }
+ ],
+ "checks": {
+  "APPLIES": true,
+  "BUILD": false,
+  "TARGET_FIXED": false,
+  "NO_REGRESSION": false,
+  "UPDATE_KEPT": true
+ },
+ "failed_checks": [
+  "BUILD",
+  "TARGET_FIXED",
+  "NO_REGRESSION"
+ ],
+ "evaluation_mode": "tests only (failing tests pass, nothing else breaks)",
+ "reference_group": "RESEARCHER_WRITTEN_ONLY",
+ "command": "mvn clean test -B",
+ "tree_command": "mvn -B -DskipTests test-compile dependency:tree -Dincludes=org.slf4j:slf4j-api",
+ "seconds": 186,
+ "build": {
+  "status": "FAILURE",
+  "maven_exit": "1",
+  "tests": 38,
+  "failures": 0,
+  "errors": 12,
+  "skipped": 0
+ },
+ "pre_baseline": {
+  "tests": 38,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+ },
+ "target_classes": {
+  "org.simplify4u.plugins.sign.SignMojoTest": "failed 0F/5E",
+  "org.simplify4u.plugins.sign.utils.EnvironmentTest": "failed 0F/7E"
+ },
+ "regressions": [
+  "org.simplify4u.plugins.sign.SignMojoTest: 0F/5E",
+  "org.simplify4u.plugins.sign.utils.EnvironmentTest: 0F/7E"
+ ],
+ "regression_count": 2,
+ "dependency": "org.slf4j:slf4j-api",
+ "new_version": "2.0.2",
+ "resolved_versions": [
+  "2.0.2"
+ ],
+ "info": {
+  "files_changed": [
+   "pom.xml"
+  ],
+  "test_files_changed": [],
+  "test_files_deleted": [],
+  "net_test_annotations_removed": 0,
+  "classes_with_fewer_tests_than_pre": []
+ },
+ "notes": [],
+ "log": "harness\\runs\\main_haiku55__D__t1__attempt4\\case5_attempt2.log",
+ "image": "ghcr.io/chains-project/breaking-updates:072528ee5e678feabeaa1e2962725134564bdd3c-breaking",
+ "source": "repair harness v2.3 (Claude); AI evaluation"
+}

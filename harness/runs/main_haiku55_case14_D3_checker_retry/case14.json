@@ -1,0 +1,73 @@
+{
+ "case": 14,
+ "case_id": "12e237710199fafa086fd2299edefd5f8f05a63c",
+ "label": "main_haiku55_case14_D3_checker_retry",
+ "harness_version": "v2.3",
+ "patch": "pipeline\\runs\\main_haiku55__D__t3\\patches\\case14_attempt2.patch",
+ "date": "2026-12-23",
+ "verdict": "REPAIRED",
+ "inconclusive_reason": "",
+ "flaky": false,
+ "attempts": [
+  {
+   "attempt": 1,
+   "log": "harness\\runs\\main_haiku55_case14_D3_checker_retry\\case14.log",
+   "seconds": 532,
+   "verdict": "REPAIRED",
+   "failed": [],
+   "regressions": []
+  }
+ ],
+ "checks": {
+  "APPLIES": true,
+  "BUILD": true,
+  "TARGET_FIXED": true,
+  "NO_REGRESSION": true,
+  "UPDATE_KEPT": true
+ },
+ "failed_checks": [],
+ "evaluation_mode": "compare to reference fix + tests",
+ "reference_group": "DEVELOPER_FIX",
+ "command": "mvn clean test -B",
+ "tree_command": "mvn -B -DskipTests test-compile dependency:tree -Dincludes=com.h2database:h2",
+ "seconds": 532,
+ "build": {
+  "status": "SUCCESS",
+  "maven_exit": "0",
+  "tests": 190,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 36
+ },
+ "pre_baseline": {
+  "tests": 190,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 36
+ },
+ "target_classes": {},
+ "regressions": [],
+ "regression_count": 0,
+ "dependency": "com.h2database:h2",
+ "new_version": "2.0.206",
+ "resolved_versions": [
+  "2.0.206"
+ ],
+ "info": {
+  "files_changed": [
+   "src/core/model/src/main/java/it/geosolutions/geostore/core/model/StoredData.java"
+  ],
+  "test_files_changed": [],
+  "test_files_deleted": [],
+  "net_test_annotations_removed": 0,
+  "classes_with_fewer_tests_than_pre": [],
+  "reference_fix_file_overlap": 0.0,
+  "identical_to_reference_fix": false
+ },
+ "notes": [
+  "no failing-class names recorded for this case; TARGET_FIXED uses the whole run (tests ran, 0 failures/errors)"
+ ],
+ "log": "harness\\runs\\main_haiku55_case14_D3_checker_retry\\case14.log",
+ "image": "ghcr.io/chains-project/breaking-updates:12e237710199fafa086fd2299edefd5f8f05a63c-breaking",
+ "source": "repair harness v2.3 (Claude); AI evaluation"
+}

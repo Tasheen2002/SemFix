@@ -1,0 +1,119 @@
+{
+ "case": 2,
+ "case_id": "04c07b066b60a2e9d4f797b98dcd439a3a42f0b9",
+ "label": "main_haiku55__C__t1__attempt1",
+ "harness_version": "v2.3",
+ "patch": "pipeline\\runs\\main_haiku55__C__t1\\patches\\case2_attempt1.patch",
+ "date": "2026-12-22",
+ "verdict": "NOT_REPAIRED",
+ "inconclusive_reason": "",
+ "flaky": false,
+ "attempts": [
+  {
+   "attempt": 1,
+   "log": "harness\\runs\\main_haiku55__C__t1__attempt1\\case2.log",
+   "seconds": 2,
+   "verdict": "NOT_REPAIRED",
+   "failed": [
+    "APPLIES",
+    "BUILD",
+    "TARGET_FIXED",
+    "NO_REGRESSION"
+   ],
+   "regressions": [
+    "com.feedzai.commons.sql.abstraction.util.StringUtilsTest: did not run",
+    "com.feedzai.commons.sql.abstraction.engine.impl.abs.BatchUpdateTest: did not run",
+    "com.feedzai.commons.sql.abstraction.engine.impl.abs.EngineCreateTest: did not run",
+    "com.feedzai.commons.sql.abstraction.engine.impl.abs.UnderflowTest: did not run",
+    "com.feedzai.commons.sql.abstraction.engine.impl.abs.ForeignKeyTest: did not run",
+    "com.feedzai.commons.sql.abstraction.engine.impl.abs.TimeoutsTest: did not run",
+    "com.feedzai.commons.sql.abstraction.engine.impl.abs.JSonTest: did not run",
+    "com.feedzai.commons.sql.abstraction.engine.impl.abs.EngineGeneralTest: did not run",
+    "com.feedzai.commons.sql.abstraction.engine.impl.abs.QueryTimeoutsTest: did not run",
+    "com.feedzai.commons.sql.abstraction.engine.impl.abs.EngineCloseTest: did not run",
+    "com.feedzai.commons.sql.abstraction.engine.impl.abs.SelectForUpdateTest: did not run",
+    "com.feedzai.commons.sql.abstraction.engine.impl.abs.EngineIsolationTest: did not run",
+    "com.feedzai.commons.sql.abstraction.engine.impl.abs.LongOverflowTest: did not run",
+    "com.feedzai.commons.sql.abstraction.engine.impl.h2.H2EngineSchemaTest: did not run",
+    "com.feedzai.commons.sql.abstraction.engine.pool.DatabaseEnginePoolTest: did not run",
+    "com.feedzai.commons.sql.abstraction.dml.DmlTest: did not run"
+   ]
+  }
+ ],
+ "checks": {
+  "APPLIES": false,
+  "BUILD": false,
+  "TARGET_FIXED": false,
+  "NO_REGRESSION": false,
+  "UPDATE_KEPT": "UNKNOWN"
+ },
+ "failed_checks": [
+  "APPLIES",
+  "BUILD",
+  "TARGET_FIXED",
+  "NO_REGRESSION"
+ ],
+ "evaluation_mode": "compare to reference fix + tests",
+ "reference_group": "DEVELOPER_FIX",
+ "command": "mvn clean test -B",
+ "tree_command": "mvn -B -DskipTests test-compile dependency:tree -Dincludes=org.slf4j:slf4j-api",
+ "seconds": 2,
+ "build": {
+  "status": "NONE",
+  "maven_exit": "",
+  "tests": 0,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+ },
+ "pre_baseline": {
+  "tests": 291,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 13
+ },
+ "target_classes": {
+  "com.feedzai.commons.sql.abstraction.engine.impl.abs.BatchUpdateTest": "did not run",
+  "com.feedzai.commons.sql.abstraction.engine.impl.abs.EngineCloseTest": "did not run",
+  "com.feedzai.commons.sql.abstraction.engine.impl.abs.EngineGeneralTest": "did not run"
+ },
+ "regressions": [
+  "com.feedzai.commons.sql.abstraction.util.StringUtilsTest: did not run",
+  "com.feedzai.commons.sql.abstraction.engine.impl.abs.BatchUpdateTest: did not run",
+  "com.feedzai.commons.sql.abstraction.engine.impl.abs.EngineCreateTest: did not run",
+  "com.feedzai.commons.sql.abstraction.engine.impl.abs.UnderflowTest: did not run",
+  "com.feedzai.commons.sql.abstraction.engine.impl.abs.ForeignKeyTest: did not run",
+  "com.feedzai.commons.sql.abstraction.engine.impl.abs.TimeoutsTest: did not run",
+  "com.feedzai.commons.sql.abstraction.engine.impl.abs.JSonTest: did not run",
+  "com.feedzai.commons.sql.abstraction.engine.impl.abs.EngineGeneralTest: did not run",
+  "com.feedzai.commons.sql.abstraction.engine.impl.abs.QueryTimeoutsTest: did not run",
+  "com.feedzai.commons.sql.abstraction.engine.impl.abs.EngineCloseTest: did not run",
+  "com.feedzai.commons.sql.abstraction.engine.impl.abs.SelectForUpdateTest: did not run",
+  "com.feedzai.commons.sql.abstraction.engine.impl.abs.EngineIsolationTest: did not run",
+  "com.feedzai.commons.sql.abstraction.engine.impl.abs.LongOverflowTest: did not run",
+  "com.feedzai.commons.sql.abstraction.engine.impl.h2.H2EngineSchemaTest: did not run",
+  "com.feedzai.commons.sql.abstraction.engine.pool.DatabaseEnginePoolTest: did not run",
+  "com.feedzai.commons.sql.abstraction.dml.DmlTest: did not run"
+ ],
+ "regression_count": 16,
+ "dependency": "org.slf4j:slf4j-api",
+ "new_version": "2.0.4",
+ "resolved_versions": [],
+ "info": {
+  "files_changed": [
+   "pom.xml"
+  ],
+  "test_files_changed": [],
+  "test_files_deleted": [],
+  "net_test_annotations_removed": 0,
+  "classes_with_fewer_tests_than_pre": [],
+  "reference_fix_file_overlap": 1.0,
+  "identical_to_reference_fix": false
+ },
+ "notes": [
+  "dependency:tree failed twice (plain and pinned 3.6.1); UPDATE_KEPT unknown"
+ ],
+ "log": "harness\\runs\\main_haiku55__C__t1__attempt1\\case2.log",
+ "image": "ghcr.io/chains-project/breaking-updates:04c07b066b60a2e9d4f797b98dcd439a3a42f0b9-breaking",
+ "source": "repair harness v2.3 (Claude); AI evaluation"
+}

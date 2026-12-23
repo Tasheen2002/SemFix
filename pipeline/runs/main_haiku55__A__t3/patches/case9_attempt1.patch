@@ -1,0 +1,16 @@
+diff --git a/core/src/test/java/com/pholser/junit/quickcheck/internal/generator/CompositeGeneratorTest.java b/core/src/test/java/com/pholser/junit/quickcheck/internal/generator/CompositeGeneratorTest.java
+--- a/core/src/test/java/com/pholser/junit/quickcheck/internal/generator/CompositeGeneratorTest.java
++++ b/core/src/test/java/com/pholser/junit/quickcheck/internal/generator/CompositeGeneratorTest.java
+@@ -40,6 +40,7 @@
+ import org.junit.Rule;
+ import org.junit.Test;
++import org.mockito.Answers;
+ import org.mockito.Mock;
+ import org.mockito.junit.MockitoJUnit;
+ import org.mockito.junit.MockitoRule;
+@@ -49,3 +50,3 @@
+ 
+     private CompositeGenerator composite;
+-    @Mock private Generator<Integer> first;
++    @Mock(answer = Answers.CALLS_REAL_METHODS) private Generator<Integer> first;
+     @Mock private Generator<Integer> second;

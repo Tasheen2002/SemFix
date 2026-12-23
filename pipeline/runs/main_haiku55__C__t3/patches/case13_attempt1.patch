@@ -1,0 +1,19 @@
+diff --git a/src/main/java/net/masterthought/cucumber/ReportBuilder.java b/src/main/java/net/masterthought/cucumber/ReportBuilder.java
+--- a/src/main/java/net/masterthought/cucumber/ReportBuilder.java
++++ b/src/main/java/net/masterthought/cucumber/ReportBuilder.java
+@@ -173,8 +173,15 @@
+         try {
+             FileUtils.copyFile(srcFile, tempFile);
+         } catch (FileNotFoundException e) {
+             LOG.log(Level.WARNING, "File not found: {0}", srcFile.getAbsolutePath());
+             LOG.log(Level.FINE, "", e);
++        } catch (IllegalArgumentException e) {
++            // commons-io 2.9+ rejects sources that are not regular files (e.g. directories or missing files)
++            if (srcFile.isDirectory()) {
++                throw new ValidationException(e);
++            }
++            LOG.log(Level.WARNING, "File not found: {0}", srcFile.getAbsolutePath());
++            LOG.log(Level.FINE, "", e);
+         } catch (IOException e) {
+             throw new ValidationException(e);
+         }

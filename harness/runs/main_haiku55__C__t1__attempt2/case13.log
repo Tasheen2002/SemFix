@@ -1,0 +1,15 @@
+=== GIT APPLY CHECK ===
+Checking patch src/main/java/net/masterthought/cucumber/ReportBuilder.java...
+error: while searching for:
+private void copyCustomResources(String resourceLocation, File srcFile) {
+        File tempFile = createTempFile(resourceLocation, srcFile.getName());
+
+        try {
+            FileUtils.copyFile(srcFile, tempFile);
+        } catch (FileNotFoundException e) {
+            LOG.log(Level.WARNING, "File not found: {0}", srcFile.getAbsolutePath());
+            LOG.log(Level.FINE, "", e);
+
+error: patch failed: src/main/java/net/masterthought/cucumber/ReportBuilder.java:171
+error: src/main/java/net/masterthought/cucumber/ReportBuilder.java: patch does not apply
+APPLY_FAILED

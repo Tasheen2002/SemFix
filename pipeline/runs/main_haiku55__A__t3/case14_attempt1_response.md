@@ -1,0 +1,7 @@
+I can't produce a safe patch yet. The log points to a column definition I don't have.
+
+**Diagnosis:** H2 2.x caps `VARCHAR`/`CHARACTER VARYING` and `BINARY`/`VARBINARY` precision at 1048576 (1M). H2 1.3.175 accepted larger values. The error `Precision ("10000000") must be between "1" and "1048576"` means a column is declared with a length of 10,000,000, most likely a `@Column(length = 10000000)` on the `GS_STORED_DATA` entity in the persistence model. Hibernate generates the DDL from that mapping, so the table is never created. The `Table "GS_STORED_DATA" not found` error is a knock-on failure from that missing table.
+
+**Fix I'd apply:** change the oversized mapping so it fits H2 2.x. If the field stores large payloads, `@Lob` (CLOB/BLOB) is the right type, since it has no 1M limit. If the data is known to be under 1M, reduce the length to 1048576. Either way, check whether any SQL scripts or test fixtures also declare that column with the 10000000 precision.
+
+I don't have the entity source or the test resources in the provided files, so any diff I wrote would have context lines that don't match the repository and would fail to apply. Please share the file that declares `GS_STORED_DATA` (probably under `src/core/model` or `src/core/persistence`) and any `.sql` or `hibernate.cfg.xml` under test resources that mention `10000000`. With those I can write the exact diff.

@@ -1,0 +1,22 @@
+diff --git a/src/main/java/net/masterthought/cucumber/ReportBuilder.java b/src/main/java/net/masterthought/cucumber/ReportBuilder.java
+--- a/src/main/java/net/masterthought/cucumber/ReportBuilder.java
++++ b/src/main/java/net/masterthought/cucumber/ReportBuilder.java
+@@ -171,10 +171,18 @@
+         File tempFile = createTempFile(resourceLocation, srcFile.getName());
+ 
++        if (!srcFile.exists()) {
++            LOG.log(Level.WARNING, "File not found: {0}", srcFile.getAbsolutePath());
++            return;
++        }
++
+         try {
+             FileUtils.copyFile(srcFile, tempFile);
+         } catch (FileNotFoundException e) {
+             LOG.log(Level.WARNING, "File not found: {0}", srcFile.getAbsolutePath());
+             LOG.log(Level.FINE, "", e);
++        } catch (IllegalArgumentException e) {
++            // commons-io 2.9+ rejects directories and other non-regular files with IllegalArgumentException
++            throw new ValidationException(String.format("Custom resource is not a file: %s", srcFile.getAbsolutePath()), e);
+         } catch (IOException e) {
+             throw new ValidationException(e);
+         }

@@ -1,0 +1,13 @@
+diff --git a/src/main/java/net/masterthought/cucumber/ReportBuilder.java b/src/main/java/net/masterthought/cucumber/ReportBuilder.java
+--- a/src/main/java/net/masterthought/cucumber/ReportBuilder.java
++++ b/src/main/java/net/masterthought/cucumber/ReportBuilder.java
+@@ -168,6 +168,11 @@
+     private void copyCustomResources(String resourceLocation, File srcFile) {
++        if (srcFile.isDirectory()) {
++            throw new ValidationException(String.format("Source '%s' is a directory, not a file",
++                    srcFile.getAbsolutePath()), new IOException("Source is a directory"));
++        }
+         File tempFile = createTempFile(resourceLocation, srcFile.getName());
+ 
+         try {
+             FileUtils.copyFile(srcFile, tempFile);

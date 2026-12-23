@@ -1,0 +1,229 @@
+{
+ "case": 5,
+ "label": "main_haiku55__C__t3",
+ "condition": "no_rag",
+ "level": "L2",
+ "k": 3,
+ "include_researcher_written": true,
+ "scorer": "rrf",
+ "gate": {
+  "min_cosine": 0.5,
+  "min_bm25": 50.0
+ },
+ "kb_sha256": "1324fe90a511ed2e5f1e2fa66945f2f15b78095a69f5ee5e1ab2bbcbed518c00",
+ "preset": "C",
+ "agentic": true,
+ "max_attempts": 5,
+ "strict_guards": false,
+ "provider": "claude",
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "thinking": null,
+ "date": "2026-12-22",
+ "retrieved": [],
+ "context_files": [
+  {
+   "path": "pom.xml",
+   "kind": "build file (declares the updated dependency)",
+   "chars": 18602
+  },
+  {
+   "path": "src/test/java/org/simplify4u/plugins/sign/SignMojoTest.java",
+   "kind": "failing test",
+   "chars": 5955
+  },
+  {
+   "path": "src/test/java/org/simplify4u/plugins/sign/utils/EnvironmentTest.java",
+   "kind": "failing test",
+   "chars": 3156
+  }
+ ],
+ "breakage": {
+  "dependency": "org.slf4j:slf4j-api",
+  "group_id": "org.slf4j",
+  "artifact_id": "slf4j-api",
+  "old_version": "1.7.36",
+  "new_version": "2.0.2",
+  "failing_test_classes": [
+   "org.simplify4u.plugins.sign.SignMojoTest",
+   "org.simplify4u.plugins.sign.utils.EnvironmentTest"
+  ],
+  "exception_types": [
+   "java.lang.ClassCastException"
+  ],
+  "error_lines": [
+   "java.lang.ClassCastException: class org.slf4j.helpers.NOPLogger cannot be cast to class org.simplify4u.slf4jmock.ProxyMock (org.slf4j.helpers.NOPLogger and org.simplify4u.slf4jmock.ProxyMock are in unnamed module of loader 'app')"
+  ],
+  "project_frames": [],
+  "slf4j_console": [
+   "SLF4J: No SLF4J providers were found.",
+   "SLF4J: Defaulting to no-operation (NOP) logger implementation",
+   "SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.",
+   "SLF4J: Class path contains SLF4J bindings targeting slf4j-api versions 1.7.x or earlier.",
+   "SLF4J: Ignoring binding found at [jar:file:/root/.m2/repository/org/simplify4u/slf4j-mock/2.2.0/slf4j-mock-2.2.0.jar!/org/slf4j/impl/StaticLoggerBinder.class]",
+   "SLF4J: See https://www.slf4j.org/codes.html#ignoredBindings for an explanation."
+  ]
+ },
+ "attempts": [
+  {
+   "attempt": 1,
+   "prompt_chars": 31265,
+   "llm": {
+    "stop_reason": "end_turn",
+    "refusal": null,
+    "model_requested": "claude-haiku-5-5",
+    "model_served": "claude-haiku-5-5",
+    "effort": "high",
+    "usage": {
+     "input_tokens": 10619,
+     "output_tokens": 1308,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 649
+    },
+    "request_id": "req_011CiGTnUdXrHJZzcrmFxFzo"
+   },
+   "edits_tests": false,
+   "edits_build": true,
+   "files": [
+    "pom.xml"
+   ],
+   "verdict": "NOT_REPAIRED",
+   "failed_checks": [
+    "APPLIES",
+    "BUILD",
+    "TARGET_FIXED",
+    "NO_REGRESSION"
+   ],
+   "patch": "pipeline\\runs\\main_haiku55__C__t3\\patches\\case5_attempt1.patch",
+   "harness_result": "harness/runs/main_haiku55__C__t3__attempt1/case5.json",
+   "flaky": false
+  },
+  {
+   "attempt": 2,
+   "prompt_chars": 31759,
+   "llm": {
+    "stop_reason": "end_turn",
+    "refusal": null,
+    "model_requested": "claude-haiku-5-5",
+    "model_served": "claude-haiku-5-5",
+    "effort": "high",
+    "usage": {
+     "input_tokens": 10818,
+     "output_tokens": 3557,
+     "cache_read_input_tokens": 649,
+     "cache_creation_input_tokens": 0
+    },
+    "request_id": "req_011CiGTnzcaXofaq8gDx4T4F"
+   },
+   "edits_tests": false,
+   "edits_build": true,
+   "files": [
+    "pom.xml"
+   ],
+   "verdict": "NOT_REPAIRED",
+   "failed_checks": [
+    "BUILD",
+    "TARGET_FIXED",
+    "NO_REGRESSION"
+   ],
+   "patch": "pipeline\\runs\\main_haiku55__C__t3\\patches\\case5_attempt2.patch",
+   "harness_result": "harness/runs/main_haiku55__C__t3__attempt2/case5.json",
+   "flaky": false
+  },
+  {
+   "attempt": 3,
+   "prompt_chars": 35869,
+   "llm": {
+    "stop_reason": "end_turn",
+    "refusal": null,
+    "model_requested": "claude-haiku-5-5",
+    "model_served": "claude-haiku-5-5",
+    "effort": "high",
+    "usage": {
+     "input_tokens": 12983,
+     "output_tokens": 4160,
+     "cache_read_input_tokens": 649,
+     "cache_creation_input_tokens": 0
+    },
+    "request_id": "req_011CiGTzPEfoj1PYCju6ev9s"
+   },
+   "verdict": "FILE_REQUEST",
+   "requested": [
+    "src/main/java/org/simplify4u/plugins/sign/SignMojo.java",
+    "src/main/java/org/simplify4u/plugins/sign/utils/Environment.java"
+   ],
+   "served": [
+    "src/main/java/org/simplify4u/plugins/sign/SignMojo.java",
+    "src/main/java/org/simplify4u/plugins/sign/utils/Environment.java"
+   ],
+   "refused": []
+  },
+  {
+   "attempt": 4,
+   "prompt_chars": 47854,
+   "llm": {
+    "stop_reason": "end_turn",
+    "refusal": null,
+    "model_requested": "claude-haiku-5-5",
+    "model_served": "claude-haiku-5-5",
+    "effort": "high",
+    "usage": {
+     "input_tokens": 17677,
+     "output_tokens": 2379,
+     "cache_read_input_tokens": 649,
+     "cache_creation_input_tokens": 0
+    },
+    "request_id": "req_011CiGU1nTCqjG3MJFkLr9cB"
+   },
+   "edits_tests": false,
+   "edits_build": true,
+   "files": [
+    "pom.xml"
+   ],
+   "verdict": "NOT_REPAIRED",
+   "failed_checks": [
+    "BUILD",
+    "TARGET_FIXED",
+    "NO_REGRESSION"
+   ],
+   "patch": "pipeline\\runs\\main_haiku55__C__t3\\patches\\case5_attempt4.patch",
+   "harness_result": "harness/runs/main_haiku55__C__t3__attempt4/case5.json",
+   "flaky": false
+  },
+  {
+   "attempt": 5,
+   "prompt_chars": 47854,
+   "llm": {
+    "stop_reason": "end_turn",
+    "refusal": null,
+    "model_requested": "claude-haiku-5-5",
+    "model_served": "claude-haiku-5-5",
+    "effort": "high",
+    "usage": {
+     "input_tokens": 17677,
+     "output_tokens": 1208,
+     "cache_read_input_tokens": 649,
+     "cache_creation_input_tokens": 0
+    },
+    "request_id": "req_011CiGUDx1m4qMwpxnYF6dBV"
+   },
+   "edits_tests": false,
+   "edits_build": true,
+   "files": [
+    "pom.xml"
+   ],
+   "verdict": "NOT_REPAIRED",
+   "failed_checks": [
+    "BUILD",
+    "TARGET_FIXED",
+    "NO_REGRESSION"
+   ],
+   "patch": "pipeline\\runs\\main_haiku55__C__t3\\patches\\case5_attempt5.patch",
+   "harness_result": "harness/runs/main_haiku55__C__t3__attempt5/case5.json",
+   "flaky": false
+  }
+ ],
+ "final_verdict": "NOT_REPAIRED",
+ "attempts_used": 5,
+ "file_requests_used": 1
+}

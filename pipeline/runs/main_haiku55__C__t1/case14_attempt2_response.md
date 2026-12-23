@@ -1,0 +1,1 @@
+READ_FILE: src/core/model/src/main/java/it/geosolutions/geostore/core/model/StoredData.java
