@@ -1,0 +1,100 @@
+{
+ "case": 113,
+ "label": "main_haiku55__C__t1",
+ "condition": "no_rag",
+ "level": "L2",
+ "k": 3,
+ "include_researcher_written": true,
+ "scorer": "rrf",
+ "gate": {
+  "min_cosine": 0.5,
+  "min_bm25": 50.0
+ },
+ "kb_sha256": "1324fe90a511ed2e5f1e2fa66945f2f15b78095a69f5ee5e1ab2bbcbed518c00",
+ "preset": "C",
+ "agentic": true,
+ "max_attempts": 5,
+ "strict_guards": false,
+ "provider": "claude",
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "thinking": null,
+ "date": "2026-12-24",
+ "retrieved": [],
+ "context_files": [
+  {
+   "path": "pom.xml",
+   "kind": "build file (declares the updated dependency)",
+   "chars": 9008
+  },
+  {
+   "path": "gax/src/test/java/com/google/api/gax/tracing/OpencensusTracerFactoryTest.java",
+   "kind": "failing test",
+   "chars": 5839
+  },
+  {
+   "path": "gax/src/test/java/com/google/api/gax/tracing/OpencensusTracerTest.java",
+   "kind": "failing test",
+   "chars": 14446
+  }
+ ],
+ "breakage": {
+  "dependency": "org.mockito:mockito-core",
+  "group_id": "org.mockito",
+  "artifact_id": "mockito-core",
+  "old_version": "4.11.0",
+  "new_version": "5.1.0",
+  "failing_test_classes": [
+   "com.google.api.gax.tracing.OpencensusTracerFactoryTest",
+   "com.google.api.gax.tracing.OpencensusTracerTest"
+  ],
+  "exception_types": [],
+  "error_lines": [],
+  "project_frames": [
+   {
+    "cls": "com.google.api.gax.tracing.OpencensusTracerFactoryTest",
+    "file": "OpencensusTracerFactoryTest.java",
+    "line": 106
+   },
+   {
+    "cls": "com.google.api.gax.tracing.OpencensusTracerTest",
+    "file": "OpencensusTracerTest.java",
+    "line": 158
+   }
+  ],
+  "slf4j_console": []
+ },
+ "attempts": [
+  {
+   "attempt": 1,
+   "prompt_chars": 32292,
+   "llm": {
+    "stop_reason": "end_turn",
+    "refusal": null,
+    "model_requested": "claude-haiku-5-5",
+    "model_served": "claude-haiku-5-5",
+    "effort": "high",
+    "usage": {
+     "input_tokens": 12896,
+     "output_tokens": 3631,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 649
+    },
+    "request_id": "req_011CiLNihbDK7kd97eBKgdXM"
+   },
+   "edits_tests": true,
+   "edits_build": false,
+   "files": [
+    "gax/src/test/resources/mockito-extensions/org.mockito.plugins.MockMaker"
+   ],
+   "verdict": "REPAIRED",
+   "failed_checks": [],
+   "patch": "pipeline\\runs\\main_haiku55__C__t1\\patches\\case113_attempt1.patch",
+   "harness_result": "harness/runs/main_haiku55__C__t1__attempt1/case113.json",
+   "flaky": false
+  }
+ ],
+ "final_verdict": "REPAIRED",
+ "attempts_used": 1,
+ "file_requests_used": 0
+}
