@@ -1,0 +1,106 @@
+{
+ "case": 31,
+ "label": "mcp_demo_case31_20261224_161838",
+ "mode": "BENCHMARK_EVAL",
+ "condition": "D",
+ "level": "L2",
+ "include_researcher_written": true,
+ "scorer": "rrf",
+ "kb_sha256": "1324fe90a511ed2e5f1e2fa66945f2f15b78095a69f5ee5e1ab2bbcbed518c00",
+ "date": "2026-12-24",
+ "retrieved": [
+  {
+   "case": 184,
+   "kb_id": "BUMP-BEH-184",
+   "mechanism": "SLF4J2_IGNORES_LEGACY_BINDING",
+   "fix_author": "developer",
+   "score": 0.01599,
+   "cosine": 0.9547,
+   "lexical": 37.5
+  },
+  {
+   "case": 2,
+   "kb_id": "BUMP-BEH-002",
+   "mechanism": "SLF4J2_IGNORES_LEGACY_BINDING",
+   "fix_author": "developer",
+   "score": 0.015788,
+   "cosine": 0.8871,
+   "lexical": 44.075
+  },
+  {
+   "case": 144,
+   "kb_id": "BUMP-BEH-144",
+   "mechanism": "SLF4J2_IGNORES_LEGACY_BINDING",
+   "fix_author": "researcher-written (Claude); NOT a reference answer",
+   "score": 0.01389,
+   "cosine": 0.7921,
+   "lexical": 32.552
+  }
+ ],
+ "tool_events": [
+  {
+   "ts": "2026-12-24T11:43:37.526019+00:00",
+   "tool": "get_breakage_context",
+   "context_files": 13
+  },
+  {
+   "ts": "2026-12-24T11:43:39.331259+00:00",
+   "tool": "get_breakage_context",
+   "context_files": 0
+  },
+  {
+   "ts": "2026-12-24T11:43:58.068125+00:00",
+   "tool": "search_kb",
+   "hit_cases": [
+    184,
+    2,
+    144
+   ]
+  },
+  {
+   "ts": "2026-12-24T11:44:01.634345+00:00",
+   "tool": "repo_search",
+   "pattern": "logback|slf4j",
+   "hits": 10
+  },
+  {
+   "ts": "2026-12-24T11:44:01.867792+00:00",
+   "tool": "repo_read_file",
+   "path": "pom.xml",
+   "lines": [
+    1,
+    250
+   ]
+  },
+  {
+   "ts": "2026-12-24T11:44:05.481791+00:00",
+   "tool": "repo_read_file",
+   "path": "pom.xml",
+   "lines": [
+    265,
+    300
+   ]
+  },
+  {
+   "ts": "2026-12-24T11:44:08.098479+00:00",
+   "tool": "repo_search",
+   "pattern": "ch\\.qos\\.logback",
+   "hits": 2
+  }
+ ],
+ "attempts": [
+  {
+   "attempt": 1,
+   "verdict": "REPAIRED",
+   "ref": 1.0,
+   "failed_checks": [],
+   "flaky": false,
+   "patch": "pipeline\\runs\\mcp_demo_case31_20261224_161838\\patches\\case31_attempt1.patch",
+   "log": "harness\\runs\\case31-attempt1-logback-1.3.4__attempt1\\case31.log",
+   "seconds": 105
+  }
+ ],
+ "attempts_used": 1,
+ "best_ref": 1.0,
+ "final_verdict": "REPAIRED"
+}

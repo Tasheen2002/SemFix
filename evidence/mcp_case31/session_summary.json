@@ -1,0 +1,45 @@
+{
+  "case": 31,
+  "condition": "D",
+  "leakage_level": "L2",
+  "environment": "Windows; Claude Code CLI 2.1.332; SemFix MCP over stdio; Docker/Maven",
+  "model": "claude-haiku-5-5",
+  "server": "semfix",
+  "tools_available": [
+    "mcp__semfix__check_patch_applies",
+    "mcp__semfix__evaluate_patch",
+    "mcp__semfix__get_breakage_context",
+    "mcp__semfix__kb_status",
+    "mcp__semfix__repo_list_files",
+    "mcp__semfix__repo_read_file",
+    "mcp__semfix__repo_search",
+    "mcp__semfix__search_kb"
+  ],
+  "tool_calls": [
+    "mcp__semfix__get_breakage_context",
+    "mcp__semfix__get_breakage_context",
+    "mcp__semfix__search_kb",
+    "mcp__semfix__repo_search",
+    "mcp__semfix__repo_read_file",
+    "mcp__semfix__repo_read_file",
+    "mcp__semfix__repo_search",
+    "mcp__semfix__check_patch_applies",
+    "mcp__semfix__evaluate_patch"
+  ],
+  "retrieved_cases": [
+    184,
+    2,
+    144
+  ],
+  "patch_attempts": 1,
+  "checker_verdict": "REPAIRED",
+  "checker_checks": {
+    "APPLIES": true,
+    "BUILD": true,
+    "TARGET_FIXED": true,
+    "NO_REGRESSION": true,
+    "UPDATE_KEPT": true
+  },
+  "record": "pipeline/runs/mcp_demo_case31_20261224_161838/case31.json",
+  "checker_log": "harness/runs/case31-attempt1-logback-1.3.4__attempt1/case31.log"
+}
