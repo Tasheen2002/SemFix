@@ -19,3 +19,11 @@ At completion, verify 56 unique cases, 672 unique planned trial keys, a single s
 ## Scheduling change under the 24-hour deadline
 
 Batch 1 stopped after 90 of 96 trials. Case 15 had six completed trials and six pending trials when the researcher requested that Batch 2 go ahead. Case 15 is the ARM-only case, and each check runs under emulation on the current host. Its trial results remain in the shared ledger, and its six missing outcomes remain pending. The case cannot enter a complete-case comparison until all 12 trials are available. Report it separately if the experiment ends before then, with the reason it was deferred and the number of complete cases analyzed.
+
+## One-trial evaluation under the reporting deadline
+
+After Batch 4, the main ledger contained 378 of 672 planned trials, with 31 cases eligible for the three-trial paired comparison. To evaluate more cases before the reporting deadline, start a separate run, `main_haiku55_deadline_one_trial`, for the 24 cases originally scheduled in Batches 5–7. Process them in the same case order, using one trial per condition and completing all four conditions for a case before moving on. The new run has 96 planned trial slots. It uses the same Haiku model, effort, knowledge base, retrieval rules, attempt limits, checker, and additional behavior tests.
+
+Report this as a secondary, single-trial comparison. Include a case in that comparison once all four conditions have usable first-trial outcomes. When including earlier cases, use their first trial under each condition by the same rule. Report the case count and cut-off for both comparisons, and preserve their separate ledgers. The single-trial results do not fill the missing trial slots in the original three-trial protocol.
+
+The researcher then chose to resume the original three-trial protocol. The separate run stopped on 24 December 2026 with seven definite results, including all four conditions for Case 117 and three conditions for Case 132. Continue the original `main_haiku55` run from Batch 5 and keep those seven observations in the separate ledger. Account for the separate run's recorded API spend when applying the shared budget cap.
