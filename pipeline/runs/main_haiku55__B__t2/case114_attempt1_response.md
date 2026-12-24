@@ -1,0 +1,7 @@
+I can't produce a patch that will apply cleanly. The two errors point to the H2 2.x DDL and mapping, but the files that define them aren't in the context.
+
+**Likely cause:** H2 2.x caps `VARCHAR` precision at 1,048,576, while H2 1.3.175 accepted larger values. The `Precision ("10000000") must be between "1" and "1048576"` error means a column is being created as `VARCHAR(10000000)`. This most likely comes from a `@Column(length = 10000000)` on the stored-data entity, or from a matching `hbm.xml` or DDL mapping. The `Table "GS_STORED_DATA" not found` error is probably a knock-on effect: the `CREATE TABLE` for that table failed, so later statements referencing it fail too.
+
+**Fix that should work:** Map the large payload column as a LOB (for example `@Lob` with a `CLOB` or `BLOB` type, or Hibernate's `clob` type) instead of a `VARCHAR` with a length above 1,048,576. Alternatively, lower the declared length to 1,048,576 or less if the data fits.
+
+**What I need to write the diff:** The entity class that maps `GS_STORED_DATA` (probably under `src/core/persistence/src/main/java`), and `src/test/resources/hibernate.cfg.xml` (or the Spring test context) if it configures the H2 dialect or DDL. With those, I can produce a diff whose context lines match the files exactly.
