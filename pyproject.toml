@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "semfix-mcp"
+version = "0.1.0"
+description = "Leakage-safe Agent MCP server for the SemFix Java behavioral breakage knowledge base and repair pipeline."
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=1.2.0",
+    "numpy",
+    "scipy",
+    "pandas",
+    "statsmodels",
+    "matplotlib",
+    "scikit-learn",
+    "sentence-transformers",
+    "anthropic",
+    "pytest",
+]
+
+[project.scripts]
+semfix-mcp = "semfix_mcp.server:main"
+
+[tool.setuptools.packages.find]
+include = ["semfix_core*", "semfix_mcp*"]
