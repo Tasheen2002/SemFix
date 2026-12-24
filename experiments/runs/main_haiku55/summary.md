@@ -2,29 +2,29 @@
 
 | Condition | Cases | Trials | BSR majority | Verified BSR | BSR any | BSR mean | REF | Hidden failed/checked | Attempts | Tokens in/out/think | Cost |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| A | 29 | 87 | 48.3% | 48.3% | 79.3% | 54.0% | 0.54 | 2/3 | 1.00 | 1308522/321682/0 | $0.29 |
-| B | 29 | 87 | 62.1% | 58.6% | 62.1% | 54.0% | 0.54 | 4/6 | 1.00 | 1407201/273280/0 | $0.27 |
-| C | 28 | 84 | 85.7% | 78.6% | 85.7% | 82.1% | 0.82 | 9/12 | 2.39 | 3194364/771316/0 | $0.70 |
-| D | 29 | 87 | 69.0% | 62.1% | 86.2% | 73.6% | 0.74 | 9/12 | 2.37 | 3631435/902140/0 | $0.80 |
+| A | 31 | 93 | 48.4% | 48.4% | 77.4% | 53.8% | 0.54 | 2/3 | 1.00 | 1393095/349291/0 | $0.31 |
+| B | 31 | 93 | 61.3% | 58.1% | 61.3% | 53.8% | 0.54 | 4/6 | 1.00 | 1493136/288269/0 | $0.29 |
+| C | 31 | 93 | 87.1% | 77.4% | 87.1% | 83.9% | 0.84 | 12/15 | 2.33 | 3441972/815706/0 | $0.74 |
+| D | 31 | 93 | 71.0% | 61.3% | 87.1% | 75.3% | 0.75 | 12/15 | 2.32 | 3786324/917083/0 | $0.83 |
 
-Cochran's Q over A, B, C, D (28 cases): Q = 19.308, df = 3, p = 0.0002
+Cochran's Q over A, B, C, D (31 cases): Q = 21.419, df = 3, p = 0.0001
 
 | Pair | b | c | BSR diff | p McNemar (Holm) | REF diff | p Wilcoxon (Holm) | r |
 |---|---|---|---|---|---|---|---|
-| B vs A | 5 | 1 | +14.3% | 0.2188 (0.4375) | +0.00 | 0.9425 (0.9425) | +0.02 |
-| C vs A | 11 | 0 | +39.3% | 0.0010 (0.0049) | +0.30 | 0.0006 (0.0028) | +1.00 |
-| D vs B | 2 | 0 | +7.1% | 0.5000 (0.5000) | +0.20 | 0.0008 (0.0031) | +1.00 |
-| D vs C | 0 | 5 | -17.9% | 0.0625 (0.2500) | -0.10 | 0.0384 (0.0769) | -1.00 |
-| D vs A | 7 | 1 | +21.4% | 0.0703 (0.2500) | +0.20 | 0.0040 (0.0119) | +0.97 |
+| B vs A | 5 | 1 | +12.9% | 0.2188 (0.4375) | +0.00 | 0.9425 (0.9425) | +0.02 |
+| C vs A | 12 | 0 | +38.7% | 0.0005 (0.0024) | +0.30 | 0.0004 (0.0019) | +1.00 |
+| D vs B | 3 | 0 | +9.7% | 0.2500 (0.4375) | +0.22 | 0.0005 (0.0021) | +1.00 |
+| D vs C | 0 | 5 | -16.1% | 0.0625 (0.1875) | -0.09 | 0.0384 (0.0769) | -1.00 |
+| D vs A | 8 | 1 | +22.6% | 0.0391 (0.1562) | +0.22 | 0.0026 (0.0078) | +0.97 |
 
 ## By mechanism (BSR majority)
 
 | Mechanism | A | B | C | D |
 |---|---|---|---|---|
 | DROPWIZARD_SENTRY_CONFIG | 3/3 | 3/3 | 3/3 | 3/3 |
-| H2_VARCHAR_LIMIT | 0/1 | 0/1 | 1/1 | 1/1 |
-| MOCKITO5_INLINE_DEFAULT | 3/4 | 4/4 | 3/3 | 4/4 |
+| H2_VARCHAR_LIMIT | 0/2 | 0/2 | 2/2 | 2/2 |
+| MOCKITO5_INLINE_DEFAULT | 4/5 | 5/5 | 5/5 | 5/5 |
 | SINGLETON | 0/4 | 3/4 | 3/4 | 3/4 |
 | SLF4J2_IGNORES_LEGACY_BINDING | 8/17 | 8/17 | 14/17 | 9/17 |
 
-**Notes:** Completed 358 of 672 planned trials; 314 outstanding; 1 infrastructure or unfinished trial(s) excluded from repair outcomes; 3 case(s) lack some condition or planned trial and are left out of the paired tests; Total estimated API cost at configured rates, including interrupted and superseded trials: $2.1487
+**Notes:** Completed 378 of 672 planned trials; 294 outstanding; 1 case(s) lack some condition or planned trial and are left out of the paired tests; Total estimated API cost at configured rates, including interrupted and superseded trials: $2.2304
