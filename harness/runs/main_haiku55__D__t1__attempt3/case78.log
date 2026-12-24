@@ -1,0 +1,29 @@
+=== GIT APPLY CHECK ===
+Checking patch pom.xml...
+error: while searching for:
+    <dependency>
+      <groupId>uk.org.lidalia</groupId>
+      <artifactId>slf4j-test</artifactId>
+      <version>1.2.0</version>
+      <scope>test</scope>
+    </dependency>
+
+error: patch failed: pom.xml:313
+error: pom.xml: patch does not apply
+Checking patch src/test/java/com/github/searls/jasmine/format/JasmineResultLoggerTest.java...
+error: while searching for:
+import com.github.searls.jasmine.model.JasmineResult;
+import org.assertj.core.api.Assertions;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import uk.org.lidalia.slf4jtest.LoggingEvent;
+import uk.org.lidalia.slf4jtest.TestLogger;
+import uk.org.lidalia.slf4jtest.TestLoggerFactory;
+
+error: patch failed: src/test/java/com/github/searls/jasmine/format/JasmineResultLoggerTest.java:22
+error: src/test/java/com/github/searls/jasmine/format/JasmineResultLoggerTest.java: patch does not apply
+APPLY_FAILED

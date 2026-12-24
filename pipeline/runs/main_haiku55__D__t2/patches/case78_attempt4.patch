@@ -1,0 +1,28 @@
+diff --git a/pom.xml b/pom.xml
+--- a/pom.xml
++++ b/pom.xml
+@@ -316,7 +316,7 @@
+     <!-- Plugin test deps -->
+     <dependency>
+-      <groupId>uk.org.lidalia</groupId>
+-      <artifactId>slf4j-test</artifactId>
+-      <version>1.2.0</version>
++      <groupId>io.github.valfirst.slf4j-test</groupId>
++      <artifactId>slf4j-test</artifactId>
++      <version>3.0.0</version>
+       <scope>test</scope>
+     </dependency>
+diff --git a/src/test/java/com/github/searls/jasmine/format/JasmineResultLoggerTest.java b/src/test/java/com/github/searls/jasmine/format/JasmineResultLoggerTest.java
+--- a/src/test/java/com/github/searls/jasmine/format/JasmineResultLoggerTest.java
++++ b/src/test/java/com/github/searls/jasmine/format/JasmineResultLoggerTest.java
+@@ -27,5 +27,5 @@
+ import org.mockito.Mock;
+ import org.mockito.junit.jupiter.MockitoExtension;
+-import uk.org.lidalia.slf4jtest.LoggingEvent;
+-import uk.org.lidalia.slf4jtest.TestLogger;
+-import uk.org.lidalia.slf4jtest.TestLoggerFactory;
++import io.github.valfirst.slf4jtest.LoggingEvent;
++import io.github.valfirst.slf4jtest.TestLogger;
++import io.github.valfirst.slf4jtest.TestLoggerFactory;
+ 
+ import javax.annotation.Nullable;

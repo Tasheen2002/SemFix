@@ -1,0 +1,10 @@
+diff --git a/core/src/main/java/com/pholser/junit/quickcheck/internal/generator/CompositeGenerator.java b/core/src/main/java/com/pholser/junit/quickcheck/internal/generator/CompositeGenerator.java
+--- a/core/src/main/java/com/pholser/junit/quickcheck/internal/generator/CompositeGenerator.java
++++ b/core/src/main/java/com/pholser/junit/quickcheck/internal/generator/CompositeGenerator.java
+@@ -74,5 +74,5 @@
+ 
+         Generator<?> choice = Items.chooseWeighted(shrinkers, random);
+-        return new ArrayList<>(choice.shrink(random, larger));
++        return new ArrayList<>(choice.doShrink(random, larger));
+     }
+ 

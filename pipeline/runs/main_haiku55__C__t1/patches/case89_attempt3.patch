@@ -1,0 +1,17 @@
+diff --git a/core/src/test/resources/mockito-extensions/org.mockito.plugins.MockMaker b/core/src/test/resources/mockito-extensions/org.mockito.plugins.MockMaker
+new file mode 100644
+--- /dev/null
++++ b/core/src/test/resources/mockito-extensions/org.mockito.plugins.MockMaker
+@@ -0,0 +1 @@
++mock-maker-subclass
+diff --git a/core/src/main/java/com/pholser/junit/quickcheck/internal/generator/CompositeGenerator.java b/core/src/main/java/com/pholser/junit/quickcheck/internal/generator/CompositeGenerator.java
+--- a/core/src/main/java/com/pholser/junit/quickcheck/internal/generator/CompositeGenerator.java
++++ b/core/src/main/java/com/pholser/junit/quickcheck/internal/generator/CompositeGenerator.java
+@@ -75,4 +75,6 @@
+ 
+         Generator<?> choice = Items.chooseWeighted(shrinkers, random);
+-        return new ArrayList<>(choice.shrink(random, larger));
++        @SuppressWarnings("unchecked")
++        Generator<Object> typed = (Generator<Object>) choice;
++        return new ArrayList<>(typed.shrink(random, larger));
+     }

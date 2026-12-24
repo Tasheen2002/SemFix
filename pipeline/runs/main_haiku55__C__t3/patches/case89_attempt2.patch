@@ -1,0 +1,15 @@
+diff --git a/core/src/main/java/com/pholser/junit/quickcheck/internal/generator/CompositeGenerator.java b/core/src/main/java/com/pholser/junit/quickcheck/internal/generator/CompositeGenerator.java
+--- a/core/src/main/java/com/pholser/junit/quickcheck/internal/generator/CompositeGenerator.java
++++ b/core/src/main/java/com/pholser/junit/quickcheck/internal/generator/CompositeGenerator.java
+@@ -60,7 +60,8 @@
+         List<Weighted<Generator<?>>> shrinkers =
+             composed.stream()
+                 .filter(w -> w.item.canShrink(larger))
+                 .collect(toList());
+ 
+-        Generator<?> choice = Items.chooseWeighted(shrinkers, random);
+-        return new ArrayList<>(choice.shrink(random, larger));
++        Generator<Object> choice =
++            (Generator<Object>) Items.chooseWeighted(shrinkers, random);
++        return new ArrayList<>(choice.doShrink(random, larger));
+     }

@@ -1,0 +1,14 @@
+=== GIT APPLY CHECK ===
+Checking patch core/src/main/java/com/pholser/junit/quickcheck/internal/generator/CompositeGenerator.java...
+error: while searching for:
+        List<Weighted<Generator<?>>> shrinkers =
+            composed.stream()
+                .filter(w -> w.item.canShrink(larger))
+                .collect(toList());
+
+        Generator<?> choice = Items.chooseWeighted(shrinkers, random);
+        return new ArrayList<>(choice.shrink(random, larger));
+
+error: patch failed: core/src/main/java/com/pholser/junit/quickcheck/internal/generator/CompositeGenerator.java:60
+error: core/src/main/java/com/pholser/junit/quickcheck/internal/generator/CompositeGenerator.java: patch does not apply
+APPLY_FAILED
