@@ -1,0 +1,135 @@
+{
+ "case": 56,
+ "label": "main_haiku55__B__t2",
+ "condition": "rag",
+ "level": "L2",
+ "k": 3,
+ "include_researcher_written": true,
+ "scorer": "rrf",
+ "gate": {
+  "min_cosine": 0.5,
+  "min_bm25": 50.0
+ },
+ "kb_sha256": "1324fe90a511ed2e5f1e2fa66945f2f15b78095a69f5ee5e1ab2bbcbed518c00",
+ "preset": "B",
+ "agentic": false,
+ "max_attempts": 1,
+ "strict_guards": false,
+ "provider": "claude",
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "thinking": null,
+ "date": "2026-12-24",
+ "retrieved": [
+  {
+   "case": 5,
+   "mechanism": "SLF4J2_IGNORES_LEGACY_BINDING",
+   "fix_author": "researcher-written (Claude); NOT a reference answer",
+   "score": 0.015724
+  },
+  {
+   "case": 151,
+   "mechanism": "SLF4J2_IGNORES_LEGACY_BINDING",
+   "fix_author": "researcher-written (Claude); NOT a reference answer",
+   "score": 0.014452
+  },
+  {
+   "case": 184,
+   "mechanism": "SLF4J2_IGNORES_LEGACY_BINDING",
+   "fix_author": "developer",
+   "score": 0.014101
+  }
+ ],
+ "context_files": [
+  {
+   "path": "pom.xml",
+   "kind": "build file (declares the updated dependency)",
+   "chars": 9928
+  },
+  {
+   "path": "src/test/java/com/github/searls/jasmine/format/JasmineResultLoggerTest.java",
+   "kind": "failing test",
+   "chars": 2846
+  }
+ ],
+ "breakage": {
+  "dependency": "org.slf4j:slf4j-api",
+  "group_id": "org.slf4j",
+  "artifact_id": "slf4j-api",
+  "old_version": "1.7.32",
+  "new_version": "2.0.1",
+  "failing_test_classes": [
+   "com.github.searls.jasmine.format.JasmineResultLoggerTest"
+  ],
+  "exception_types": [
+   "java.lang.AssertionError"
+  ],
+  "error_lines": [
+   "java.lang.AssertionError:"
+  ],
+  "project_frames": [
+   {
+    "cls": "com.github.searls.jasmine.format.JasmineResultLoggerTest",
+    "file": "JasmineResultLoggerTest.java",
+    "line": 91
+   },
+   {
+    "cls": "com.github.searls.jasmine.format.JasmineResultLoggerTest",
+    "file": "JasmineResultLoggerTest.java",
+    "line": 78
+   },
+   {
+    "cls": "com.github.searls.jasmine.format.JasmineResultLoggerTest",
+    "file": "JasmineResultLoggerTest.java",
+    "line": 68
+   }
+  ],
+  "slf4j_console": [
+   "SLF4J: No SLF4J providers were found.",
+   "SLF4J: Defaulting to no-operation (NOP) logger implementation",
+   "SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.",
+   "SLF4J: Class path contains SLF4J bindings targeting slf4j-api versions 1.7.x or earlier.",
+   "SLF4J: Ignoring binding found at [jar:file:/root/.m2/repository/uk/org/lidalia/slf4j-test/1.2.0/slf4j-test-1.2.0.jar!/org/slf4j/impl/StaticLoggerBinder.class]",
+   "SLF4J: See https://www.slf4j.org/codes.html#ignoredBindings for an explanation."
+  ]
+ },
+ "attempts": [
+  {
+   "attempt": 1,
+   "prompt_chars": 19687,
+   "llm": {
+    "stop_reason": "end_turn",
+    "refusal": null,
+    "model_requested": "claude-haiku-5-5",
+    "model_served": "claude-haiku-5-5",
+    "effort": "high",
+    "usage": {
+     "input_tokens": 7772,
+     "output_tokens": 12392,
+     "cache_read_input_tokens": 541,
+     "cache_creation_input_tokens": 0
+    },
+    "request_id": "req_011CiKyE9SjZwxN4F3eaVVUY"
+   },
+   "edits_tests": true,
+   "edits_build": true,
+   "files": [
+    "pom.xml",
+    "src/test/java/com/github/searls/jasmine/format/JasmineResultLoggerTest.java"
+   ],
+   "verdict": "NOT_REPAIRED",
+   "failed_checks": [
+    "APPLIES",
+    "BUILD",
+    "TARGET_FIXED",
+    "NO_REGRESSION"
+   ],
+   "patch": "pipeline\\runs\\main_haiku55__B__t2\\patches\\case56_attempt1.patch",
+   "harness_result": "harness/runs/main_haiku55__B__t2__attempt1/case56.json",
+   "flaky": false
+  }
+ ],
+ "final_verdict": "NOT_REPAIRED",
+ "attempts_used": 1,
+ "file_requests_used": 0
+}

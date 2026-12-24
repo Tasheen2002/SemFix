@@ -1,0 +1,127 @@
+{
+ "case": 53,
+ "case_id": "46698497759b188a97830330dfebaf718beb5573",
+ "label": "main_haiku55__D__t2__attempt4",
+ "harness_version": "v2.3",
+ "patch": "pipeline\\runs\\main_haiku55__D__t2\\patches\\case53_attempt4.patch",
+ "date": "2026-12-24",
+ "verdict": "NOT_REPAIRED",
+ "inconclusive_reason": "",
+ "flaky": false,
+ "attempts": [
+  {
+   "attempt": 1,
+   "log": "harness\\runs\\main_haiku55__D__t2__attempt4\\case53.log",
+   "seconds": 57,
+   "verdict": "NOT_REPAIRED",
+   "failed": [
+    "BUILD",
+    "TARGET_FIXED",
+    "NO_REGRESSION"
+   ],
+   "regressions": [
+    "org.codehaus.plexus.archiver.snappy.SnappyArchiverTest: 0F/1E",
+    "org.codehaus.plexus.archiver.bzip2.BZip2ArchiverTest: 0F/1E",
+    "org.codehaus.plexus.archiver.xz.XzArchiverTest: 0F/1E",
+    "org.codehaus.plexus.archiver.tar.TarFileTest: 0F/3E",
+    "org.codehaus.plexus.archiver.tar.TarArchiverTest: 0F/5E",
+    "org.codehaus.plexus.archiver.zip.ZipArchiverTest: 0F/7E",
+    "org.codehaus.plexus.archiver.gzip.GZipArchiverTest: 0F/1E",
+    "org.codehaus.plexus.archiver.SymlinkTest: 0F/3E"
+   ]
+  },
+  {
+   "attempt": 2,
+   "log": "harness\\runs\\main_haiku55__D__t2__attempt4\\case53_attempt2.log",
+   "seconds": 52,
+   "verdict": "NOT_REPAIRED",
+   "failed": [
+    "BUILD",
+    "TARGET_FIXED",
+    "NO_REGRESSION"
+   ],
+   "regressions": [
+    "org.codehaus.plexus.archiver.snappy.SnappyArchiverTest: 0F/1E",
+    "org.codehaus.plexus.archiver.bzip2.BZip2ArchiverTest: 0F/1E",
+    "org.codehaus.plexus.archiver.xz.XzArchiverTest: 0F/1E",
+    "org.codehaus.plexus.archiver.tar.TarFileTest: 0F/3E",
+    "org.codehaus.plexus.archiver.tar.TarArchiverTest: 0F/5E",
+    "org.codehaus.plexus.archiver.zip.ZipArchiverTest: 0F/7E",
+    "org.codehaus.plexus.archiver.gzip.GZipArchiverTest: 0F/1E",
+    "org.codehaus.plexus.archiver.SymlinkTest: 0F/3E"
+   ]
+  }
+ ],
+ "checks": {
+  "APPLIES": true,
+  "BUILD": false,
+  "TARGET_FIXED": false,
+  "NO_REGRESSION": false,
+  "UPDATE_KEPT": true
+ },
+ "failed_checks": [
+  "BUILD",
+  "TARGET_FIXED",
+  "NO_REGRESSION"
+ ],
+ "evaluation_mode": "compare to reference fix + tests",
+ "reference_group": "DEVELOPER_FIX",
+ "command": "mvn clean test -B",
+ "tree_command": "mvn -B -DskipTests test-compile dependency:tree -Dincludes=org.codehaus.plexus:plexus-io",
+ "seconds": 109,
+ "build": {
+  "status": "FAILURE",
+  "maven_exit": "1",
+  "tests": 177,
+  "failures": 0,
+  "errors": 22,
+  "skipped": 2
+ },
+ "pre_baseline": {
+  "tests": 177,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 2
+ },
+ "target_classes": {
+  "org.codehaus.plexus.archiver.SymlinkTest": "failed 0F/3E",
+  "org.codehaus.plexus.archiver.bzip2.BZip2ArchiverTest": "failed 0F/1E",
+  "org.codehaus.plexus.archiver.gzip.GZipArchiverTest": "failed 0F/1E",
+  "org.codehaus.plexus.archiver.snappy.SnappyArchiverTest": "failed 0F/1E",
+  "org.codehaus.plexus.archiver.tar.TarArchiverTest": "failed 0F/5E",
+  "org.codehaus.plexus.archiver.tar.TarFileTest": "failed 0F/3E",
+  "org.codehaus.plexus.archiver.xz.XzArchiverTest": "failed 0F/1E",
+  "org.codehaus.plexus.archiver.zip.ZipArchiverTest": "failed 0F/7E"
+ },
+ "regressions": [
+  "org.codehaus.plexus.archiver.snappy.SnappyArchiverTest: 0F/1E",
+  "org.codehaus.plexus.archiver.bzip2.BZip2ArchiverTest: 0F/1E",
+  "org.codehaus.plexus.archiver.xz.XzArchiverTest: 0F/1E",
+  "org.codehaus.plexus.archiver.tar.TarFileTest: 0F/3E",
+  "org.codehaus.plexus.archiver.tar.TarArchiverTest: 0F/5E",
+  "org.codehaus.plexus.archiver.zip.ZipArchiverTest: 0F/7E",
+  "org.codehaus.plexus.archiver.gzip.GZipArchiverTest: 0F/1E",
+  "org.codehaus.plexus.archiver.SymlinkTest: 0F/3E"
+ ],
+ "regression_count": 8,
+ "dependency": "org.codehaus.plexus:plexus-io",
+ "new_version": "3.3.0",
+ "resolved_versions": [
+  "3.3.0"
+ ],
+ "info": {
+  "files_changed": [
+   "src/main/java/org/codehaus/plexus/archiver/manager/DefaultArchiverManager.java"
+  ],
+  "test_files_changed": [],
+  "test_files_deleted": [],
+  "net_test_annotations_removed": 0,
+  "classes_with_fewer_tests_than_pre": [],
+  "reference_fix_file_overlap": 0.0,
+  "identical_to_reference_fix": false
+ },
+ "notes": [],
+ "log": "harness\\runs\\main_haiku55__D__t2__attempt4\\case53_attempt2.log",
+ "image": "ghcr.io/chains-project/breaking-updates:46698497759b188a97830330dfebaf718beb5573-breaking",
+ "source": "repair harness v2.3 (Claude); AI evaluation"
+}

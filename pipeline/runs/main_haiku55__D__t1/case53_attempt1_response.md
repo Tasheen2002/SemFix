@@ -1,0 +1,1 @@
+READ_FILE: src/test/resources/symlinks/src/symLinkToDirOnTheOutside

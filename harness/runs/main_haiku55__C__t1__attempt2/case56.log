@@ -1,0 +1,38 @@
+=== GIT APPLY CHECK ===
+Checking patch pom.xml...
+error: while searching for:
+    <dependency>
+      <groupId>uk.org.lidalia</groupId>
+      <artifactId>slf4j-test</artifactId>
+      <version>1.2.0</version>
+      <scope>test</scope>
+    </dependency>
+
+error: patch failed: pom.xml:331
+error: pom.xml: patch does not apply
+Checking patch src/test/java/com/github/searls/jasmine/format/JasmineResultLoggerTest.java...
+error: while searching for:
+  private static final Function<LoggingEvent, String> EVENT_MESSAGE_FUNCTION = new Function<LoggingEvent, String>() {
+    @Nullable
+    @Override
+    public String apply(@Nullable LoggingEvent loggingEvent) {
+      return loggingEvent != null ? loggingEvent.getMessage() : null;
+    }
+  };
+
+  private TestLogger logger = TestLoggerFactory.getTestLogger(JasmineResultLogger.class);
+
+  @Mock
+  private JasmineResult jasmineResult;
+
+  @InjectMocks
+  private JasmineResultLogger subject = new JasmineResultLogger();
+
+  @AfterEach
+  public void clearLoggers() {
+    TestLoggerFactory.clear();
+  }
+
+error: patch failed: src/test/java/com/github/searls/jasmine/format/JasmineResultLoggerTest.java:40
+error: src/test/java/com/github/searls/jasmine/format/JasmineResultLoggerTest.java: patch does not apply
+APPLY_FAILED

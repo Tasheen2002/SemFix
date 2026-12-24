@@ -1,0 +1,149 @@
+{
+ "case": 53,
+ "case_id": "46698497759b188a97830330dfebaf718beb5573",
+ "label": "main_haiku55__B__t2__attempt1",
+ "harness_version": "v2.3",
+ "patch": "pipeline\\runs\\main_haiku55__B__t2\\patches\\case53_attempt1.patch",
+ "date": "2026-12-24",
+ "verdict": "NOT_REPAIRED",
+ "inconclusive_reason": "",
+ "flaky": false,
+ "attempts": [
+  {
+   "attempt": 1,
+   "log": "harness\\runs\\main_haiku55__B__t2__attempt1\\case53.log",
+   "seconds": 0,
+   "verdict": "NOT_REPAIRED",
+   "failed": [
+    "APPLIES",
+    "BUILD",
+    "TARGET_FIXED",
+    "NO_REGRESSION"
+   ],
+   "regressions": [
+    "org.codehaus.plexus.archiver.AbstractArchiverTest: did not run",
+    "org.codehaus.plexus.archiver.DotDirectiveArchiveFinalizerTest: did not run",
+    "org.codehaus.plexus.archiver.snappy.SnappyArchiverTest: did not run",
+    "org.codehaus.plexus.archiver.rar.RarArchiverTest: did not run",
+    "org.codehaus.plexus.archiver.util.FilePermissionUtilsTest: did not run",
+    "org.codehaus.plexus.archiver.util.ArchiveEntryUtilsTest: did not run",
+    "org.codehaus.plexus.archiver.util.DefaultFileSetTest: did not run",
+    "org.codehaus.plexus.archiver.DuplicateFilesTest: did not run",
+    "org.codehaus.plexus.archiver.bzip2.BZip2ArchiverTest: did not run",
+    "org.codehaus.plexus.archiver.AbstractUnArchiverTest: did not run",
+    "org.codehaus.plexus.archiver.EmptyDirectoryTest: did not run",
+    "org.codehaus.plexus.archiver.xz.XzArchiverTest: did not run",
+    "org.codehaus.plexus.archiver.war.WarArchiverTest: did not run",
+    "org.codehaus.plexus.archiver.manager.ArchiverManagerTest: did not run",
+    "org.codehaus.plexus.archiver.tar.TarFileTest: did not run",
+    "org.codehaus.plexus.archiver.tar.TarRoundTripTest: did not run",
+    "org.codehaus.plexus.archiver.tar.TarUnArchiverTest: did not run",
+    "org.codehaus.plexus.archiver.tar.TarBZip2UnArchiverTest: did not run",
+    "org.codehaus.plexus.archiver.tar.TarSnappyUnArchiverTest: did not run",
+    "org.codehaus.plexus.archiver.tar.TarGZipUnArchiverTest: did not run"
+   ]
+  }
+ ],
+ "checks": {
+  "APPLIES": false,
+  "BUILD": false,
+  "TARGET_FIXED": false,
+  "NO_REGRESSION": false,
+  "UPDATE_KEPT": "UNKNOWN"
+ },
+ "failed_checks": [
+  "APPLIES",
+  "BUILD",
+  "TARGET_FIXED",
+  "NO_REGRESSION"
+ ],
+ "evaluation_mode": "compare to reference fix + tests",
+ "reference_group": "DEVELOPER_FIX",
+ "command": "mvn clean test -B",
+ "tree_command": "mvn -B -DskipTests test-compile dependency:tree -Dincludes=org.codehaus.plexus:plexus-io",
+ "seconds": 0,
+ "build": {
+  "status": "NONE",
+  "maven_exit": "",
+  "tests": 0,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+ },
+ "pre_baseline": {
+  "tests": 177,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 2
+ },
+ "target_classes": {
+  "org.codehaus.plexus.archiver.SymlinkTest": "did not run",
+  "org.codehaus.plexus.archiver.bzip2.BZip2ArchiverTest": "did not run",
+  "org.codehaus.plexus.archiver.gzip.GZipArchiverTest": "did not run",
+  "org.codehaus.plexus.archiver.snappy.SnappyArchiverTest": "did not run",
+  "org.codehaus.plexus.archiver.tar.TarArchiverTest": "did not run",
+  "org.codehaus.plexus.archiver.tar.TarFileTest": "did not run",
+  "org.codehaus.plexus.archiver.xz.XzArchiverTest": "did not run",
+  "org.codehaus.plexus.archiver.zip.ZipArchiverTest": "did not run"
+ },
+ "regressions": [
+  "org.codehaus.plexus.archiver.AbstractArchiverTest: did not run",
+  "org.codehaus.plexus.archiver.DotDirectiveArchiveFinalizerTest: did not run",
+  "org.codehaus.plexus.archiver.snappy.SnappyArchiverTest: did not run",
+  "org.codehaus.plexus.archiver.rar.RarArchiverTest: did not run",
+  "org.codehaus.plexus.archiver.util.FilePermissionUtilsTest: did not run",
+  "org.codehaus.plexus.archiver.util.ArchiveEntryUtilsTest: did not run",
+  "org.codehaus.plexus.archiver.util.DefaultFileSetTest: did not run",
+  "org.codehaus.plexus.archiver.DuplicateFilesTest: did not run",
+  "org.codehaus.plexus.archiver.bzip2.BZip2ArchiverTest: did not run",
+  "org.codehaus.plexus.archiver.AbstractUnArchiverTest: did not run",
+  "org.codehaus.plexus.archiver.EmptyDirectoryTest: did not run",
+  "org.codehaus.plexus.archiver.xz.XzArchiverTest: did not run",
+  "org.codehaus.plexus.archiver.war.WarArchiverTest: did not run",
+  "org.codehaus.plexus.archiver.manager.ArchiverManagerTest: did not run",
+  "org.codehaus.plexus.archiver.tar.TarFileTest: did not run",
+  "org.codehaus.plexus.archiver.tar.TarRoundTripTest: did not run",
+  "org.codehaus.plexus.archiver.tar.TarUnArchiverTest: did not run",
+  "org.codehaus.plexus.archiver.tar.TarBZip2UnArchiverTest: did not run",
+  "org.codehaus.plexus.archiver.tar.TarSnappyUnArchiverTest: did not run",
+  "org.codehaus.plexus.archiver.tar.TarGZipUnArchiverTest: did not run",
+  "org.codehaus.plexus.archiver.tar.TarArchiverTest: did not run",
+  "org.codehaus.plexus.archiver.tar.TarXzUnArchiverTest: did not run",
+  "org.codehaus.plexus.archiver.tar.TarFileAttributesTest: did not run",
+  "org.codehaus.plexus.archiver.jar.IndexTest: did not run",
+  "org.codehaus.plexus.archiver.jar.JarToolModularJarArchiverTest: did not run",
+  "org.codehaus.plexus.archiver.jar.DirectoryArchiverUnpackJarTest: did not run",
+  "org.codehaus.plexus.archiver.jar.ManifestTest: did not run",
+  "org.codehaus.plexus.archiver.jar.JarArchiverTest: did not run",
+  "org.codehaus.plexus.archiver.jar.JdkManifestFactoryTest: did not run",
+  "org.codehaus.plexus.archiver.zip.ZipUnArchiverTest: did not run",
+  "org.codehaus.plexus.archiver.zip.ZipArchiverTest: did not run",
+  "org.codehaus.plexus.archiver.zip.PlexusArchiverZipFileResourceCollectionTest: did not run",
+  "org.codehaus.plexus.archiver.zip.ConcurrentJarCreatorTest: did not run",
+  "org.codehaus.plexus.archiver.zip.PlexusIoZipFileResourceCollectionTest: did not run",
+  "org.codehaus.plexus.archiver.gzip.GZipArchiverTest: did not run",
+  "org.codehaus.plexus.archiver.sar.SarArchiverTest: did not run",
+  "org.codehaus.plexus.archiver.SymlinkTest: did not run"
+ ],
+ "regression_count": 37,
+ "dependency": "org.codehaus.plexus:plexus-io",
+ "new_version": "3.3.0",
+ "resolved_versions": [],
+ "info": {
+  "files_changed": [
+   "pom.xml"
+  ],
+  "test_files_changed": [],
+  "test_files_deleted": [],
+  "net_test_annotations_removed": 0,
+  "classes_with_fewer_tests_than_pre": [],
+  "reference_fix_file_overlap": 1.0,
+  "identical_to_reference_fix": false
+ },
+ "notes": [
+  "dependency:tree failed twice (plain and pinned 3.6.1); UPDATE_KEPT unknown"
+ ],
+ "log": "harness\\runs\\main_haiku55__B__t2__attempt1\\case53.log",
+ "image": "ghcr.io/chains-project/breaking-updates:46698497759b188a97830330dfebaf718beb5573-breaking",
+ "source": "repair harness v2.3 (Claude); AI evaluation"
+}

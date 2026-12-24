@@ -1,0 +1,15 @@
+diff --git a/src/main/java/org/geoserver/shell/ScriptCommands.java b/src/main/java/org/geoserver/shell/ScriptCommands.java
+--- a/src/main/java/org/geoserver/shell/ScriptCommands.java
++++ b/src/main/java/org/geoserver/shell/ScriptCommands.java
+@@ -297,4 +297,4 @@
+             JSONObject jsonObject = jsonArray.getJSONObject(i);
+-            builder.append(jsonObject.getString("id")).append(" ")
++            builder.append(jsonObject.get("id")).append(" ")
+                     .append(jsonObject.get("engine"))
+                     .append(OsUtils.LINE_SEPARATOR);
+@@ -313,4 +313,4 @@
+         StringBuilder builder = new StringBuilder();
+-        builder.append(jsonObject.getString("id")).append(" ")
++        builder.append(jsonObject.get("id")).append(" ")
+                 .append(jsonObject.get("engine"))
+                 .append(OsUtils.LINE_SEPARATOR);

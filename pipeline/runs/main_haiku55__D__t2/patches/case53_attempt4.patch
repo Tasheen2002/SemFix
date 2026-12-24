@@ -1,0 +1,12 @@
+diff --git a/src/main/java/org/codehaus/plexus/archiver/manager/DefaultArchiverManager.java b/src/main/java/org/codehaus/plexus/archiver/manager/DefaultArchiverManager.java
+--- a/src/main/java/org/codehaus/plexus/archiver/manager/DefaultArchiverManager.java
++++ b/src/main/java/org/codehaus/plexus/archiver/manager/DefaultArchiverManager.java
+@@ -86,7 +86,7 @@
+     {
+         try
+         {
+-            return (PlexusIoResourceCollection) container.lookup( PlexusIoResourceCollection.ROLE,
++            return (PlexusIoResourceCollection) container.lookup( PlexusIoResourceCollection.class.getName(),
+                                                                   resourceCollectionName );
+         }
+         catch ( ComponentLookupException e )

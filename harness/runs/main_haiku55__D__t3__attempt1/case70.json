@@ -1,0 +1,131 @@
+{
+ "case": 70,
+ "case_id": "57062474434f91f25595516ae8b759a53073a40f",
+ "label": "main_haiku55__D__t3__attempt1",
+ "harness_version": "v2.3",
+ "patch": "pipeline\\runs\\main_haiku55__D__t3\\patches\\case70_attempt1.patch",
+ "date": "2026-12-24",
+ "verdict": "NOT_REPAIRED",
+ "inconclusive_reason": "",
+ "flaky": false,
+ "attempts": [
+  {
+   "attempt": 1,
+   "log": "harness\\runs\\main_haiku55__D__t3__attempt1\\case70.log",
+   "seconds": 0,
+   "verdict": "NOT_REPAIRED",
+   "failed": [
+    "APPLIES",
+    "BUILD",
+    "TARGET_FIXED",
+    "NO_REGRESSION"
+   ],
+   "regressions": [
+    "org.geoserver.shell.GeoserverPromptProviderTest: did not run",
+    "org.geoserver.shell.GeoserverBannerProviderTest: did not run",
+    "org.geoserver.shell.NamespaceCommandsTest: did not run",
+    "org.geoserver.shell.CoverageStoreCommandsTest: did not run",
+    "org.geoserver.shell.DataStoreCommandsTest: did not run",
+    "org.geoserver.shell.LayerGroupCommandsTest: did not run",
+    "org.geoserver.shell.GeoWebCacheCommandsTest: did not run",
+    "org.geoserver.shell.GeoserverHistoryFileNameProviderTest: did not run",
+    "org.geoserver.shell.ShapefilesCommandsTest: did not run",
+    "org.geoserver.shell.JDOMUtilTest: did not run",
+    "org.geoserver.shell.ScriptCommandsTest: did not run",
+    "org.geoserver.shell.StyleCommandsTest: did not run",
+    "org.geoserver.shell.LayerCommandsTest: did not run",
+    "org.geoserver.shell.WmsStoreCommandsTest: did not run",
+    "org.geoserver.shell.FeatureTypeCommandsTest: did not run",
+    "org.geoserver.shell.URLUtilTest: did not run",
+    "org.geoserver.shell.CoverageCommandsTest: did not run",
+    "org.geoserver.shell.AboutCommandsTest: did not run",
+    "org.geoserver.shell.FontCommandsTest: did not run",
+    "org.geoserver.shell.OWSCommandsTest: did not run"
+   ]
+  }
+ ],
+ "checks": {
+  "APPLIES": false,
+  "BUILD": false,
+  "TARGET_FIXED": false,
+  "NO_REGRESSION": false,
+  "UPDATE_KEPT": "UNKNOWN"
+ },
+ "failed_checks": [
+  "APPLIES",
+  "BUILD",
+  "TARGET_FIXED",
+  "NO_REGRESSION"
+ ],
+ "evaluation_mode": "tests only (failing tests pass, nothing else breaks)",
+ "reference_group": "RESEARCHER_WRITTEN_ONLY",
+ "command": "mvn clean test -B",
+ "tree_command": "mvn -B -DskipTests test-compile dependency:tree -Dincludes=org.json:json",
+ "seconds": 0,
+ "build": {
+  "status": "NONE",
+  "maven_exit": "",
+  "tests": 0,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+ },
+ "pre_baseline": {
+  "tests": 205,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+ },
+ "target_classes": {
+  "org.geoserver.shell.ScriptCommandsTest": "did not run"
+ },
+ "regressions": [
+  "org.geoserver.shell.GeoserverPromptProviderTest: did not run",
+  "org.geoserver.shell.GeoserverBannerProviderTest: did not run",
+  "org.geoserver.shell.NamespaceCommandsTest: did not run",
+  "org.geoserver.shell.CoverageStoreCommandsTest: did not run",
+  "org.geoserver.shell.DataStoreCommandsTest: did not run",
+  "org.geoserver.shell.LayerGroupCommandsTest: did not run",
+  "org.geoserver.shell.GeoWebCacheCommandsTest: did not run",
+  "org.geoserver.shell.GeoserverHistoryFileNameProviderTest: did not run",
+  "org.geoserver.shell.ShapefilesCommandsTest: did not run",
+  "org.geoserver.shell.JDOMUtilTest: did not run",
+  "org.geoserver.shell.ScriptCommandsTest: did not run",
+  "org.geoserver.shell.StyleCommandsTest: did not run",
+  "org.geoserver.shell.LayerCommandsTest: did not run",
+  "org.geoserver.shell.WmsStoreCommandsTest: did not run",
+  "org.geoserver.shell.FeatureTypeCommandsTest: did not run",
+  "org.geoserver.shell.URLUtilTest: did not run",
+  "org.geoserver.shell.CoverageCommandsTest: did not run",
+  "org.geoserver.shell.AboutCommandsTest: did not run",
+  "org.geoserver.shell.FontCommandsTest: did not run",
+  "org.geoserver.shell.OWSCommandsTest: did not run",
+  "org.geoserver.shell.GeoserverCommandsTest: did not run",
+  "org.geoserver.shell.PostGISCommandsTest: did not run",
+  "org.geoserver.shell.GeoserverTest: did not run",
+  "org.geoserver.shell.TemplateCommandsTest: did not run",
+  "org.geoserver.shell.SettingsCommandsTest: did not run",
+  "org.geoserver.shell.WorldImageCommandsTest: did not run",
+  "org.geoserver.shell.WorkspaceCommandsTest: did not run",
+  "org.geoserver.shell.SecurityCommandsTest: did not run"
+ ],
+ "regression_count": 28,
+ "dependency": "org.json:json",
+ "new_version": "20230227",
+ "resolved_versions": [],
+ "info": {
+  "files_changed": [
+   "src/main/java/org/geoserver/shell/ScriptCommands.java"
+  ],
+  "test_files_changed": [],
+  "test_files_deleted": [],
+  "net_test_annotations_removed": 0,
+  "classes_with_fewer_tests_than_pre": []
+ },
+ "notes": [
+  "dependency:tree failed twice (plain and pinned 3.6.1); UPDATE_KEPT unknown"
+ ],
+ "log": "harness\\runs\\main_haiku55__D__t3__attempt1\\case70.log",
+ "image": "ghcr.io/chains-project/breaking-updates:57062474434f91f25595516ae8b759a53073a40f-breaking",
+ "source": "repair harness v2.3 (Claude); AI evaluation"
+}
