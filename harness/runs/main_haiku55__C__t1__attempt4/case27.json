@@ -1,0 +1,118 @@
+{
+ "case": 27,
+ "case_id": "2241358955f2c69c84b24560ca10718c1c338b97",
+ "label": "main_haiku55__C__t1__attempt4",
+ "harness_version": "v2.3",
+ "patch": "pipeline\\runs\\main_haiku55__C__t1\\patches\\case27_attempt4.patch",
+ "date": "2026-12-23",
+ "verdict": "NOT_REPAIRED",
+ "inconclusive_reason": "",
+ "flaky": false,
+ "attempts": [
+  {
+   "attempt": 1,
+   "log": "harness\\runs\\main_haiku55__C__t1__attempt4\\case27.log",
+   "seconds": 108,
+   "verdict": "NOT_REPAIRED",
+   "failed": [
+    "BUILD",
+    "TARGET_FIXED",
+    "NO_REGRESSION"
+   ],
+   "regressions": [
+    "uk.gov.pay.adminusers.service.StripeAgreementServiceTest: 0F/4E",
+    "uk.gov.pay.adminusers.queue.event.EventMessageHandlerTest: 0F/8E",
+    "uk.gov.pay.adminusers.unit.service.ServiceResourceFindTest: 0F/1E",
+    "uk.gov.pay.adminusers.unit.service.ServiceResourceCreateTest: 0F/1E",
+    "uk.gov.pay.adminusers.unit.service.ServiceResourceSearchTest: 0F/1E",
+    "uk.gov.pay.adminusers.unit.service.ServiceResourceUpdateTest: 0F/1E"
+   ]
+  },
+  {
+   "attempt": 2,
+   "log": "harness\\runs\\main_haiku55__C__t1__attempt4\\case27_attempt2.log",
+   "seconds": 110,
+   "verdict": "NOT_REPAIRED",
+   "failed": [
+    "BUILD",
+    "TARGET_FIXED",
+    "NO_REGRESSION"
+   ],
+   "regressions": [
+    "uk.gov.pay.adminusers.service.StripeAgreementServiceTest: 0F/4E",
+    "uk.gov.pay.adminusers.queue.event.EventMessageHandlerTest: 0F/8E",
+    "uk.gov.pay.adminusers.unit.service.ServiceResourceFindTest: 0F/1E",
+    "uk.gov.pay.adminusers.unit.service.ServiceResourceCreateTest: 0F/1E",
+    "uk.gov.pay.adminusers.unit.service.ServiceResourceSearchTest: 0F/1E",
+    "uk.gov.pay.adminusers.unit.service.ServiceResourceUpdateTest: 0F/1E"
+   ]
+  }
+ ],
+ "checks": {
+  "APPLIES": true,
+  "BUILD": false,
+  "TARGET_FIXED": false,
+  "NO_REGRESSION": false,
+  "UPDATE_KEPT": true
+ },
+ "failed_checks": [
+  "BUILD",
+  "TARGET_FIXED",
+  "NO_REGRESSION"
+ ],
+ "evaluation_mode": "compare to reference fix + tests",
+ "reference_group": "DERIVED_MINIMAL_FIX",
+ "command": "mvn clean test -B",
+ "tree_command": "mvn -B -DskipTests test-compile dependency:tree -Dincludes=org.slf4j:slf4j-api",
+ "seconds": 218,
+ "build": {
+  "status": "FAILURE",
+  "maven_exit": "1",
+  "tests": 697,
+  "failures": 0,
+  "errors": 16,
+  "skipped": 0
+ },
+ "pre_baseline": {
+  "tests": 729,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+ },
+ "target_classes": {
+  "uk.gov.pay.adminusers.queue.event.EventMessageHandlerTest": "failed 0F/8E",
+  "uk.gov.pay.adminusers.unit.service.ServiceResourceCreateTest": "failed 0F/1E",
+  "uk.gov.pay.adminusers.unit.service.ServiceResourceFindTest": "failed 0F/1E",
+  "uk.gov.pay.adminusers.unit.service.ServiceResourceSearchTest": "failed 0F/1E",
+  "uk.gov.pay.adminusers.unit.service.ServiceResourceUpdateTest": "failed 0F/1E"
+ },
+ "regressions": [
+  "uk.gov.pay.adminusers.service.StripeAgreementServiceTest: 0F/4E",
+  "uk.gov.pay.adminusers.queue.event.EventMessageHandlerTest: 0F/8E",
+  "uk.gov.pay.adminusers.unit.service.ServiceResourceFindTest: 0F/1E",
+  "uk.gov.pay.adminusers.unit.service.ServiceResourceCreateTest: 0F/1E",
+  "uk.gov.pay.adminusers.unit.service.ServiceResourceSearchTest: 0F/1E",
+  "uk.gov.pay.adminusers.unit.service.ServiceResourceUpdateTest: 0F/1E"
+ ],
+ "regression_count": 6,
+ "dependency": "org.slf4j:slf4j-api",
+ "new_version": "2.0.6",
+ "resolved_versions": [
+  "2.0.6"
+ ],
+ "info": {
+  "files_changed": [
+   "pom.xml"
+  ],
+  "test_files_changed": [],
+  "test_files_deleted": [],
+  "net_test_annotations_removed": 0,
+  "classes_with_fewer_tests_than_pre": [],
+  "reference_fix_file_overlap": 1.0,
+  "identical_to_reference_fix": false
+ },
+ "notes": [],
+ "log": "harness\\runs\\main_haiku55__C__t1__attempt4\\case27_attempt2.log",
+ "image": "ghcr.io/chains-project/breaking-updates:2241358955f2c69c84b24560ca10718c1c338b97-breaking",
+ "source": "repair harness v2.3 (Claude); AI evaluation"
+}

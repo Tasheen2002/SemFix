@@ -1,0 +1,3 @@
+The failure is in the test logging setup, not in the code under test. `uk.org.lidalia:slf4j-test:1.2.0` only ships the old `org.slf4j.impl.StaticLoggerBinder`, which slf4j 2.x ignores, so SLF4J falls back to a no-op logger and the test's log assertions fail. I need to see how `JasmineResultLogger` obtains its logger before I can pick a replacement test logger.
+
+READ_FILE: src/main/java/com/github/searls/jasmine/format/JasmineResultLogger.java

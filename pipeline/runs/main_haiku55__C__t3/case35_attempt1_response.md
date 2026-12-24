@@ -1,0 +1,3 @@
+The failure is a Jackson `UnrecognizedPropertyException` raised while parsing `config.yaml`, so the new `dropwizard-sentry` appender factory no longer accepts one of the sentry appender's properties. Before choosing which property to change, I want to check the project's configuration class for any custom sentry or logging setup.
+
+READ_FILE: src/main/java/uk/gov/pay/card/app/config/CardConfiguration.java

@@ -1,0 +1,294 @@
+{
+ "case": 27,
+ "label": "main_haiku55__C__t1",
+ "condition": "no_rag",
+ "level": "L2",
+ "k": 3,
+ "include_researcher_written": true,
+ "scorer": "rrf",
+ "gate": {
+  "min_cosine": 0.5,
+  "min_bm25": 50.0
+ },
+ "kb_sha256": "1324fe90a511ed2e5f1e2fa66945f2f15b78095a69f5ee5e1ab2bbcbed518c00",
+ "preset": "C",
+ "agentic": true,
+ "max_attempts": 5,
+ "strict_guards": false,
+ "provider": "claude",
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "thinking": null,
+ "date": "2026-12-23",
+ "retrieved": [],
+ "context_files": [
+  {
+   "path": "pom.xml",
+   "kind": "build file (declares the updated dependency)",
+   "chars": 18040
+  },
+  {
+   "path": "src/test/java/uk/gov/pay/adminusers/queue/event/EventMessageHandlerTest.java",
+   "kind": "failing test",
+   "chars": 18736
+  },
+  {
+   "path": "src/test/java/uk/gov/pay/adminusers/unit/service/ServiceResourceFindTest.java",
+   "kind": "failing test",
+   "chars": 12329
+  },
+  {
+   "path": "src/test/java/uk/gov/pay/adminusers/unit/service/ServiceResourceCreateTest.java",
+   "kind": "failing test",
+   "chars": 10935
+  },
+  {
+   "path": "src/test/java/uk/gov/pay/adminusers/unit/service/ServiceResourceSearchTest.java",
+   "kind": "failing test",
+   "chars": 40
+  },
+  {
+   "path": "src/test/java/uk/gov/pay/adminusers/unit/service/ServiceResourceUpdateTest.java",
+   "kind": "failing test",
+   "chars": 40
+  },
+  {
+   "path": "src/main/resources/META-INF/persistence.xml",
+   "kind": "resource file named in the failing test",
+   "chars": 40
+  },
+  {
+   "path": "src/test/resources/fixtures/resource/service/patch/array-add-gateway-account-ids.json",
+   "kind": "resource file named in the failing test",
+   "chars": 40
+  },
+  {
+   "path": "src/test/resources/fixtures/resource/service/patch/array-missing-op-service-name-en.json",
+   "kind": "resource file named in the failing test",
+   "chars": 40
+  },
+  {
+   "path": "src/test/resources/fixtures/resource/service/patch/array-replace-missing-path.json",
+   "kind": "resource file named in the failing test",
+   "chars": 40
+  },
+  {
+   "path": "src/test/resources/fixtures/resource/service/patch/array-replace-service-name-cy-blank.json",
+   "kind": "resource file named in the failing test",
+   "chars": 40
+  },
+  {
+   "path": "src/test/resources/fixtures/resource/service/patch/array-replace-service-name-cy.json",
+   "kind": "resource file named in the failing test",
+   "chars": 40
+  }
+ ],
+ "breakage": {
+  "dependency": "org.slf4j:slf4j-api",
+  "group_id": "org.slf4j",
+  "artifact_id": "slf4j-api",
+  "old_version": "1.7.36",
+  "new_version": "2.0.6",
+  "failing_test_classes": [
+   "uk.gov.pay.adminusers.queue.event.EventMessageHandlerTest",
+   "uk.gov.pay.adminusers.unit.service.ServiceResourceFindTest",
+   "uk.gov.pay.adminusers.unit.service.ServiceResourceCreateTest",
+   "uk.gov.pay.adminusers.unit.service.ServiceResourceSearchTest",
+   "uk.gov.pay.adminusers.unit.service.ServiceResourceUpdateTest"
+  ],
+  "exception_types": [
+   "java.lang.ClassCastException",
+   "java.lang.ExceptionInInitializerError",
+   "java.lang.NoClassDefFoundError",
+   "java.lang.IllegalStateException"
+  ],
+  "error_lines": [
+   "java.lang.ClassCastException: class org.slf4j.helpers.NOPLogger cannot be cast to class ch.qos.logback.classic.Logger (org.slf4j.helpers.NOPLogger and ch.qos.logback.classic.Logger are in unnamed module of loader 'app')",
+   "java.lang.Exception: java.lang.ExceptionInInitializerError",
+   "Caused by: java.lang.NoClassDefFoundError: Could not initialize class uk.gov.pay.adminusers.unit.service.ServiceResourceFindTest",
+   "Caused by: java.lang.ExceptionInInitializerError",
+   "Caused by: java.lang.IllegalStateException: Unable to acquire the logger context",
+   "Caused by: java.lang.NoClassDefFoundError: Could not initialize class uk.gov.pay.adminusers.unit.service.ServiceResourceCreateTest",
+   "Caused by: java.lang.NoClassDefFoundError: Could not initialize class uk.gov.pay.adminusers.unit.service.ServiceResourceSearchTest",
+   "Caused by: java.lang.NoClassDefFoundError: Could not initialize class uk.gov.pay.adminusers.unit.service.ServiceResourceUpdateTest"
+  ],
+  "project_frames": [
+   {
+    "cls": "uk.gov.pay.adminusers.queue.event.EventMessageHandlerTest",
+    "file": "EventMessageHandlerTest.java",
+    "line": 111
+   }
+  ],
+  "slf4j_console": [
+   "SLF4J: No SLF4J providers were found.",
+   "SLF4J: Defaulting to no-operation (NOP) logger implementation",
+   "SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.",
+   "SLF4J: Class path contains SLF4J bindings targeting slf4j-api versions 1.7.x or earlier.",
+   "SLF4J: Ignoring binding found at [jar:file:/root/.m2/repository/ch/qos/logback/logback-classic/1.2.11/logback-classic-1.2.11.jar!/org/slf4j/impl/StaticLoggerBinder.class]",
+   "SLF4J: See https://www.slf4j.org/codes.html#ignoredBindings for an explanation."
+  ]
+ },
+ "attempts": [
+  {
+   "attempt": 1,
+   "prompt_chars": 66253,
+   "llm": {
+    "stop_reason": "end_turn",
+    "refusal": null,
+    "model_requested": "claude-haiku-5-5",
+    "model_served": "claude-haiku-5-5",
+    "effort": "high",
+    "usage": {
+     "input_tokens": 25763,
+     "output_tokens": 1733,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 649
+    },
+    "request_id": "req_011CiJoF55QiSY8ceNimHBYb"
+   },
+   "edits_tests": false,
+   "edits_build": true,
+   "files": [
+    "pom.xml"
+   ],
+   "verdict": "NOT_REPAIRED",
+   "failed_checks": [
+    "APPLIES",
+    "BUILD",
+    "TARGET_FIXED",
+    "NO_REGRESSION"
+   ],
+   "patch": "pipeline\\runs\\main_haiku55__C__t1\\patches\\case27_attempt1.patch",
+   "harness_result": "harness/runs/main_haiku55__C__t1__attempt1/case27.json",
+   "flaky": false
+  },
+  {
+   "attempt": 2,
+   "prompt_chars": 66748,
+   "llm": {
+    "stop_reason": "end_turn",
+    "refusal": null,
+    "model_requested": "claude-haiku-5-5",
+    "model_served": "claude-haiku-5-5",
+    "effort": "high",
+    "usage": {
+     "input_tokens": 25962,
+     "output_tokens": 1991,
+     "cache_read_input_tokens": 649,
+     "cache_creation_input_tokens": 0
+    },
+    "request_id": "req_011CiJoFhpWTx5YTtcsWtHau"
+   },
+   "edits_tests": false,
+   "edits_build": true,
+   "files": [
+    "pom.xml"
+   ],
+   "verdict": "NOT_REPAIRED",
+   "failed_checks": [
+    "BUILD",
+    "TARGET_FIXED",
+    "NO_REGRESSION"
+   ],
+   "patch": "pipeline\\runs\\main_haiku55__C__t1\\patches\\case27_attempt2.patch",
+   "harness_result": "harness/runs/main_haiku55__C__t1__attempt2/case27.json",
+   "flaky": false
+  },
+  {
+   "attempt": 3,
+   "prompt_chars": 71410,
+   "llm": {
+    "stop_reason": "end_turn",
+    "refusal": null,
+    "model_requested": "claude-haiku-5-5",
+    "model_served": "claude-haiku-5-5",
+    "effort": "high",
+    "usage": {
+     "input_tokens": 28444,
+     "output_tokens": 3285,
+     "cache_read_input_tokens": 649,
+     "cache_creation_input_tokens": 0
+    },
+    "request_id": "req_011CiJodhLr4NskHocLvYgJb"
+   },
+   "edits_tests": false,
+   "edits_build": true,
+   "files": [
+    "pom.xml"
+   ],
+   "verdict": "NOT_REPAIRED",
+   "failed_checks": [
+    "APPLIES",
+    "BUILD",
+    "TARGET_FIXED",
+    "NO_REGRESSION"
+   ],
+   "patch": "pipeline\\runs\\main_haiku55__C__t1\\patches\\case27_attempt3.patch",
+   "harness_result": "harness/runs/main_haiku55__C__t1__attempt3/case27.json",
+   "flaky": false
+  },
+  {
+   "attempt": 4,
+   "prompt_chars": 66994,
+   "llm": {
+    "stop_reason": "end_turn",
+    "refusal": null,
+    "model_requested": "claude-haiku-5-5",
+    "model_served": "claude-haiku-5-5",
+    "effort": "high",
+    "usage": {
+     "input_tokens": 26053,
+     "output_tokens": 1532,
+     "cache_read_input_tokens": 649,
+     "cache_creation_input_tokens": 0
+    },
+    "request_id": "req_011CiJoeoUDfKeAYKiujFP4R"
+   },
+   "edits_tests": false,
+   "edits_build": true,
+   "files": [
+    "pom.xml"
+   ],
+   "verdict": "NOT_REPAIRED",
+   "failed_checks": [
+    "BUILD",
+    "TARGET_FIXED",
+    "NO_REGRESSION"
+   ],
+   "patch": "pipeline\\runs\\main_haiku55__C__t1\\patches\\case27_attempt4.patch",
+   "harness_result": "harness/runs/main_haiku55__C__t1__attempt4/case27.json",
+   "flaky": false
+  },
+  {
+   "attempt": 5,
+   "prompt_chars": 71410,
+   "llm": {
+    "stop_reason": "end_turn",
+    "refusal": null,
+    "model_requested": "claude-haiku-5-5",
+    "model_served": "claude-haiku-5-5",
+    "effort": "high",
+    "usage": {
+     "input_tokens": 28444,
+     "output_tokens": 2560,
+     "cache_read_input_tokens": 649,
+     "cache_creation_input_tokens": 0
+    },
+    "request_id": "req_011CiJowTxCEAEo6fgjHhUyr"
+   },
+   "edits_tests": false,
+   "edits_build": true,
+   "files": [
+    "pom.xml"
+   ],
+   "verdict": "REPAIRED",
+   "failed_checks": [],
+   "patch": "pipeline\\runs\\main_haiku55__C__t1\\patches\\case27_attempt5.patch",
+   "harness_result": "harness/runs/main_haiku55__C__t1__attempt5/case27.json",
+   "flaky": false
+  }
+ ],
+ "final_verdict": "REPAIRED",
+ "attempts_used": 5,
+ "file_requests_used": 0
+}

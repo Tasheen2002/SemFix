@@ -1,0 +1,246 @@
+{
+ "case": 48,
+ "label": "main_haiku55__D__t2",
+ "condition": "rag",
+ "level": "L2",
+ "k": 3,
+ "include_researcher_written": true,
+ "scorer": "rrf",
+ "gate": {
+  "min_cosine": 0.5,
+  "min_bm25": 50.0
+ },
+ "kb_sha256": "1324fe90a511ed2e5f1e2fa66945f2f15b78095a69f5ee5e1ab2bbcbed518c00",
+ "preset": "D",
+ "agentic": true,
+ "max_attempts": 5,
+ "strict_guards": false,
+ "provider": "claude",
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "thinking": null,
+ "date": "2026-12-23",
+ "retrieved": [
+  {
+   "case": 5,
+   "mechanism": "SLF4J2_IGNORES_LEGACY_BINDING",
+   "fix_author": "researcher-written (Claude); NOT a reference answer",
+   "score": 0.015436
+  },
+  {
+   "case": 145,
+   "mechanism": "SLF4J2_IGNORES_LEGACY_BINDING",
+   "fix_author": "researcher-written (Claude); NOT a reference answer",
+   "score": 0.014785
+  },
+  {
+   "case": 18,
+   "mechanism": "SLF4J2_IGNORES_LEGACY_BINDING",
+   "fix_author": "developer",
+   "score": 0.013965
+  }
+ ],
+ "context_files": [
+  {
+   "path": "pom.xml",
+   "kind": "build file (declares the updated dependency)",
+   "chars": 9928
+  },
+  {
+   "path": "src/test/java/com/github/searls/jasmine/format/JasmineResultLoggerTest.java",
+   "kind": "failing test",
+   "chars": 2846
+  }
+ ],
+ "breakage": {
+  "dependency": "org.slf4j:slf4j-api",
+  "group_id": "org.slf4j",
+  "artifact_id": "slf4j-api",
+  "old_version": "1.7.32",
+  "new_version": "2.0.6",
+  "failing_test_classes": [
+   "com.github.searls.jasmine.format.JasmineResultLoggerTest"
+  ],
+  "exception_types": [
+   "java.lang.AssertionError"
+  ],
+  "error_lines": [
+   "java.lang.AssertionError:"
+  ],
+  "project_frames": [
+   {
+    "cls": "com.github.searls.jasmine.format.JasmineResultLoggerTest",
+    "file": "JasmineResultLoggerTest.java",
+    "line": 91
+   },
+   {
+    "cls": "com.github.searls.jasmine.format.JasmineResultLoggerTest",
+    "file": "JasmineResultLoggerTest.java",
+    "line": 78
+   },
+   {
+    "cls": "com.github.searls.jasmine.format.JasmineResultLoggerTest",
+    "file": "JasmineResultLoggerTest.java",
+    "line": 68
+   }
+  ],
+  "slf4j_console": [
+   "SLF4J: No SLF4J providers were found.",
+   "SLF4J: Defaulting to no-operation (NOP) logger implementation",
+   "SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.",
+   "SLF4J: Class path contains SLF4J bindings targeting slf4j-api versions 1.7.x or earlier.",
+   "SLF4J: Ignoring binding found at [jar:file:/root/.m2/repository/uk/org/lidalia/slf4j-test/1.2.0/slf4j-test-1.2.0.jar!/org/slf4j/impl/StaticLoggerBinder.class]",
+   "SLF4J: See https://www.slf4j.org/codes.html#ignoredBindings for an explanation."
+  ]
+ },
+ "attempts": [
+  {
+   "attempt": 1,
+   "prompt_chars": 20085,
+   "llm": {
+    "stop_reason": "end_turn",
+    "refusal": null,
+    "model_requested": "claude-haiku-5-5",
+    "model_served": "claude-haiku-5-5",
+    "effort": "high",
+    "usage": {
+     "input_tokens": 7780,
+     "output_tokens": 1532,
+     "cache_read_input_tokens": 649,
+     "cache_creation_input_tokens": 0
+    },
+    "request_id": "req_011CiK4ew86ed4Z3bPmgdd86"
+   },
+   "verdict": "FILE_REQUEST",
+   "requested": [
+    "pom.xml"
+   ],
+   "served": [
+    "pom.xml"
+   ],
+   "refused": []
+  },
+  {
+   "attempt": 2,
+   "prompt_chars": 40257,
+   "llm": {
+    "stop_reason": "end_turn",
+    "refusal": null,
+    "model_requested": "claude-haiku-5-5",
+    "model_served": "claude-haiku-5-5",
+    "effort": "high",
+    "usage": {
+     "input_tokens": 16045,
+     "output_tokens": 7202,
+     "cache_read_input_tokens": 649,
+     "cache_creation_input_tokens": 0
+    },
+    "request_id": "req_011CiK4fWCgMmue8Si8t1mPY"
+   },
+   "edits_tests": true,
+   "edits_build": true,
+   "files": [
+    "pom.xml",
+    "src/test/java/com/github/searls/jasmine/format/JasmineResultLoggerTest.java"
+   ],
+   "verdict": "NOT_REPAIRED",
+   "failed_checks": [
+    "APPLIES",
+    "BUILD",
+    "TARGET_FIXED",
+    "NO_REGRESSION"
+   ],
+   "patch": "pipeline\\runs\\main_haiku55__D__t2\\patches\\case48_attempt2.patch",
+   "harness_result": "harness/runs/main_haiku55__D__t2__attempt2/case48.json",
+   "flaky": false
+  },
+  {
+   "attempt": 3,
+   "prompt_chars": 40707,
+   "llm": {
+    "stop_reason": "end_turn",
+    "refusal": null,
+    "model_requested": "claude-haiku-5-5",
+    "model_served": "claude-haiku-5-5",
+    "effort": "high",
+    "usage": {
+     "input_tokens": 16221,
+     "output_tokens": 2487,
+     "cache_read_input_tokens": 649,
+     "cache_creation_input_tokens": 0
+    },
+    "request_id": "req_011CiK4hXRevoqVk4sqUYn3S"
+   },
+   "edits_tests": false,
+   "edits_build": true,
+   "files": [
+    "pom.xml"
+   ],
+   "verdict": "NOT_REPAIRED",
+   "failed_checks": [
+    "BUILD",
+    "TARGET_FIXED",
+    "NO_REGRESSION"
+   ],
+   "patch": "pipeline\\runs\\main_haiku55__D__t2\\patches\\case48_attempt3.patch",
+   "harness_result": "harness/runs/main_haiku55__D__t2__attempt3/case48.json",
+   "flaky": false
+  },
+  {
+   "attempt": 4,
+   "prompt_chars": 45406,
+   "llm": {
+    "stop_reason": "end_turn",
+    "refusal": null,
+    "model_requested": "claude-haiku-5-5",
+    "model_served": "claude-haiku-5-5",
+    "effort": "high",
+    "usage": {
+     "input_tokens": 18460,
+     "output_tokens": 15110,
+     "cache_read_input_tokens": 649,
+     "cache_creation_input_tokens": 0
+    },
+    "request_id": "req_011CiK4qrBzDDEcvRqHWYFtR"
+   },
+   "edits_tests": true,
+   "edits_build": true,
+   "files": [
+    "pom.xml",
+    "src/test/java/com/github/searls/jasmine/format/JasmineResultLoggerTest.java"
+   ],
+   "verdict": "NOT_REPAIRED",
+   "failed_checks": [
+    "APPLIES",
+    "BUILD",
+    "TARGET_FIXED",
+    "NO_REGRESSION"
+   ],
+   "patch": "pipeline\\runs\\main_haiku55__D__t2\\patches\\case48_attempt4.patch",
+   "harness_result": "harness/runs/main_haiku55__D__t2__attempt4/case48.json",
+   "flaky": false
+  },
+  {
+   "attempt": 5,
+   "prompt_chars": 40752,
+   "llm": {
+    "stop_reason": "max_tokens",
+    "refusal": null,
+    "model_requested": "claude-haiku-5-5",
+    "model_served": "claude-haiku-5-5",
+    "effort": "high",
+    "usage": {
+     "input_tokens": 16244,
+     "output_tokens": 16000,
+     "cache_read_input_tokens": 649,
+     "cache_creation_input_tokens": 0
+    },
+    "request_id": "req_011CiK4v8xuZ2JSLBJATVc3m"
+   },
+   "verdict": "NO_PATCH_IN_RESPONSE"
+  }
+ ],
+ "final_verdict": "NOT_REPAIRED",
+ "attempts_used": 5,
+ "file_requests_used": 1
+}

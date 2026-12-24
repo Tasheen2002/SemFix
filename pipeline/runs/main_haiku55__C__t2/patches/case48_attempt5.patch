@@ -1,0 +1,12 @@
+diff --git a/src/test/java/com/github/searls/jasmine/testsupport/TestSlf4jServiceProvider.java b/src/test/java/com/github/searls/jasmine/testsupport/TestSlf4jServiceProvider.java
+--- a/src/test/java/com/github/searls/jasmine/testsupport/TestSlf4jServiceProvider.java
++++ b/src/test/java/com/github/searls/jasmine/testsupport/TestSlf4jServiceProvider.java
+@@ -9,1 +9,7 @@
+-public class TestSlf4jServiceProvider implements SLF4JServiceProvider {
++public class TestSlf4jServiceProvider implements SLF4JServiceProvider {
++
++  @Override
++  public org.slf4j.spi.MDCAdapter getMDCAdapter() {
++    return new org.slf4j.helpers.NOPMDCAdapter();
++  }
++

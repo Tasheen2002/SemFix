@@ -1,0 +1,14 @@
+=== GIT APPLY CHECK ===
+Checking patch src/main/resources/config/config.yaml...
+error: while searching for:
+      environment: ${ENVIRONMENT}
+    - type: sentry
+      threshold: ERROR
+      dsn: ${SENTRY_DSN:-https://example.com@dummy/1}
+      environment: ${ENVIRONMENT}
+      stacktraceAppPackages: ["uk.gov.pay"]
+
+
+error: patch failed: src/main/resources/config/config.yaml:25
+error: src/main/resources/config/config.yaml: patch does not apply
+APPLY_FAILED

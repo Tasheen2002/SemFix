@@ -1,0 +1,108 @@
+{
+ "case": 52,
+ "label": "main_haiku55__A__t2",
+ "condition": "no_rag",
+ "level": "L2",
+ "k": 3,
+ "include_researcher_written": true,
+ "scorer": "rrf",
+ "gate": {
+  "min_cosine": 0.5,
+  "min_bm25": 50.0
+ },
+ "kb_sha256": "1324fe90a511ed2e5f1e2fa66945f2f15b78095a69f5ee5e1ab2bbcbed518c00",
+ "preset": "A",
+ "agentic": false,
+ "max_attempts": 1,
+ "strict_guards": false,
+ "provider": "claude",
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "thinking": null,
+ "date": "2026-12-24",
+ "retrieved": [],
+ "context_files": [
+  {
+   "path": "pom.xml",
+   "kind": "build file (declares the updated dependency)",
+   "chars": 19108
+  },
+  {
+   "path": "core/pom.xml",
+   "kind": "build file (declares the updated dependency)",
+   "chars": 3565
+  },
+  {
+   "path": "generators/pom.xml",
+   "kind": "build file (declares the updated dependency)",
+   "chars": 3943
+  },
+  {
+   "path": "guava/pom.xml",
+   "kind": "build file (declares the updated dependency)",
+   "chars": 3736
+  },
+  {
+   "path": "core/src/test/java/com/pholser/junit/quickcheck/internal/generator/CompositeGeneratorTest.java",
+   "kind": "failing test",
+   "chars": 3575
+  }
+ ],
+ "breakage": {
+  "dependency": "org.mockito:mockito-core",
+  "group_id": "org.mockito",
+  "artifact_id": "mockito-core",
+  "old_version": "4.11.0",
+  "new_version": "5.4.0",
+  "failing_test_classes": [
+   "com.pholser.junit.quickcheck.internal.generator.CompositeGeneratorTest"
+  ],
+  "exception_types": [
+   "java.lang.AssertionError"
+  ],
+  "error_lines": [
+   "java.lang.AssertionError: expected:<[3, 6]> but was:<[]>"
+  ],
+  "project_frames": [
+   {
+    "cls": "com.pholser.junit.quickcheck.internal.generator.CompositeGeneratorTest",
+    "file": "CompositeGeneratorTest.java",
+    "line": 90
+   }
+  ],
+  "slf4j_console": []
+ },
+ "attempts": [
+  {
+   "attempt": 1,
+   "prompt_chars": 36600,
+   "llm": {
+    "stop_reason": "end_turn",
+    "refusal": null,
+    "model_requested": "claude-haiku-5-5",
+    "model_served": "claude-haiku-5-5",
+    "effort": "high",
+    "usage": {
+     "input_tokens": 12371,
+     "output_tokens": 2396,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 541
+    },
+    "request_id": "req_011CiKDq1ZZiWbHcgrvQGXmZ"
+   },
+   "edits_tests": true,
+   "edits_build": false,
+   "files": [
+    "core/src/test/resources/mockito-extensions/org.mockito.plugins.MockMaker"
+   ],
+   "verdict": "REPAIRED",
+   "failed_checks": [],
+   "patch": "pipeline\\runs\\main_haiku55__A__t2\\patches\\case52_attempt1.patch",
+   "harness_result": "harness/runs/main_haiku55__A__t2__attempt1/case52.json",
+   "flaky": false
+  }
+ ],
+ "final_verdict": "REPAIRED",
+ "attempts_used": 1,
+ "file_requests_used": 0
+}

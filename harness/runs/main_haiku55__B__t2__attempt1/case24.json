@@ -1,0 +1,96 @@
+{
+ "case": 24,
+ "case_id": "1cf2cb24c3532551856d5edd85148f978e11a63c",
+ "label": "main_haiku55__B__t2__attempt1",
+ "harness_version": "v2.3",
+ "patch": "pipeline\\runs\\main_haiku55__B__t2\\patches\\case24_attempt1.patch",
+ "date": "2026-12-23",
+ "verdict": "NOT_REPAIRED",
+ "inconclusive_reason": "",
+ "flaky": false,
+ "attempts": [
+  {
+   "attempt": 1,
+   "log": "harness\\runs\\main_haiku55__B__t2__attempt1\\case24.log",
+   "seconds": 0,
+   "verdict": "NOT_REPAIRED",
+   "failed": [
+    "APPLIES",
+    "BUILD",
+    "TARGET_FIXED",
+    "NO_REGRESSION"
+   ],
+   "regressions": [
+    "org.simplify4u.plugins.sign.KeyInfoFactoryTest: did not run",
+    "org.simplify4u.plugins.sign.SignMojoTest: did not run",
+    "org.simplify4u.plugins.sign.openpgp.PGPSignerTest: did not run",
+    "org.simplify4u.plugins.sign.ArtifactSignerFactoryTest: did not run",
+    "org.simplify4u.plugins.sign.utils.FileUtilTest: did not run",
+    "org.simplify4u.plugins.sign.utils.EnvironmentTest: did not run"
+   ]
+  }
+ ],
+ "checks": {
+  "APPLIES": false,
+  "BUILD": false,
+  "TARGET_FIXED": false,
+  "NO_REGRESSION": false,
+  "UPDATE_KEPT": "UNKNOWN"
+ },
+ "failed_checks": [
+  "APPLIES",
+  "BUILD",
+  "TARGET_FIXED",
+  "NO_REGRESSION"
+ ],
+ "evaluation_mode": "tests only (failing tests pass, nothing else breaks)",
+ "reference_group": "RESEARCHER_WRITTEN_ONLY",
+ "command": "mvn clean test -B",
+ "tree_command": "mvn -B -DskipTests test-compile dependency:tree -Dincludes=org.slf4j:slf4j-api",
+ "seconds": 0,
+ "build": {
+  "status": "NONE",
+  "maven_exit": "",
+  "tests": 0,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+ },
+ "pre_baseline": {
+  "tests": 38,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+ },
+ "target_classes": {
+  "org.simplify4u.plugins.sign.SignMojoTest": "did not run",
+  "org.simplify4u.plugins.sign.utils.EnvironmentTest": "did not run"
+ },
+ "regressions": [
+  "org.simplify4u.plugins.sign.KeyInfoFactoryTest: did not run",
+  "org.simplify4u.plugins.sign.SignMojoTest: did not run",
+  "org.simplify4u.plugins.sign.openpgp.PGPSignerTest: did not run",
+  "org.simplify4u.plugins.sign.ArtifactSignerFactoryTest: did not run",
+  "org.simplify4u.plugins.sign.utils.FileUtilTest: did not run",
+  "org.simplify4u.plugins.sign.utils.EnvironmentTest: did not run"
+ ],
+ "regression_count": 6,
+ "dependency": "org.slf4j:slf4j-api",
+ "new_version": "2.0.4",
+ "resolved_versions": [],
+ "info": {
+  "files_changed": [
+   "pom.xml"
+  ],
+  "test_files_changed": [],
+  "test_files_deleted": [],
+  "net_test_annotations_removed": 0,
+  "classes_with_fewer_tests_than_pre": []
+ },
+ "notes": [
+  "dependency:tree failed twice (plain and pinned 3.6.1); UPDATE_KEPT unknown"
+ ],
+ "log": "harness\\runs\\main_haiku55__B__t2__attempt1\\case24.log",
+ "image": "ghcr.io/chains-project/breaking-updates:1cf2cb24c3532551856d5edd85148f978e11a63c-breaking",
+ "source": "repair harness v2.3 (Claude); AI evaluation"
+}

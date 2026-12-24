@@ -1,0 +1,97 @@
+{
+ "case": 35,
+ "case_id": "30149ce4bdde6418aad7f02c35bd9dc8101b58ac",
+ "label": "main_haiku55__B__t1__attempt1",
+ "harness_version": "v2.3",
+ "patch": "pipeline\\runs\\main_haiku55__B__t1\\patches\\case35_attempt1.patch",
+ "date": "2026-12-23",
+ "verdict": "NOT_REPAIRED",
+ "inconclusive_reason": "",
+ "flaky": false,
+ "attempts": [
+  {
+   "attempt": 1,
+   "log": "harness\\runs\\main_haiku55__B__t1__attempt1\\case35.log",
+   "seconds": 0,
+   "verdict": "NOT_REPAIRED",
+   "failed": [
+    "APPLIES",
+    "BUILD",
+    "TARGET_FIXED",
+    "NO_REGRESSION"
+   ],
+   "regressions": [
+    "uk.gov.pay.card.resources.HealthCheckResourceTest: did not run",
+    "uk.gov.pay.card.service.CardServiceTest: did not run",
+    "uk.gov.pay.card.it.resources.CardIdResourceITest: did not run",
+    "uk.gov.pay.card.db.RangeSetCardInformationStoreTest: did not run",
+    "uk.gov.pay.card.db.loader.BinRangeParserTest: did not run",
+    "uk.gov.pay.card.db.loader.BinRangeDataLoaderTest: did not run"
+   ]
+  }
+ ],
+ "checks": {
+  "APPLIES": false,
+  "BUILD": false,
+  "TARGET_FIXED": false,
+  "NO_REGRESSION": false,
+  "UPDATE_KEPT": "UNKNOWN"
+ },
+ "failed_checks": [
+  "APPLIES",
+  "BUILD",
+  "TARGET_FIXED",
+  "NO_REGRESSION"
+ ],
+ "evaluation_mode": "compare to reference fix + tests",
+ "reference_group": "DEVELOPER_FIX",
+ "command": "mvn clean test -B",
+ "tree_command": "mvn -B -DskipTests test-compile dependency:tree -Dincludes=org.dhatim:dropwizard-sentry",
+ "seconds": 0,
+ "build": {
+  "status": "NONE",
+  "maven_exit": "",
+  "tests": 0,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+ },
+ "pre_baseline": {
+  "tests": 44,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+ },
+ "target_classes": {
+  "uk.gov.pay.card.it.resources.CardIdResourceITest": "did not run"
+ },
+ "regressions": [
+  "uk.gov.pay.card.resources.HealthCheckResourceTest: did not run",
+  "uk.gov.pay.card.service.CardServiceTest: did not run",
+  "uk.gov.pay.card.it.resources.CardIdResourceITest: did not run",
+  "uk.gov.pay.card.db.RangeSetCardInformationStoreTest: did not run",
+  "uk.gov.pay.card.db.loader.BinRangeParserTest: did not run",
+  "uk.gov.pay.card.db.loader.BinRangeDataLoaderTest: did not run"
+ ],
+ "regression_count": 6,
+ "dependency": "org.dhatim:dropwizard-sentry",
+ "new_version": "2.0.28-3",
+ "resolved_versions": [],
+ "info": {
+  "files_changed": [
+   "src/main/resources/config/config.yaml"
+  ],
+  "test_files_changed": [],
+  "test_files_deleted": [],
+  "net_test_annotations_removed": 0,
+  "classes_with_fewer_tests_than_pre": [],
+  "reference_fix_file_overlap": 1.0,
+  "identical_to_reference_fix": false
+ },
+ "notes": [
+  "dependency:tree failed twice (plain and pinned 3.6.1); UPDATE_KEPT unknown"
+ ],
+ "log": "harness\\runs\\main_haiku55__B__t1__attempt1\\case35.log",
+ "image": "ghcr.io/chains-project/breaking-updates:30149ce4bdde6418aad7f02c35bd9dc8101b58ac-breaking",
+ "source": "repair harness v2.3 (Claude); AI evaluation"
+}

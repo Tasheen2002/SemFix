@@ -1,0 +1,21 @@
+{
+ "case": 20,
+ "tests": [
+  "HiddenLogPanelSettingsLoadTest",
+  "HiddenTabSettingsRoundTripTest",
+  "HiddenMRUFileListLoadTest",
+  "HiddenSettingsRoundTripTest"
+ ],
+ "patch": ".\\pipeline\\runs\\main_haiku55__A__t1\\patches\\case20_attempt1.patch",
+ "LLM": {
+  "result": "FAIL",
+  "per_class": {
+   "HiddenLogPanelSettingsLoadTest": "FAIL",
+   "HiddenSettingsRoundTripTest": "FAIL",
+   "HiddenMRUFileListLoadTest": "FAIL",
+   "HiddenTabSettingsRoundTripTest": "FAIL"
+  },
+  "first_error": "com.thoughtworks.xstream.security.ForbiddenClassException: org.apache.log4j.chainsaw.LogPanelPreferenceModel",
+  "log": "coverage\\hidden_tests\\runs\\case20_LLM.log"
+ }
+}

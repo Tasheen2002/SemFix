@@ -1,0 +1,7 @@
+diff --git a/src/test/java/org/apache/log4j/chainsaw/LogPanelPreferenceModelTest.java b/src/test/java/org/apache/log4j/chainsaw/LogPanelPreferenceModelTest.java
+--- a/src/test/java/org/apache/log4j/chainsaw/LogPanelPreferenceModelTest.java
++++ b/src/test/java/org/apache/log4j/chainsaw/LogPanelPreferenceModelTest.java
+@@ -43,1 +43,2 @@
+-        XStream stream = new XStream(new DomDriver());
++        XStream stream = new XStream(new DomDriver());
++        stream.allowTypesByWildcard(new String[] {"org.apache.log4j.chainsaw.**"});
